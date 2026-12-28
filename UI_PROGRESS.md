@@ -22,7 +22,7 @@ Tracking Phase 2 work one component/page at a time. No theme colours changed (co
 - [x] `EditPlayerModal.tsx` — migrate to `FormField` & `Button`, fix season select value & image preview, lift success toast
 - [x] `AddMatchModal.tsx` — migrate to `FormField` & `Button`, lift success toast
 - [x] `AddPostModal.tsx` — add `noValidate`, migrate to `Button`, lift success toast
-- [ ] `AddLineUpModal.tsx` — conditional `aria-describedby`, `getApiErrorMessage`, lift success toast
+- [x] `AddLineUpModal.tsx` — conditional `aria-describedby`, `getApiErrorMessage`, lift success toast
 - [ ] `AddMatchStatsModal.tsx` — conditional `aria-describedby`, `getApiErrorMessage`, lift success toast
 
 ## Standalone & simple pages

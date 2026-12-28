@@ -130,7 +130,9 @@ const AddLineUpModal: React.FC<AddLineUpModalProps> = ({
             validationSchema={AddLineupSchema}
             onSubmit={handleAddLineUp}
           >
-            {({ errors, touched, submitCount, setFieldValue, setFieldTouched }) => (
+            {({ errors, touched, submitCount, setFieldValue, setFieldTouched }) => {
+              const teamError = touched.team_id || submitCount > 0 ? errors.team_id : undefined;
+              return (
               <Form noValidate className="flex w-full flex-col gap-7 overflow-auto">
                 <FocusFirstError />
                 {addLineUpIsError && (
@@ -142,13 +144,13 @@ const AddLineUpModal: React.FC<AddLineUpModalProps> = ({
                 )}
 
                 {/* Select Team */}
-                <FormField id="lineup-team" label="Team" layout="row" error={touched.team_id || submitCount > 0 ? errors.team_id : undefined}>
+                <FormField id="lineup-team" label="Team" layout="row" error={teamError}>
                     <select
                       id="lineup-team"
                       name="team_id"
                       required
-                      aria-describedby={touched.team_id || submitCount > 0 ? "lineup-team-error" : undefined}
-                      aria-invalid={Boolean((touched.team_id || submitCount > 0) && errors.team_id)}
+                      aria-describedby={teamError ? "lineup-team-error" : undefined}
+                      aria-invalid={Boolean(teamError)}
                       className="flex shadow-none px-4 py-2 bg-white rounded-lg border-[#D9D9D9] w-full items-center"
                       onChange={(e) => {
                         setFieldValue("team_id", e.target.value, Boolean(touched.team_id || submitCount));
@@ -202,8 +204,11 @@ const AddLineUpModal: React.FC<AddLineUpModalProps> = ({
                                   key={player._id}
                                   className="bg-white border-b dark:bg-gray-800 hover:bg-gray-50"
                                 >
-                                  <td className="w-4 p-4">
-                                    <div className="flex items-center">
+                                  <td className="w-12 p-2">
+                                    <label
+                                      htmlFor={`lineup-player-${player._id}`}
+                                      className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center"
+                                    >
                                       <input
                                         id={`lineup-player-${player._id}`}
                                         type="checkbox"
@@ -213,12 +218,12 @@ const AddLineUpModal: React.FC<AddLineUpModalProps> = ({
                                             handlePlayerSelection(selectedPlayer);
                                           }
                                         }}
-                                        className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
+                                        className="w-5 h-5 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
                                       />
-                                      <label className="sr-only" htmlFor={`lineup-player-${player._id}`}>
+                                      <span className="sr-only">
                                         Include {player.firstname} {player.lastname} in the starting lineup
-                                      </label>
-                                    </div>
+                                      </span>
+                                    </label>
                                   </td>
                                   <td className="px-6 py-4">
                                     {player.firstname} {player.lastname}
@@ -232,23 +237,20 @@ const AddLineUpModal: React.FC<AddLineUpModalProps> = ({
                     {!playersData?.length && <EmptyState title="No players available" description="Choose a team with registered players." />}
                 </fieldset>
 
-                <div className="flex border-0 justify-between w-full">
+                <div className="flex flex-col-reverse gap-3 border-0 sm:flex-row sm:justify-between w-full">
                   <Button
                     type="button"
-                    className={`font-semibold rounded-[0.5125rem] text-custom-primary-1 w-60 h-[2.5rem] px-4 justify-center items-center self-end hover:bg-white hover:border border-3 hover:border-custom-primary-1 hover:text-custom-primary-1`}
+                    className="font-semibold rounded-[0.5125rem] text-custom-primary-1 w-full sm:w-60 min-h-11 px-4 justify-center items-center hover:bg-white hover:border border-3 hover:border-custom-primary-1 hover:text-custom-primary-1"
                     onClick={() => setOpenModal(false)}
                   >
                     Cancel
                   </Button>
                   <Button
                     className={`${
-                      isAddLineUpLoading ? "bg-white" : "bg-custom-primary-1"
-                    }  ${
                       isAddLineUpLoading
-                        ? "border-custom-primary-1"
-                        : "border-white"
-                    }  font-semibold rounded-[0.5125rem]  text-white w-60 h-[2.5rem] px-4 justify-center items-center self-end hover:bg-custom-primary-2 hover:border border-3 hover:border-white hover:text-white`}
-                    disabled={isAddLineUpLoading}
+                        ? "bg-white border-custom-primary-1 text-custom-primary-1"
+                        : "bg-custom-primary-1 border-white text-white"
+                    } font-semibold rounded-[0.5125rem] w-full sm:w-60 min-h-11 px-4 justify-center items-center hover:bg-custom-primary-2 hover:border border-3 hover:border-white hover:text-white`}
                     loading={isAddLineUpLoading}
                     loadingLabel="Saving lineup..."
                     type="submit"
@@ -257,7 +259,8 @@ const AddLineUpModal: React.FC<AddLineUpModalProps> = ({
                   </Button>
                 </div>
               </Form>
-            )}
+              );
+            }}
           </Formik>
         </Modal.Body>
 
@@ -265,12 +268,15 @@ const AddLineUpModal: React.FC<AddLineUpModalProps> = ({
           openModal={openStatusModal}
           setOpenModal={setOpenStatusModal}
           setOpenParentModal={setOpenModal}
-          message={"You have successfully added a lineup."}
+          message={"Lineup saved."}
         />
         <AddItemErrorModal
           openModal={openStatussModal}
           setOpenModal={setOpenStatussModal}
-          message={"An error occurred while adding the lineup."}
+          message={
+            getApiErrorMessage(addLineUpError) ??
+            "We couldn't save the lineup. Check the form and try again."
+          }
         />
       </Dialog>
     </>
