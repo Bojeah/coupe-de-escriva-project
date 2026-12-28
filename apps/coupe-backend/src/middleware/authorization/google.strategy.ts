@@ -8,8 +8,7 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
     super({
       clientID: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-      callbackURL:
-        'https://coupe-de-escriva-backend.onrender.com/google/redirect',
+      callbackURL: `${(process.env.SERVER_URL || 'http://localhost:3000').replace(/\/+$/, '')}/user/google/redirect`,
       scope: ['email', 'profile'],
     });
   }

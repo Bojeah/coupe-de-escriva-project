@@ -7,8 +7,10 @@ import { transports, format } from 'winston';
 import 'winston-daily-rotate-file';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
+import { validateRequiredEnv } from './config/env.validation';
 
 async function bootstrap() {
+  validateRequiredEnv();
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     logger: WinstonModule.createLogger({
       transports: [

@@ -6,6 +6,7 @@ import PageLoader from "../../components/PageLoader";
 import MetaTags from "../../components/MetaTags";
 import EmptyState from "../../components/ui/EmptyState";
 import RequestError from "../../components/ui/RequestError";
+import { sanitizePostHtml } from "../../utils/sanitizeHtml";
 
 const PostPage = () => {
   const params = useParams();
@@ -57,11 +58,7 @@ const PostPage = () => {
             </div>
             <div
               dangerouslySetInnerHTML={{
-                // @ts-expect-error post content may be absent from API response
-                __html: postData?.content?.replace(
-                  /<a\b([^>]*)>(.*?)<\/a>/g,
-                  `<a $1 style='color: #0F5EFE;'>$2</a>`
-                ),
+                __html: sanitizePostHtml(postData?.content),
               }}
               className="text-lg"
             ></div>
