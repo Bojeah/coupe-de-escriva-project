@@ -37,12 +37,17 @@ const RecoverPassword = () => {
     } catch (error: unknown) {
       if (axios.isAxiosError(error) && error.response?.status === 429) {
         setMessage("Too many requests. Wait a few minutes, then try again.");
-      } else if (axios.isAxiosError(error) && !error.response) {
+        setMessageIsError(true);
+      } else if (axios.isAxiosError(error) && (!error.response || error.code === "ECONNABORTED")) {
         setMessage("We couldn't send that right now. Check your connection and try again.");
+        setMessageIsError(true);
+      } else if (axios.isAxiosError(error) && error.response && error.response.status >= 500) {
+        setMessage("Something went wrong on our side. Please try again in a few minutes.");
+        setMessageIsError(true);
       } else {
         setMessage("If an account exists for this email, reset instructions are on the way. Check your inbox and spam folder.");
+        setMessageIsError(false);
       }
-      setMessageIsError(true);
     } finally {
       setSubmitting(false);
     }
