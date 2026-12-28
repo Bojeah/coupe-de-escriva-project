@@ -1,4 +1,5 @@
 import PageLayout from "../../components/PageLayout";
+import PageLoader from "../../components/PageLoader";
 import { Suspense, lazy } from "react";
 import "swiper/css";
 import MetaTags from "../../components/MetaTags";
@@ -15,28 +16,27 @@ const HomePage = () => {
   return (
     <PageLayout>
       <>
-        <MetaTags
-        />
+        <MetaTags />
         <div className="w-full flex flex-col gap-20">
-          <Suspense fallback={null}>
+          <Suspense fallback={<PageLoader label="Loading overview..." />}>
             <HeroSection />
           </Suspense>
-          <Suspense fallback={null}>
+          <Suspense fallback={<PageLoader label="Loading upcoming fixtures..." />}>
             <HomeFixtures />
           </Suspense>
-          <Suspense fallback={null}>
+          <Suspense fallback={<PageLoader label="Loading standings..." />}>
             <HomeStandings />
           </Suspense>
-          <Suspense fallback={null}>
+          <Suspense fallback={<PageLoader label="Loading banner..." />}>
             <HomeBanner />
           </Suspense>
-          <Suspense fallback={null}>
+          <Suspense fallback={<PageLoader label="Loading teams..." />}>
             <HomeTeams />
           </Suspense>
-          <Suspense fallback={null}>
+          <Suspense fallback={<PageLoader label="Loading highlights..." />}>
             <HomeHighlights />
           </Suspense>
-          <Suspense fallback={null}>
+          <Suspense fallback={<PageLoader label="Loading news and stories..." />}>
             <HomePosts />
           </Suspense>
         </div>

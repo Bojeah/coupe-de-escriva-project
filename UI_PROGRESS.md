@@ -31,7 +31,7 @@ Tracking Phase 2 work one component/page at a time. No theme colours changed (co
 - [x] `TeamsPage.tsx` — semantic `h1`, accessible link names, decorative logo `alt=""`
 
 ## Home page & widgets
-- [ ] `HomePage.tsx` — section `Suspense` fallbacks using `PageLoader`
+- [x] `HomePage.tsx` — section `Suspense` fallbacks using `PageLoader`
 - [ ] `HomeFixtures.tsx` — loading/empty/error/retry, label association, logo alt, live text
 - [ ] `HomeStandings.tsx` — loading/empty/error/retry, label association, semantic table, movement labels
 - [ ] `HomeTeams.tsx` — heading, accessible link names, decorative logo `alt=""`
