@@ -1,5 +1,5 @@
 import { Modal } from "flowbite-react";
-import { ReactNode } from "react";
+import { ReactNode, RefObject } from "react";
 
 interface DialogProps {
   open: boolean;
@@ -9,6 +9,7 @@ interface DialogProps {
   size?: "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl" | "6xl" | "7xl";
   dismissible?: boolean;
   headerClassName?: string;
+  initialFocus?: number | RefObject<HTMLElement>;
 }
 
 const Dialog = ({
@@ -19,8 +20,15 @@ const Dialog = ({
   size = "lg",
   dismissible = true,
   headerClassName = "text-[#1C274C] text-[1.7rem] font-semibold flex justify-center items-center w-full",
+  initialFocus,
 }: DialogProps) => (
-  <Modal show={open} onClose={onClose} size={size} dismissible={dismissible}>
+  <Modal
+    show={open}
+    onClose={onClose}
+    size={size}
+    dismissible={dismissible}
+    initialFocus={initialFocus}
+  >
     <Modal.Header className={headerClassName}>{title}</Modal.Header>
     {children}
   </Modal>

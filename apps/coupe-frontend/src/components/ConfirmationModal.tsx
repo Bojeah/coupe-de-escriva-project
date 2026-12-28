@@ -1,8 +1,9 @@
-import { useCallback, useState } from "react";
-import ButtonSpinner from "./ButtonSpinner";
+import { useCallback, useRef, useState } from "react";
 import AddItemSuccessModal from "./AddItemSuccessModal";
 import AddItemErrorModal from "./AddItemErrorModal";
 import Dialog from "./ui/Dialog";
+import Button from "./ui/Button";
+import { getApiErrorMessage } from "../utils/constants";
 
 interface ConfirmationModalProps {
   openModal: boolean;
@@ -13,6 +14,9 @@ interface ConfirmationModalProps {
   actionLabel: string;
   successMessage: string;
 }
+
+const DEFAULT_ERROR_MESSAGE =
+  "We couldn't complete this action. Check your connection and try again.";
 
 const ConfirmationModal = ({
   openModal,
@@ -26,35 +30,35 @@ const ConfirmationModal = ({
   const [isConfirmationLoading, setIsConfirmationLoading] = useState(false);
   const [openStatusModal, setOpenStatusModal] = useState(false);
   const [openStatussModal, setOpenStatussModal] = useState(false);
+  const [errorMessage, setErrorMessage] = useState(DEFAULT_ERROR_MESSAGE);
+  const cancelButtonRef = useRef<HTMLButtonElement>(null);
 
-  const handleConfirmationFunction = useCallback(
-    async () => {
-      setIsConfirmationLoading(true);
+  const handleConfirmationFunction = useCallback(async () => {
+    setIsConfirmationLoading(true);
 
-      try {
-        const response = await confirmationFunction();
+    try {
+      const response = await confirmationFunction();
 
-        if (response?.data) {
-          setOpenStatusModal(true);
-        }
-
-        if (response?.error) {
-          setOpenStatussModal(true);
-        }
-      } catch (error) {
-        console.error(error);
-        setOpenStatussModal(true);
-      } finally {
-        setIsConfirmationLoading(false);
+      if (response?.data) {
+        setOpenStatusModal(true);
       }
-    },
-    [
-      confirmationFunction,
-      setIsConfirmationLoading,
-      setOpenStatusModal,
-      setOpenStatussModal,
-    ]
-  );
+
+      if (response?.error) {
+        setErrorMessage(
+          getApiErrorMessage(response.error) ?? DEFAULT_ERROR_MESSAGE
+        );
+        setOpenStatussModal(true);
+      }
+    } catch (error) {
+      console.error(error);
+      setErrorMessage(getApiErrorMessage(error) ?? DEFAULT_ERROR_MESSAGE);
+      setOpenStatussModal(true);
+    } finally {
+      setIsConfirmationLoading(false);
+    }
+  }, [confirmationFunction]);
+
+  const busy = Boolean(isLoading || isConfirmationLoading);
 
   return (
     <>
@@ -64,31 +68,32 @@ const ConfirmationModal = ({
         open={openModal}
         onClose={() => setOpenModal(false)}
         title="Confirm match action"
+        initialFocus={cancelButtonRef}
       >
         <div className="flex flex-col justify-center gap-8 px-8 pb-8 pt-6">
           <p className="font-semibold text-base text-black">{message}</p>
         </div>
 
-        <div className="flex w-full justify-between gap-4 px-6 pb-6">
+        <div className="flex w-full flex-col-reverse gap-4 px-6 pb-6 sm:flex-row sm:justify-between">
           <button
+            ref={cancelButtonRef}
             type="button"
-            className={`font-semibold rounded-[0.5125rem] text-custom-primary-1 w-60 h-[2.5rem] px-4 justify-center items-center self-end hover:bg-white hover:border border-3 hover:border-custom-primary-1 hover:text-custom-primary-1`}
+            className="font-semibold rounded-[0.5125rem] text-custom-primary-1 w-full sm:w-60 min-h-11 px-4 justify-center items-center hover:bg-white hover:border border-3 hover:border-custom-primary-1 hover:text-custom-primary-1"
             onClick={() => setOpenModal(false)}
           >
             Cancel
           </button>
-          <button
+          <Button
             type="button"
             className={`${
-              isLoading || isConfirmationLoading ? "bg-white" : "bg-custom-primary-1"
-            }  ${
-              isLoading || isConfirmationLoading ? "border-custom-primary-1" : "border-white"
-            }  font-semibold rounded-[0.5125rem]  text-white w-60 h-[2.5rem] px-4 justify-center items-center self-end hover:bg-custom-primary-2 hover:border border-3 hover:border-white hover:text-white`}
-            disabled={isLoading || isConfirmationLoading}
+              busy ? "bg-white border-custom-primary-1 text-custom-primary-1" : "bg-custom-primary-1 border-white text-white"
+            } font-semibold rounded-[0.5125rem] w-full sm:w-60 min-h-11 px-4 justify-center items-center hover:bg-custom-primary-2 hover:border border-3 hover:border-white hover:text-white`}
+            loading={busy}
+            loadingLabel={`${actionLabel}...`}
             onClick={handleConfirmationFunction}
           >
-            {isLoading || isConfirmationLoading ? <ButtonSpinner /> : actionLabel}
-          </button>
+            {actionLabel}
+          </Button>
         </div>
 
         <AddItemSuccessModal
@@ -100,7 +105,7 @@ const ConfirmationModal = ({
         <AddItemErrorModal
           openModal={openStatussModal}
           setOpenModal={setOpenStatussModal}
-          message={"An error occurred while performing this operation"}
+          message={errorMessage}
         />
       </Dialog>
     </>

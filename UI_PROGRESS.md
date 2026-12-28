@@ -8,7 +8,7 @@ Tracking Phase 2 work one component/page at a time. No theme colours changed (co
 
 ## Shared components & status dialogs
 - [x] `Toast.tsx` / `AddItemSuccessModal.tsx` — prevent success toast unmounting when parent modal closes
-- [ ] `ConfirmationModal.tsx` — default focus on Cancel, progress label on confirm button, safe error copy
+- [x] `ConfirmationModal.tsx` — default focus on Cancel, progress label on confirm button, safe error copy
 - [ ] `Footer.tsx` — meaningful logo alt text
 - [ ] `HeroSection.tsx` — semantic heading & meaningful collage alt text
 
