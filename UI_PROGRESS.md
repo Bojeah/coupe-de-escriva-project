@@ -36,7 +36,7 @@ Tracking Phase 2 work one component/page at a time. No theme colours changed (co
 - [x] `HomeStandings.tsx` — loading/empty/error/retry, label association, semantic table, movement labels
 - [x] `HomeTeams.tsx` — heading, accessible link names, decorative logo `alt=""`
 - [x] `HomeHighlights.tsx` — heading, semantic link, carousel pause/resume, loading/empty/error/retry
-- [ ] `HomePosts.tsx` — heading, semantic link, image alt, carousel pause/resume, loading/empty/error/retry
+- [x] `HomePosts.tsx` — heading, semantic link, image alt, carousel pause/resume, loading/empty/error/retry
 - [ ] `HomePictures.tsx` — heading, label association, image alt, carousel pause/resume, loading/empty/error/retry, slide key
 
 ## Data & table pages
