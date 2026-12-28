@@ -26,7 +26,7 @@ Tracking Phase 2 work one component/page at a time. No theme colours changed (co
 - [x] `AddMatchStatsModal.tsx` — conditional `aria-describedby`, `getApiErrorMessage`, lift success toast
 
 ## Standalone & simple pages
-- [ ] `NotFound.tsx` — semantic `h1`, meaningful alt text, preserve `:focus-visible` outlines
+- [x] `NotFound.tsx` — semantic `h1`, meaningful alt text, preserve `:focus-visible` outlines
 - [ ] `FantasyCoupePage.tsx` — semantic `h1` and next-step link (colour unchanged pending approval)
 - [ ] `TeamsPage.tsx` — semantic `h1`, accessible link names, decorative logo `alt=""`
 
