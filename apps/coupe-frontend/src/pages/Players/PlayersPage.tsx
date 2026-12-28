@@ -80,17 +80,17 @@ const PlayersPage = () => {
           title={"Players | Coupe de Escriva"}
           pageUrl={window.location.href}
         />
-        {isLoadingPlayers || isLoadingTeams ? (
-          <PageLoader label="Loading players..." />
-        ) : teamsError || playersError ? (
-          <RequestError onRetry={() => {
-            if (teamsError) void refetchTeams();
-            if (playersError) void refetchPlayers();
-          }} />
-        ) : (
-          <>
-            <div className="flex flex-col gap-8 md:gap-12">
-            <h1 className="text-3xl md:text-4xl font-bold">Players</h1>
+        <div className="flex flex-col gap-8 md:gap-12">
+          <h1 className="text-3xl md:text-4xl font-bold">Players</h1>
+          {isLoadingPlayers || isLoadingTeams ? (
+            <PageLoader label="Loading players..." />
+          ) : teamsError || playersError ? (
+            <RequestError onRetry={() => {
+              if (teamsError) void refetchTeams();
+              if (playersError) void refetchPlayers();
+            }} />
+          ) : (
+            <>
               <div className="flex flex-col md:flex-row md:gap-12 gap-4">
                 <div className="flex flex-col gap-2">
                   <p className="font-medium text-base">Season</p>
@@ -352,18 +352,18 @@ const PlayersPage = () => {
                         </Accordion.Panel>
                       ))}
               </Accordion> : <EmptyState title="No players available" description="There are no players registered for this season and division." />}
-            </div>
-            <AddPlayerModal
-              openModal={openAddPlayerModal}
-              setOpenModal={setOpenAddPlayerModal}
-            />
-            <EditPlayerModal
-              openModal={openEditPlayerModal}
-              setOpenModal={setOpenEditPlayerModal}
-              playerId={editPlayerId}
-            />
-          </>
-        )}
+              <AddPlayerModal
+                openModal={openAddPlayerModal}
+                setOpenModal={setOpenAddPlayerModal}
+              />
+              <EditPlayerModal
+                openModal={openEditPlayerModal}
+                setOpenModal={setOpenEditPlayerModal}
+                playerId={editPlayerId}
+              />
+            </>
+          )}
+        </div>
       </>
     </PageLayout>
   );

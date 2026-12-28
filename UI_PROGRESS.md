@@ -52,7 +52,7 @@ Tracking Phase 2 work one component/page at a time. No theme colours changed (co
 - [x] `ResetPassword.tsx` — pad password toggle, style disabled submit button, differentiate confirm toggle label
 - [x] `MatchesPage.tsx` — keep `<h1>` visible when `RequestError` renders
 - [x] `StatsPage.tsx` — keep `<h1>` visible when `RequestError` renders
-- [ ] `PlayersPage.tsx` — keep `<h1>` visible when `RequestError` renders
+- [x] `PlayersPage.tsx` — keep `<h1>` visible when `RequestError` renders
 - [ ] `PicturesPage.tsx` — keep `<h1>` visible when `RequestError` renders
 - [ ] `TeamDetails.tsx` — keep `<h1>` visible on `RequestError` and avoid duplicate `Team not found` heading
 
