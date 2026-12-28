@@ -44,7 +44,7 @@ const Footer = () => {
             <div className="flex gap-3 items-center">
               <img
                 src="/assets/images/coupe-logo.svg"
-                alt="Logo"
+                alt=""
                 className="w-fit h-[4rem] flex self-start"
               />
               <div className="flex flex-col py-4 gap-6">
