@@ -17,7 +17,12 @@ import RequestError from "../../components/ui/RequestError";
 const StatsPage = () => {
   const [selectedType, setSelectedType] = useState("mens");
 
-  const { data: seasonsData, isError: seasonsError, refetch: refetchSeasons } = useGetSeasonsQuery();
+  const {
+    data: seasonsData,
+    isLoading: isLoadingSeasons,
+    isError: seasonsError,
+    refetch: refetchSeasons,
+  } = useGetSeasonsQuery();
   const defaultSeason = seasonsData?.find(
     (season) => season.currentSeason
   );
@@ -106,7 +111,7 @@ const StatsPage = () => {
           title={"Stats | Coupe de Escriva"}
           pageUrl={window.location.href}
         />
-        {isLoadingPlayers ? (
+        {isLoadingSeasons || isLoadingPlayers ? (
           <PageLoader label="Loading player stats..." />
         ) : seasonsError || playersError ? (
           <RequestError onRetry={() => {
@@ -200,59 +205,86 @@ const StatsPage = () => {
                 </div>
               </div>
             </div>
-            <div className="mt-12 flex flex-col gap-8">
-              <div className="font-bold uppercase text-2xl md:text-3xl">
+            <section className="mt-12 flex flex-col gap-8">
+              <h2 className="font-bold uppercase text-2xl md:text-3xl">
                 {selectedStat}
-              </div>
-              <div>
-                <div className="flex flex-col md:w-full  overflow-x-auto">
-                  <div className=" text-xs rounded-lg text-gray-700 uppercase bg-gray-50 grid grid-cols-11 md:grid-cols-12 font-semibold md:justify-between px-3 py-5 items-center text-center gap-8 h-auto w-full">
-                    <p className="col-span-3 md:col-span-1">Pos</p>
-                    <p className="flex col-span-6 md:col-span-5">Player</p>
-                    <p className="md:flex hidden md:col-span-4">Team</p>
-                    <p className="col-span-2">Stats</p>
-                  </div>
-                  {processedPlayers.length !== 0 ? (
-                    <>
-                      {processedPlayers?.map((player, index: number) => (
-                        <div key={player._id}>
-                          <div
-                            key={index}
-                            className={`border-b grid grid-cols-11 md:grid-cols-12 h-auto gap-8 border-gray-300 px-3 py-5 w-full items-center justify-between`}
-                          >
-                            <div className="flex justify-around col-span-3 items-center  md:col-span-1 font-bold ">
-                              {player.position}.
+              </h2>
+              {processedPlayers.length !== 0 ? (
+                <div
+                  className="w-full overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-custom-primary-1"
+                  tabIndex={0}
+                  role="region"
+                  aria-label={`${selectedStat} leaderboard`}
+                >
+                  <table className="w-full border-collapse text-left">
+                    <caption className="sr-only">
+                      {activeSportMenu?.sport} {selectedType} {selectedStat} rankings
+                    </caption>
+                    <thead className="text-xs text-gray-700 uppercase bg-gray-50 font-semibold">
+                      <tr>
+                        <th scope="col" className="px-3 py-5 text-center">
+                          Pos
+                        </th>
+                        <th scope="col" className="px-3 py-5">
+                          Player
+                        </th>
+                        <th scope="col" className="hidden md:table-cell px-3 py-5">
+                          Team
+                        </th>
+                        <th scope="col" className="px-3 py-5 text-center">
+                          Stats
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {processedPlayers.map((player) => (
+                        <tr
+                          key={player._id}
+                          className="border-b border-gray-300"
+                        >
+                          <td className="px-3 py-5 font-bold">
+                            <span className="flex items-center justify-center gap-2">
+                              <span>{player.position}.</span>
                               <img
                                 src={`/assets/images/${player.team.name?.toLowerCase().replace(/\s+/g, "-")}-logo.svg`}
-                                alt="Logo"
-                                className="w-fit h-8 md:hidden flex"
+                                alt=""
+                                className="w-fit h-8 md:hidden"
                               />
-                            </div>
-
-                            <div className="font-semibold col-span-6 md:col-span-5 whitespace-nowrap">{`${player.firstname} ${player.lastname}`}</div>
-                            <div className="md:flex hidden md:col-span-4 items-center gap-4">
+                            </span>
+                          </td>
+                          <th scope="row" className="px-3 py-5 font-semibold">
+                            <span>{`${player.firstname} ${player.lastname}`}</span>
+                            <span className="block text-xs font-normal text-gray-600 md:hidden">
+                              {player.team.name}
+                            </span>
+                          </th>
+                          <td className="hidden md:table-cell px-3 py-5">
+                            <span className="flex items-center gap-4">
                               <img
                                 src={`/assets/images/${player.team.name?.toLowerCase().replace(/\s+/g, "-")}-logo.svg`}
-                                alt="Logo"
-                                className="w-fit h-8"
+                                alt=""
+                                className="w-fit h-8 shrink-0"
                               />
-                              <p className="font-semibold whitespace-nowrap">
+                              <span className="font-semibold whitespace-nowrap">
                                 {player.team.name}
-                              </p>
-                            </div>
-                            <p className="font-bold flex col-span-2 justify-center">
-                              {player.stats?.[selectedStat] ?? 0}
-                            </p>
-                          </div>
-                        </div>
+                              </span>
+                            </span>
+                          </td>
+                          <td className="px-3 py-5 font-bold text-center">
+                            {player.stats?.[selectedStat] ?? 0}
+                          </td>
+                        </tr>
                       ))}
-                    </>
-                  ) : (
-                    <EmptyState title={`No ${selectedStat} stats available`} description={`No player stats are available for ${activeSportMenu?.sport} ${selectedType} in this season.`} />
-                  )}
+                    </tbody>
+                  </table>
                 </div>
-              </div>
-            </div>
+              ) : (
+                <EmptyState
+                  title={`No ${selectedStat} stats available`}
+                  description={`No player stats are available for ${activeSportMenu?.sport} ${selectedType} in this season.`}
+                />
+              )}
+            </section>
           </>
         )}
       </>
