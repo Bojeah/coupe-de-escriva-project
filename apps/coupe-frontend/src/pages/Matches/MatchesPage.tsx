@@ -103,19 +103,19 @@ const MatchesPage = () => {
           title={"Fixtures & Results | Coupe de Escriva"}
           pageUrl={window.location.href}
         />
-        {isLoadingfixtureResults ? (
-          <PageLoader label="Loading fixtures and results..." />
-        ) : seasonsError || fixturesError ? (
-          <RequestError onRetry={() => {
-            if (seasonsError) void refetchSeasons();
-            if (fixturesError) void refetchFixtures();
-          }} />
-        ) : (
-          <>
-            <div className="flex flex-col gap-12">
-              <h1 className="text-3xl md:text-4xl font-bold">
-                Fixtures & Results
-              </h1>
+        <div className="flex flex-col gap-12">
+          <h1 className="text-3xl md:text-4xl font-bold">
+            Fixtures & Results
+          </h1>
+          {isLoadingfixtureResults ? (
+            <PageLoader label="Loading fixtures and results..." />
+          ) : seasonsError || fixturesError ? (
+            <RequestError onRetry={() => {
+              if (seasonsError) void refetchSeasons();
+              if (fixturesError) void refetchFixtures();
+            }} />
+          ) : (
+            <>
               <div className="flex flex-col md:flex-row md:gap-12 gap-4">
                 <div className="flex flex-col gap-2" role="group" aria-labelledby="matches-season-label">
                   <p id="matches-season-label" className="font-medium text-base md:text-lg">Season</p>
@@ -265,13 +265,13 @@ const MatchesPage = () => {
                   ))}
               </div>
               )}
-            </div>
-            <AddMatchModal
-              openModal={openAddFixtureModal}
-              setOpenModal={setOpenAddFixtureModal}
-            />
-          </>
-        )}
+              <AddMatchModal
+                openModal={openAddFixtureModal}
+                setOpenModal={setOpenAddFixtureModal}
+              />
+            </>
+          )}
+        </div>
       </>
     </PageLayout>
   );
