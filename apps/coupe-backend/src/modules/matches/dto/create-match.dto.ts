@@ -1,91 +1,155 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
+import {
+  IsArray,
+  IsBoolean,
+  IsDate,
+  IsEnum,
+  IsMongoId,
+  IsNumber,
+  IsObject,
+  IsOptional,
+  Min,
+  ValidateNested,
+} from 'class-validator';
 import { Types } from 'mongoose';
 import { GameWeek, PlayerStats } from '../interfaces/match.interfaces';
+import { Division, Sports } from '../../teams/interfaces/team.interfaces';
 
-// DTO for player lineup
 export class PlayerLineupDto {
   @ApiProperty()
+  @IsMongoId()
   player_id: Types.ObjectId;
 
-  @ApiProperty()
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsObject()
   stats?: PlayerStats;
 
   @ApiProperty()
+  @IsBoolean()
   isSubstitute: boolean;
 }
 
-// DTO for team lineup
 export class TeamLineupDto {
   @ApiProperty()
+  @IsMongoId()
   team_id: Types.ObjectId;
 
   @ApiProperty({ type: [PlayerLineupDto] })
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => PlayerLineupDto)
   players: PlayerLineupDto[];
 }
 
-// DTO for fixture
+export class FixtureResultScoreDto {
+  @ApiProperty()
+  @IsNumber()
+  @Min(0)
+  home_team_score: number;
+
+  @ApiProperty()
+  @IsNumber()
+  @Min(0)
+  away_team_score: number;
+}
+
+export class FixtureLineupsDto {
+  @ApiProperty({ required: false, type: TeamLineupDto })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => TeamLineupDto)
+  home?: TeamLineupDto;
+
+  @ApiProperty({ required: false, type: TeamLineupDto })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => TeamLineupDto)
+  away?: TeamLineupDto;
+}
+
 export class FixtureDto {
   @ApiProperty()
+  @IsMongoId()
   home_team_id: Types.ObjectId;
 
   @ApiProperty()
+  @IsMongoId()
   away_team_id: Types.ObjectId;
 
   @ApiProperty()
+  @Type(() => Date)
+  @IsDate()
   date: Date;
 
-  @ApiProperty()
-  result?: {
-    home_team_score: number;
-    away_team_score: number;
-  };
+  @ApiProperty({ required: false, type: FixtureResultScoreDto })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => FixtureResultScoreDto)
+  result?: FixtureResultScoreDto;
 
-  @ApiProperty()
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsBoolean()
   isLive?: boolean;
 
-  @ApiProperty({ type: TeamLineupDto })
-  lineup?: {
-    home?: TeamLineupDto;
-    away?: TeamLineupDto;
-  };
+  @ApiProperty({ required: false, type: FixtureLineupsDto })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => FixtureLineupsDto)
+  lineup?: FixtureLineupsDto;
 
-  @ApiProperty()
+  @ApiProperty({ required: false, enum: GameWeek })
+  @IsOptional()
+  @IsEnum(GameWeek)
   gameweek?: GameWeek;
 }
 
-// DTO for fixture result properties
 export class FixtureResultDto {
-  @ApiProperty()
+  @ApiProperty({ enum: Sports })
+  @IsEnum(Sports)
   sport: string;
 
-  @ApiProperty()
+  @ApiProperty({ enum: Division })
+  @IsEnum(Division)
   division: string;
 
   @ApiProperty()
+  @IsMongoId()
   season: Types.ObjectId;
 
   @ApiProperty({ type: FixtureDto })
+  @ValidateNested()
+  @Type(() => FixtureDto)
   fixtures: FixtureDto;
 }
 
 export class SubstitutionDto {
   @ApiProperty()
-  team: Types.ObjectId; // Indicates the team making the substitution
+  @IsMongoId()
+  team: Types.ObjectId;
 
   @ApiProperty()
-  playerOutId: Types.ObjectId; // ID of the player going out
+  @IsMongoId()
+  playerOutId: Types.ObjectId;
 
   @ApiProperty()
-  playerInId: Types.ObjectId; // ID of the player coming in
+  @IsMongoId()
+  playerInId: Types.ObjectId;
 }
 
 export class UpdateStatsDto {
   @ApiProperty()
-  team: Types.ObjectId; // Indicates the team for which the stats are being updated
+  @IsMongoId()
+  team: Types.ObjectId;
 
   @ApiProperty()
+  @IsObject()
   stat: PlayerStats;
 
   @ApiProperty({ required: false })
-  player_id?: Types.ObjectId; // Optional player ID if the stat is player-specific
+  @IsOptional()
+  @IsMongoId()
+  player_id?: Types.ObjectId;
 }

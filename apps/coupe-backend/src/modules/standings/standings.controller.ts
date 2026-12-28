@@ -16,6 +16,8 @@ import {
 import { Response } from 'express';
 import { StandingsService } from './standings.service';
 import { StandingDto } from './dto/create-standing.dto';
+import { UpdateStandingsDto } from './dto/update-standing.dto';
+import { ParseObjectIdPipe } from '@/pipes/parse-object-id.pipe';
 import { ApiTags } from '@nestjs/swagger';
 import { Role } from '../users/interfaces/user.interfaces';
 import { Roles } from '@/middleware/authorization/roles.decorator';
@@ -70,7 +72,7 @@ export class StandingsController {
   @Get('/season/:seasonId')
   @UsePipes(new ValidationPipe({ transform: true })) // Transforming the parameter to ObjectId
   async getStandingsBySeason(
-    @Param('seasonId') seasonId: string, // Using Types.ObjectId
+    @Param('seasonId', ParseObjectIdPipe) seasonId: string, // Using Types.ObjectId
     @Res() res: Response,
   ) {
     try {
@@ -86,7 +88,7 @@ export class StandingsController {
   @Get('/:seasonId/:division/:sport')
   @UsePipes(new ValidationPipe({ transform: true })) // Transforming the parameter to ObjectId
   async getStandingsBySeasonDivisionSport(
-    @Param('seasonId') seasonId: string, // Using Types.ObjectId
+    @Param('seasonId', ParseObjectIdPipe) seasonId: string, // Using Types.ObjectId
     @Param('division') division: string,
     @Param('sport') sport: string,
     @Res() res: Response,
@@ -109,8 +111,8 @@ export class StandingsController {
   @Roles(Role.Admin)
   @Patch('/:id')
   async updateStanding(
-    @Param('id') id: string,
-    @Body() standingDto: StandingDto,
+    @Param('id', ParseObjectIdPipe) id: string,
+    @Body() standingDto: UpdateStandingsDto,
     @Res() res: Response,
   ) {
     try {
@@ -128,7 +130,7 @@ export class StandingsController {
   @Roles(Role.Admin)
   @Delete(':id')
   async delete(
-    @Param('id') id: string,
+    @Param('id', ParseObjectIdPipe) id: string,
     @Res() res: Response,
   ): Promise<Response<void>> {
     try {

@@ -1,9 +1,12 @@
-// standings.dto.ts
+import { Type } from 'class-transformer';
 import {
-  IsString,
+  IsArray,
+  IsMongoId,
   IsNotEmpty,
   IsNumber,
   IsOptional,
+  IsString,
+  Min,
   ValidateNested,
 } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
@@ -13,26 +16,40 @@ import {
   VolleyballStandingMetric,
 } from '../interfaces/standing.interfaces';
 
-export class StandingDto {
+export class StandingMetricDto {
   @ApiProperty()
   @IsString()
+  @IsNotEmpty()
+  metric:
+    | FootballStandingMetric
+    | BasketballStandingMetric
+    | VolleyballStandingMetric;
+
+  @ApiProperty()
+  @IsNumber()
+  value: number;
+}
+
+export class StandingDto {
+  @ApiProperty()
+  @IsMongoId()
   team: string;
 
   @ApiProperty()
+  @IsMongoId()
   season: string;
 
   @ApiProperty()
   @IsNumber()
+  @Min(1)
   position: number;
 
-  @ApiProperty({ type: 'array', items: { type: 'object' } })
+  @ApiProperty({ type: [StandingMetricDto] })
+  @IsArray()
   @IsNotEmpty()
   @ValidateNested({ each: true })
-  metrics: (
-    | { metric: FootballStandingMetric; value: number }
-    | { metric: BasketballStandingMetric; value: number }
-    | { metric: VolleyballStandingMetric; value: number }
-  )[];
+  @Type(() => StandingMetricDto)
+  metrics: StandingMetricDto[];
 
   @ApiProperty({ required: false })
   @IsOptional()

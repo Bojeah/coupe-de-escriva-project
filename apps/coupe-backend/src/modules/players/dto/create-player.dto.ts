@@ -1,5 +1,14 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsEnum, IsObject, IsOptional, IsString } from 'class-validator';
+import {
+  IsEnum,
+  IsMongoId,
+  IsNotEmpty,
+  IsNumber,
+  IsObject,
+  IsOptional,
+  IsString,
+  Min,
+} from 'class-validator';
 import {
   BasketballPosition,
   FootballPosition,
@@ -10,20 +19,26 @@ import {
 export class PlayerDto {
   @ApiProperty()
   @IsString()
+  @IsNotEmpty()
   firstname: string;
 
   @ApiProperty()
   @IsString()
+  @IsNotEmpty()
   lastname: string;
 
   @ApiProperty()
+  @IsNumber()
+  @Min(0)
   playerNumber: number;
 
   @ApiProperty()
+  @IsMongoId()
   season: any;
 
   @ApiProperty()
   @IsString()
+  @IsNotEmpty()
   position: FootballPosition | BasketballPosition | VolleyballPosition;
 
   @ApiProperty({ enum: PlayerRole })
@@ -31,14 +46,15 @@ export class PlayerDto {
   playerRole: PlayerRole;
 
   @ApiProperty()
+  @IsMongoId()
   team: any;
 
-  @ApiProperty()
+  @ApiProperty({ required: false })
   @IsOptional()
   @IsString()
   profileImage?: string;
 
-  @ApiProperty()
+  @ApiProperty({ required: false })
   @IsOptional()
   @IsObject()
   stats?: {

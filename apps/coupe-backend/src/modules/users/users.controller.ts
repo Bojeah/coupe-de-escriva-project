@@ -1,11 +1,16 @@
+import { Model } from 'mongoose';
 import { Response } from 'express';
 import { ApiTags } from '@nestjs/swagger';
 import { UserService } from './users.service';
+import { InjectModel } from '@nestjs/mongoose';
 import { ConfigService } from '@nestjs/config';
 import { MailService } from '../mail/mail.service';
 import { ResetPasswordDto } from './dto/create-user.dto';
 import { Role, UserProps } from './interfaces/user.interfaces';
 import HttpStatusCodes from '../../configurations/HttpStatusCodes';
+import { Roles } from '@/middleware/authorization/roles.decorator';
+import { RolesGuard } from '@/middleware/authorization/guards/roles.guard';
+import { VerifyLogin } from '@/middleware/authorization/verifylogin.strategy';
 import {
   Controller,
   Get,
@@ -15,20 +20,23 @@ import {
   Body,
   Param,
   Query,
+  UseGuards,
   UsePipes,
   ValidationPipe,
   Put,
   HttpException,
   HttpStatus,
-  UseGuards,
+  Request,
+  UnauthorizedException,
 } from '@nestjs/common';
 import {
   ChangePasswordDto,
   CreateUserDto,
+  GoogleLoginDto,
   LoginUserDto,
   UpdateUserDto,
 } from './dto/create-user.dto';
-import { VerifyLogin } from '@/middleware/authorization/verifylogin.strategy';
+import { AuthGuard } from '@nestjs/passport';
 
 @ApiTags('user')
 @Controller('user')
@@ -89,9 +97,6 @@ export class UserController {
 
       const userObject = await this.userService.create(body, [Role.User]);
       const { password, createdAt, updatedAt, ...user } = userObject.toObject();
-      void password;
-      void createdAt;
-      void updatedAt;
 
       const newUserData = await this.userService.findOneByEmail(body.email);
       if (!user.isVerified) this.userService.createUserEmailToken(newUserData);
@@ -124,9 +129,6 @@ export class UserController {
         throw new HttpException(loggedUser.msg, HttpStatusCodes.BAD_REQUEST);
 
       const { password, createdAt, updatedAt, ...user } = userData.toObject();
-      void password;
-      void createdAt;
-      void updatedAt;
 
       if (!userData.isVerified) this.userService.createUserEmailToken(userData);
 
@@ -137,27 +139,23 @@ export class UserController {
         token: loggedUser.token,
       });
     } catch (error) {
-      console.log(error);
+      console.log(error)
       return res
         .status(error.status || HttpStatus.INTERNAL_SERVER_ERROR)
         .json({ message: error.message });
     }
   }
-
+  
   @Post('login-with-google')
-  async loginWithGoogle(
-    @Body() body: { accessToken: string },
-    @Res() res: any,
-  ): Promise<any> {
+  async loginWithGoogle(@Body() body: GoogleLoginDto, @Res() res: any): Promise<any> {
     try {
       const result = await this.userService.loginWithGoogle(body.accessToken);
       return res.status(HttpStatus.OK).json(result);
     } catch (error) {
-      return res
-        .status(HttpStatus.BAD_REQUEST)
-        .json({ message: error.message });
+      return res.status(HttpStatus.BAD_REQUEST).json({ message: error.message });
     }
   }
+
 
   @Post('request-password')
   async requestPassword(
@@ -261,11 +259,13 @@ export class UserController {
     @Res() res: any,
   ): Promise<void> {
     try {
+      const user = await this.userService.findOneByid(body.id);
+      if (!user)
+        throw new HttpException('User not found', HttpStatusCodes.FORBIDDEN);
+
       const { msg, statusCode } = await this.userService.updateUserPassword({
-        id: body.id,
-        code: body.code,
-        password: body.password,
-        cpassword: body.cpassword,
+        email: user.email,
+        ...body,
       });
 
       return res.status(statusCode).send({ msg, changed: true });
