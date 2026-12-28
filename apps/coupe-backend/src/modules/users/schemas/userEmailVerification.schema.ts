@@ -13,10 +13,17 @@ export class UserEmailVerification {
 
   @Prop({ default: false })
   isVerified: boolean;
+
+  @Prop({
+    type: Date,
+    default: () => new Date(Date.now() + 24 * 60 * 60 * 1000),
+  })
+  expiresAt?: Date;
 }
 
 export const UserEmailVerificationSchema = SchemaFactory.createForClass(
   UserEmailVerification,
 );
 
+UserEmailVerificationSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 UserEmailVerificationSchema.plugin(customTimestampPlugin);

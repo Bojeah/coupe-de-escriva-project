@@ -10,8 +10,12 @@ export class PasswordRecover {
 
   @Prop({ required: true })
   code: string;
+
+  @Prop({ type: Date, default: () => new Date(Date.now() + 30 * 60 * 1000) })
+  expiresAt?: Date;
 }
 
 export const PasswordRecoverSchema =
   SchemaFactory.createForClass(PasswordRecover);
+PasswordRecoverSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 PasswordRecoverSchema.plugin(customTimestampPlugin);

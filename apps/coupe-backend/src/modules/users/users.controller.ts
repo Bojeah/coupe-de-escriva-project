@@ -174,10 +174,10 @@ export class UserController {
         });
       }
 
-      const { msg, status, email } =
+      const { msg, status } =
         await this.userService.createForgotPasswordCode(userData);
 
-      return res.status(status).send({ msg, passwordRequested: true, email });
+      return res.status(status).send({ msg, passwordRequested: true });
     } catch (error) {
       return res
         .status(error.status || HttpStatus.INTERNAL_SERVER_ERROR)

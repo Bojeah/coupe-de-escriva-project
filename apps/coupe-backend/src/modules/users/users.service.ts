@@ -1,4 +1,5 @@
 import * as bcrypt from 'bcrypt';
+import * as crypto from 'crypto';
 import { Model, Types } from 'mongoose';
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { User } from './schemas/user.schema';
@@ -149,6 +150,14 @@ export class UserService {
     return notFoundEmails;
   }
 
+  private generateLinkToken(): string {
+    return crypto.randomBytes(32).toString('hex');
+  }
+
+  private hashToken(token: string): string {
+    return crypto.createHash('sha256').update(token).digest('hex');
+  }
+
   async createUserEmailToken(userData: UserProps): Promise<any> {
     const { email } = userData;
     if (!email) return { msg: 'No email specified' };
@@ -159,55 +168,59 @@ export class UserService {
     if (user.isVerified)
       return { msg: 'email is already verified', verified: true };
 
-    const emailToken = (Math.floor(Math.random() * 900000) + 100000).toString();
+    const rawToken = this.generateLinkToken();
+    const hashedToken = this.hashToken(rawToken);
+    const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
 
     const emailVerification = await this.userEmailVerificationModel
       .findOne({ user: new Types.ObjectId(user.id) })
       .exec();
 
     if (!emailVerification) {
-      //create a verification email record
-      await this.createEmailRecord(userData, emailToken);
-
-      await this.mailService.sendUserVerificationEmail(userData, emailToken);
+      await this.createEmailRecord(userData, hashedToken, expiresAt);
+      await this.mailService.sendUserVerificationEmail(userData, rawToken);
     } else {
       const currentTime = Date.now();
-      // @ts-expect-error createdAt is attached by Mongoose timestamps
-      const createdAtTime = emailVerification.createdAt.getTime();
+      // @ts-ignore
+      const createdAtTime = emailVerification.createdAt?.getTime() ?? 0;
       const timeDifferenceInMinutes =
         (currentTime - createdAtTime) / (1000 * 60);
-      const isLessThan15Minutes = timeDifferenceInMinutes < 2;
+      const isWithinCooldown = timeDifferenceInMinutes < 2;
 
-      if (isLessThan15Minutes) {
+      if (isWithinCooldown) {
         return { msg: 'Try again in 2 minutes', token: false };
       } else {
         if (emailVerification.isVerified)
           return { msg: 'Account is verified', account: true };
 
-        this.userEmailVerificationModel
+        await this.userEmailVerificationModel
           .updateOne(
             { user: new Types.ObjectId(userData.id) },
             {
               $set: {
-                emailToken,
+                emailToken: hashedToken,
+                expiresAt,
               },
             },
           )
           .exec();
 
-        //send the verification link to email address
-
-        await this.mailService.sendUserVerificationEmail(userData, emailToken);
+        await this.mailService.sendUserVerificationEmail(userData, rawToken);
 
         return { msg: 'verification mail sent to email address', token: false };
       }
     }
   }
 
-  async createEmailRecord(user: UserProps, emailToken: string): Promise<any> {
+  async createEmailRecord(
+    user: UserProps,
+    emailToken: string,
+    expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000),
+  ): Promise<any> {
     const newEmailRecord = new this.userEmailVerificationModel({
       emailToken,
       user,
+      expiresAt,
     });
 
     return await newEmailRecord.save();
@@ -216,13 +229,21 @@ export class UserService {
   async verifyEmailToken(emailToken: string) {
     if (!emailToken) return { msg: 'no token specified' };
 
-    const emailData = await this.userEmailVerificationModel.findOne({
-      emailToken,
+    const hashedToken = this.hashToken(emailToken);
+    const emailData: any = await this.userEmailVerificationModel.findOne({
+      emailToken: hashedToken,
     });
 
     if (!emailData) return { msg: 'Invalid verification code' };
 
-    // @ts-expect-error the ref is stored as a Mongo ObjectId
+    if (emailData.expiresAt && emailData.expiresAt.getTime() < Date.now()) {
+      await this.userEmailVerificationModel
+        .deleteOne({ _id: emailData._id })
+        .exec();
+      return { msg: 'Verification code has expired' };
+    }
+
+    // @ts-ignore
     const objectId = new Types.ObjectId(emailData.user);
     const user = await this.userModel.findById<UserProps>(objectId).exec();
 
@@ -235,7 +256,7 @@ export class UserService {
 
     await this.userEmailVerificationModel
       .updateOne(
-        { emailToken },
+        { _id: emailData._id },
         {
           $set: {
             emailToken: '',
@@ -258,8 +279,16 @@ export class UserService {
     };
   }
 
-  async createResetPasswordRecord(user: UserProps, code: string): Promise<any> {
-    const newEmailRecord = new this.passwordRecoverModel({ code, user });
+  async createResetPasswordRecord(
+    user: UserProps,
+    code: string,
+    expiresAt = new Date(Date.now() + 30 * 60 * 1000),
+  ): Promise<any> {
+    const newEmailRecord = new this.passwordRecoverModel({
+      code,
+      user,
+      expiresAt,
+    });
 
     return await newEmailRecord.save();
   }
@@ -268,63 +297,54 @@ export class UserService {
     msg?: string;
     status?: number;
     sent?: boolean;
-    email?: string;
   }> {
     const { email } = user;
 
-    const newPasswordCode = (
-      Math.floor(Math.random() * 900000) + 1000000
-    ).toString();
+    const rawCode = this.generateLinkToken();
+    const hashedCode = this.hashToken(rawCode);
+    const expiresAt = new Date(Date.now() + 30 * 60 * 1000);
 
     const userRecord = await this.passwordRecoverModel.findOne({
       user: new Types.ObjectId(user.id),
     });
 
     if (!userRecord) {
-      //create password token
-      this.createResetPasswordRecord(user, newPasswordCode);
-
-      //send the rest password link to email address
-      this.mailService.sendForgotPasswordEmail(email, newPasswordCode);
+      await this.createResetPasswordRecord(user, hashedCode, expiresAt);
+      await this.mailService.sendForgotPasswordEmail(email, rawCode);
 
       return {
-        msg: 'Check your email for instructions',
+        msg: 'If an account exists, check your email for instructions',
         status: HttpStatusCodes.OK,
         sent: true,
-        email,
       };
     } else {
       const currentTime = Date.now();
-
-      // @ts-expect-error createdAt is attached by Mongoose timestamps
-      const createdAtTime = userRecord.createdAt.getTime();
+      // @ts-ignore
+      const createdAtTime = userRecord.createdAt?.getTime() ?? 0;
       const timeDifferenceInMinutes =
         (currentTime - createdAtTime) / (1000 * 60);
-      const isLessThan15Minutes = timeDifferenceInMinutes < 2;
+      const isWithinCooldown = timeDifferenceInMinutes < 2;
 
-      if (isLessThan15Minutes) {
+      if (isWithinCooldown) {
         return {
-          msg: 'Try again in 2 minutes',
-          status: HttpStatusCodes.BAD_REQUEST,
+          msg: 'If an account exists, check your email for instructions',
+          status: HttpStatusCodes.OK,
           sent: true,
-          email,
         };
       } else {
         await this.passwordRecoverModel
           .updateOne(
             { user: new Types.ObjectId(user._id) },
-            { $set: { code: newPasswordCode } },
+            { $set: { code: hashedCode, expiresAt } },
           )
           .exec();
 
-        //send the forgot password link to email address
-        this.mailService.sendForgotPasswordEmail(email, newPasswordCode);
+        await this.mailService.sendForgotPasswordEmail(email, rawCode);
 
         return {
-          msg: 'Instructions sent to your email address',
+          msg: 'If an account exists, check your email for instructions',
           status: HttpStatusCodes.OK,
           sent: true,
-          email,
         };
       }
     }
@@ -343,7 +363,10 @@ export class UserService {
         redirect: true,
       };
 
-    const pwdData: any = await this.passwordRecoverModel.findOne({ code });
+    const hashedCode = this.hashToken(code);
+    const pwdData: any = await this.passwordRecoverModel.findOne({
+      code: hashedCode,
+    });
 
     if (!pwdData)
       return {
@@ -351,8 +374,13 @@ export class UserService {
         statusCode: HttpStatusCodes.BAD_REQUEST,
       };
 
-    const createdAtTime = pwdData.createdAt?.getTime();
-    if (!createdAtTime || Date.now() - createdAtTime > 30 * 60 * 1000) {
+    const expiresAtMs = pwdData.expiresAt?.getTime();
+    const createdAtMs = pwdData.createdAt?.getTime();
+    const isExpired = expiresAtMs
+      ? Date.now() > expiresAtMs
+      : !createdAtMs || Date.now() - createdAtMs > 30 * 60 * 1000;
+
+    if (isExpired) {
       await this.passwordRecoverModel.deleteOne({ _id: pwdData._id }).exec();
       return {
         msg: 'Verification code has expired',
@@ -360,11 +388,11 @@ export class UserService {
       };
     }
 
-    const userId =
+    const userRef =
       typeof pwdData.user === 'object' && pwdData.user?.id
         ? pwdData.user.id
         : pwdData.user;
-    if (!Types.ObjectId.isValid(userId)) {
+    if (!Types.ObjectId.isValid(userRef)) {
       return {
         msg: 'Invalid verification code',
         statusCode: HttpStatusCodes.BAD_REQUEST,
@@ -372,7 +400,7 @@ export class UserService {
     }
 
     const user = await this.userModel.findById<UserProps>(
-      new Types.ObjectId(userId),
+      new Types.ObjectId(userRef),
     );
 
     if (!user)
@@ -388,31 +416,28 @@ export class UserService {
         statusCode: HttpStatusCodes.UNAUTHORIZED,
       };
 
-    return { userId: user.id, code: pwdData.code };
+    return { userId: user.id, code };
   }
 
-  async updateUserPassword(data: {
-    id: string;
-    code: string;
-    password: string;
-    cpassword: string;
-  }): Promise<{ msg: string; statusCode: number }> {
+  async updateUserPassword(
+    data: UserProps,
+  ): Promise<{ msg: string; statusCode: number }> {
     if (!data.password || data.password !== data.cpassword) {
       return {
         msg: 'Passwords do not match',
         statusCode: HttpStatusCodes.BAD_REQUEST,
       };
     }
-
-    if (!Types.ObjectId.isValid(data.id) || !data.code) {
+    if (!data.id || !Types.ObjectId.isValid(data.id) || !data.code) {
       return {
         msg: 'Forbidden Request',
         statusCode: HttpStatusCodes.FORBIDDEN,
       };
     }
 
-    const isCodeValid = await this.passwordRecoverModel.findOne({
-      code: data.code,
+    const hashedCode = this.hashToken(data.code);
+    const isCodeValid: any = await this.passwordRecoverModel.findOne({
+      code: hashedCode,
       user: new Types.ObjectId(data.id),
     });
 
@@ -423,10 +448,13 @@ export class UserService {
       };
     }
 
-    const createdAtTime = (
-      isCodeValid as PasswordRecover & { createdAt?: Date }
-    ).createdAt?.getTime();
-    if (!createdAtTime || Date.now() - createdAtTime > 30 * 60 * 1000) {
+    const expiresAtMs = isCodeValid.expiresAt?.getTime();
+    const createdAtMs = isCodeValid.createdAt?.getTime();
+    const isExpired = expiresAtMs
+      ? Date.now() > expiresAtMs
+      : !createdAtMs || Date.now() - createdAtMs > 30 * 60 * 1000;
+
+    if (isExpired) {
       await this.passwordRecoverModel
         .deleteOne({ _id: isCodeValid._id })
         .exec();
@@ -436,16 +464,13 @@ export class UserService {
       };
     }
 
-    const saltOrRounds = 10;
     const newPasswordHash = await bcrypt.hash(data.password, saltOrRounds);
 
     const updated = await this.userModel
       .updateOne({ _id: data.id }, { password: newPasswordHash })
       .exec();
 
-    await this.passwordRecoverModel
-      .updateOne({ code: data.code }, { code: '' })
-      .exec();
+    await this.passwordRecoverModel.deleteOne({ _id: isCodeValid._id }).exec();
 
     if (updated.modifiedCount > 0)
       return {
@@ -495,7 +520,7 @@ export class UserService {
     let password = '';
 
     for (let i = 0; i < length; i++) {
-      const randomIndex = Math.floor(Math.random() * charset.length);
+      const randomIndex = crypto.randomInt(0, charset.length);
       password += charset[randomIndex];
     }
 
