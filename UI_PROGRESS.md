@@ -42,7 +42,7 @@ Tracking Phase 2 work one component/page at a time. No theme colours changed (co
 ## Data & table pages
 - [x] `StandingsPage.tsx` — semantic table, scoped headers, full metric labels, visible W/D/L text, keyboard scroller, loading states
 - [x] `StatsPage.tsx` — semantic table, heading for selected stat, mobile team name, decorative logo `alt=""`
-- [ ] `TeamDetails.tsx` — semantic table, visible W/D/L text, check tabs/states
+- [x] `TeamDetails.tsx` — semantic table, visible W/D/L text, check tabs/states
 
 ## Still pending approval / runtime environment
 - [ ] Palette/contrast changes (`#888C90`, `#D9D9D9` borders, `#1179FF`, `text-gray-400`) — awaiting user approval
