@@ -23,7 +23,13 @@ export class User {
   profileImage: string;
 
   @Prop()
-  password: string;
+  password?: string;
+
+  @Prop({ default: 'local' })
+  authProvider?: string;
+
+  @Prop()
+  googleId?: string;
 
   @Prop({ unique: true })
   email: string;

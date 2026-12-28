@@ -40,15 +40,23 @@ export class UserService {
     return savedUser;
   }
 
-  async login(loginDto: LoginUserDto, user: UserProps): Promise<any> {
-    const isMatch = await bcrypt.compare(loginDto.password, user.password);
-    if (!isMatch) return { msg: 'Invalid credentials', status: false };
-
-    const token = jwt.sign(
-      { id: user.id },
+  private issueJwt(user: UserProps): string {
+    return jwt.sign(
+      { id: user.id || user._id },
       this.configService.get('JWT_SECRET'),
       { expiresIn: this.configService.get('JWT_TIME') },
     );
+  }
+
+  async login(loginDto: LoginUserDto, user: UserProps): Promise<any> {
+    if (!user.password) {
+      return { msg: 'Invalid credentials', status: false };
+    }
+
+    const isMatch = await bcrypt.compare(loginDto.password, user.password);
+    if (!isMatch) return { msg: 'Invalid credentials', status: false };
+
+    const token = this.issueJwt(user);
 
     return {
       token,
@@ -523,49 +531,108 @@ export class UserService {
   }
 
   async loginWithGoogle(accessToken: string): Promise<any> {
+    if (!accessToken || typeof accessToken !== 'string') {
+      throw new HttpException(
+        'Invalid Google access token',
+        HttpStatus.BAD_REQUEST,
+      );
+    }
+
     try {
-      // 1. Verify the Google access token
-      // Verify the Google access token
+      const expectedClientId =
+        this.configService.get('GOOGLE_CLIENT_ID') ||
+        process.env.GOOGLE_CLIENT_ID;
+      if (!expectedClientId) {
+        throw new Error('GOOGLE_CLIENT_ID is not configured');
+      }
+
+      // 1. Verify the Google access token audience and email verification via tokeninfo
+      const tokenInfo = await axios.get(
+        'https://oauth2.googleapis.com/tokeninfo',
+        { params: { access_token: accessToken } },
+      );
+
+      const { aud, email_verified: tokenEmailVerified } = tokenInfo.data || {};
+      if (aud !== expectedClientId) {
+        throw new Error('Google token audience mismatch');
+      }
+
+      // 2. Fetch Google user profile
       const googleUser = await this.getProfile(accessToken);
+      const {
+        id: googleId,
+        email,
+        given_name,
+        family_name,
+        picture,
+        verified_email,
+      } = googleUser?.data || {};
 
-      // Extract relevant data from the Google user profile
-      const { email, given_name, family_name, picture } = googleUser.data;
+      const isEmailVerified =
+        verified_email === true ||
+        tokenEmailVerified === true ||
+        tokenEmailVerified === 'true';
 
-      // 3. If a user with the provided email exists, log them in. Otherwise, create a new user.
-      let userData = await this.findOneByEmail(email);
+      if (!email || !isEmailVerified) {
+        throw new Error('Google email is missing or unverified');
+      }
+
+      // 3. Look up existing user or create a passwordless Google account
+      let userData: any = await this.findOneByEmail(email);
       if (!userData) {
-        // Create a new user if not found
-        const newUser: CreateUserDto = {
+        const createdUser = new this.userModel({
           email,
-          password: 'GeneralPassword123', // You may want to generate a random password here
-          cpassword: 'GeneralPassword123', // You may want to generate a random password here
           firstname: given_name,
           lastname: family_name,
           profileImage: picture,
-        };
-        userData = await this.create(newUser, [Role.User]);
-        if (!userData.isVerified)
-          userData = await this.findOneAndUpdateByEmail(userData._id, {
-            isVerified: true,
-          });
+          roles: [Role.User],
+          isVerified: true,
+          authProvider: 'google',
+          googleId,
+        });
+        userData = await createdUser.save();
+      } else if (!userData.isVerified) {
+        // Unverified local account may have been pre-registered by someone else;
+        // clear its password before marking verified via Google.
+        userData = await this.userModel
+          .findOneAndUpdate(
+            { _id: userData._id },
+            {
+              $unset: { password: '' },
+              $set: {
+                isVerified: true,
+                authProvider: 'google',
+                ...(googleId ? { googleId } : {}),
+              },
+            },
+            { new: true },
+          )
+          .exec();
+      } else if (googleId && !userData.googleId) {
+        userData = await this.userModel
+          .findOneAndUpdate(
+            { _id: userData._id },
+            { $set: { googleId } },
+            { new: true },
+          )
+          .exec();
       }
 
-      // 4. Return the logged-in user data along with an authentication token
-      const loginData: LoginUserDto = { email, password: 'GeneralPassword123' };
-      const loggedUser = await this.login(loginData, userData);
+      // 4. Issue JWT directly without comparing against a shared password
+      const token = this.issueJwt(userData);
       const { password, createdAt, updatedAt, ...user } = userData.toObject();
       void password;
       void createdAt;
       void updatedAt;
 
       return {
-        ...loggedUser,
+        token,
+        msg: 'Login successful',
+        status: true,
         user,
         isAuthenticated: true,
-        token: loggedUser.token,
       };
     } catch {
-      // If verification fails, throw an error
       throw new HttpException(
         'Invalid Google access token',
         HttpStatus.BAD_REQUEST,
