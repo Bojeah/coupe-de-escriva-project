@@ -35,25 +35,25 @@ const HomeTeams = () => {
       
 
   return (
-    <div className="flex flex-col gap-8">
-        <div className="md:text-3xl text-2xl font-bold">Teams</div>
-       
+    <section className="flex flex-col gap-8">
+      <h2 className="md:text-3xl text-2xl font-bold">Teams</h2>
 
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4 md:gap-14 w-full">
-          {teamsList.map(({logo, label }, index) => (
-            <Link to={`/teams/${label}`} key={index}>
-              <div
-                className={`flex items-center justify-center  gap-4 hover:shadow-lg rounded-2xl border-2 p-6 border-[#D9D9D9]`}
-              >
-                <div className="lg:px-3">
-                  <img src={logo} alt="Logo" className="w-fit h-[8rem] sm:h-[10rem]" />
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
+      <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4 md:gap-14 w-full">
+        {teamsList.map(({ title, logo, label }) => (
+          <Link
+            to={`/teams/${label}`}
+            key={label}
+            aria-label={title}
+            className="flex items-center justify-center gap-4 hover:shadow-lg rounded-2xl border-2 p-6 border-[#D9D9D9]"
+          >
+            <div className="lg:px-3">
+              <img src={logo} alt="" className="w-fit h-[8rem] sm:h-[10rem]" />
+            </div>
+          </Link>
+        ))}
       </div>
-  )
+    </section>
+  );
 }
 
 export default HomeTeams
