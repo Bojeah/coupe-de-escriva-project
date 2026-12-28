@@ -247,7 +247,6 @@ export class UserService {
       return { msg: 'Verification code has expired' };
     }
 
-    // @ts-expect-error the ref is stored as a Mongo ObjectId
     const objectId = new Types.ObjectId(emailData.user);
     const user = await this.userModel.findById<UserProps>(objectId).exec();
 
