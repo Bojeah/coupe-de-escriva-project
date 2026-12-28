@@ -111,8 +111,8 @@ const SignUp = () => {
           description={"Signup"}
           pageUrl={window.location.href}
         />
-        <div className="justify-center items-center h-screen w-full px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 h-screen w-full items-center">
+        <main className="justify-center items-center min-h-screen w-full px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 min-h-screen w-full items-center">
             <div className="hidden md:flex p-8 justify-center ">
               <img
                 src="/assets/images/signup_illustration.svg"
@@ -121,7 +121,7 @@ const SignUp = () => {
               ></img>
             </div>
             <div className="flex w-full justify-center">
-              <div className="flex flex-col justify-center w-full lg:w-[72%] gap-4 px-8 py-4">
+              <div className="flex flex-col justify-center w-full lg:w-[72%] gap-4 px-4 sm:px-8 py-4">
                 <div className="flex w-full justify-between items-center">
                   <h1 className="text-[2rem] font-bold">Sign Up</h1>
                   <Link to={"/home"} aria-label="Coupe de Escriva home">
@@ -326,7 +326,7 @@ const SignUp = () => {
               </div>
             </div>
           </div>
-        </div>
+        </main>
         {userSlice.user && !userSlice.user.isVerified && (
           <UserRegisterSuccessModal
             openModal={openSignupModal}
