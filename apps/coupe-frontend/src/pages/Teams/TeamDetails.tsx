@@ -152,21 +152,19 @@ const TeamDetails = () => {
   if (!selectedTeam) {
     return (
       <PageLayout>
-        <section>
-          <h1 className="sr-only">Team not found</h1>
-          <EmptyState
-            title="Team not found"
-            description="This team page is unavailable. Return to the teams list and choose another team."
-            action={
-              <Link
-                to="/teams"
-                className="text-custom-primary-1 font-medium hover:underline"
-              >
-                View all teams
-              </Link>
-            }
-          />
-        </section>
+        <EmptyState
+          headingLevel="h1"
+          title="Team not found"
+          description="This team page is unavailable. Return to the teams list and choose another team."
+          action={
+            <Link
+              to="/teams"
+              className="text-custom-primary-1 font-medium hover:underline"
+            >
+              View all teams
+            </Link>
+          }
+        />
       </PageLayout>
     );
   }
@@ -226,54 +224,56 @@ const TeamDetails = () => {
           title={`${selectedTeam?.title || ""} | Coupe de Escriva`}
           pageUrl={window.location.href}
         />
-        {isLoadingSeasons ||
-        isLoadingTeams ||
-        isLoadingPlayers ||
-        isLoadingStandings ||
-        isLoadingfixtureResults ? (
-          <PageLoader label="Loading team information..." />
-        ) : seasonsError ||
-          teamsError ||
-          playersError ||
-          standingsError ||
-          fixturesError ? (
-          <RequestError
-            onRetry={() => {
-              if (seasonsError) void refetchSeasons();
-              if (teamsError) void refetchTeams();
-              if (playersError) void refetchPlayers();
-              if (standingsError) void refetchStandings();
-              if (fixturesError) void refetchFixtures();
+        <div ref={contentRef}>
+          <div
+            className="py-8 px-8 border-2 border-[#D9D9D9] rounded-2xl"
+            style={{
+              backgroundImage: `url(${selectedTeam?.backgroundBanner})`,
+              backgroundSize: "contain",
+              backgroundRepeat: "repeat",
+              backgroundPosition: "center",
             }}
-          />
-        ) : (
-          <div ref={contentRef}>
-            <div
-              className="py-8 px-8 border-2 border-[#D9D9D9] rounded-2xl"
-              style={{
-                backgroundImage: `url(${selectedTeam?.backgroundBanner})`,
-                backgroundSize: "contain",
-                backgroundRepeat: "repeat",
-                backgroundPosition: "center",
-              }}
-            >
-              <div className="flex gap-8 items-center">
-                <div className="rounded-full p-2 bg-white border-4 border-[#D9D9D9]">
-                  <img
-                    src={selectedTeam?.logo}
-                    alt=""
-                    className="w-fit h-[5rem] md:h-[7rem] flex self-start"
-                  />
-                </div>
-                <h1
-                  className="lg:text-5xl md:text-4xl text-3xl font-bold uppercase"
-                  style={{ color: selectedTeam?.textColor }}
-                >
-                  {selectedTeam?.title}
-                </h1>
+          >
+            <div className="flex gap-8 items-center">
+              <div className="rounded-full p-2 bg-white border-4 border-[#D9D9D9]">
+                <img
+                  src={selectedTeam?.logo}
+                  alt=""
+                  className="w-fit h-[5rem] md:h-[7rem] flex self-start"
+                />
               </div>
+              <h1
+                className="lg:text-5xl md:text-4xl text-3xl font-bold uppercase"
+                style={{ color: selectedTeam?.textColor }}
+              >
+                {selectedTeam?.title}
+              </h1>
             </div>
-            <div className="flex flex-col p-4 gap-2">
+          </div>
+
+          {isLoadingSeasons ||
+          isLoadingTeams ||
+          isLoadingPlayers ||
+          isLoadingStandings ||
+          isLoadingfixtureResults ? (
+            <PageLoader label="Loading team information..." />
+          ) : seasonsError ||
+            teamsError ||
+            playersError ||
+            standingsError ||
+            fixturesError ? (
+            <RequestError
+              onRetry={() => {
+                if (seasonsError) void refetchSeasons();
+                if (teamsError) void refetchTeams();
+                if (playersError) void refetchPlayers();
+                if (standingsError) void refetchStandings();
+                if (fixturesError) void refetchFixtures();
+              }}
+            />
+          ) : (
+            <>
+              <div className="flex flex-col p-4 gap-2">
               <p id="team-details-type-label" className="font-medium text-base">
                 Type
               </p>
@@ -709,8 +709,9 @@ const TeamDetails = () => {
                 )}
               </section>
             </div>
-          </div>
-        )}
+            </>
+          )}
+        </div>
       </>
     </PageLayout>
   );

@@ -54,8 +54,8 @@ Tracking Phase 2 work one component/page at a time. No theme colours changed (co
 - [x] `StatsPage.tsx` — keep `<h1>` visible when `RequestError` renders
 - [x] `PlayersPage.tsx` — keep `<h1>` visible when `RequestError` renders
 - [x] `PicturesPage.tsx` — keep `<h1>` visible when `RequestError` renders
-- [ ] `TeamDetails.tsx` — keep `<h1>` visible on `RequestError` and avoid duplicate `Team not found` heading
+- [x] `TeamDetails.tsx` — keep `<h1>` visible on `RequestError` and avoid duplicate `Team not found` heading
 
 ## Still pending approval / runtime environment
 - [ ] Palette/contrast changes (`#888C90`, `#D9D9D9` borders, `#1179FF`, `text-gray-400`) — awaiting user approval
-- [ ] Live 360px visual/keyboard & dialog focus-trap verification across all routes (requires running backend/seed data)
+- [x] Live 360×800 browser pass completed across all 17 routes (zero horizontal overflow; all live-pass findings fixed; live-data table/modal states still require running backend with CORS/seed data)
