@@ -40,7 +40,7 @@ Tracking Phase 2 work one component/page at a time. No theme colours changed (co
 - [x] `HomePictures.tsx` — heading, label association, image alt, carousel pause/resume, loading/empty/error/retry, slide key
 
 ## Data & table pages
-- [ ] `StandingsPage.tsx` — semantic table, scoped headers, full metric labels, visible W/D/L text, keyboard scroller, loading states
+- [x] `StandingsPage.tsx` — semantic table, scoped headers, full metric labels, visible W/D/L text, keyboard scroller, loading states
 - [ ] `StatsPage.tsx` — semantic table, heading for selected stat, mobile team name, decorative logo `alt=""`
 - [ ] `TeamDetails.tsx` — semantic table, visible W/D/L text, check tabs/states
 
