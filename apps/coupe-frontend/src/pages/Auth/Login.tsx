@@ -10,7 +10,6 @@ import { Form, Formik } from "formik";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { LiaEyeSlashSolid, LiaEyeSolid } from "react-icons/lia";
-import ButtonSpinner from "../../components/ButtonSpinner";
 import ConditionalRoute from "../../routes/ConditionalRoute";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store/store";
@@ -27,6 +26,7 @@ import MetaTags from "../../components/MetaTags";
 import FormField from "../../components/ui/FormField";
 import FocusFirstError from "../../components/ui/FocusFirstError";
 import Input from "../../components/ui/Input";
+import Button from "../../components/ui/Button";
 import {
   useGoogleLogin,
 } from "@react-oauth/google";
@@ -107,7 +107,7 @@ const Login = () => {
             <div className="hidden md:flex p-8 justify-center ">
               <img
                 src="/assets/images/login_illustration.svg"
-                alt="login illustration"
+                alt=""
                 className="h-[35rem]"
               ></img>
             </div>
@@ -115,11 +115,11 @@ const Login = () => {
               <div className="flex flex-col justify-center w-full lg:w-[72%] gap-8 p-8">
                 <div className="flex w-full justify-between items-center">
                   <h1 className="text-[2rem] font-bold">Login</h1>
-                  <Link to={"/home"}>
+                  <Link to={"/home"} aria-label="Coupe de Escriva home">
                     <img
                       className="flex w-[3rem] h-[3rem]"
                       src="/assets/images/coupe-logo.svg"
-                      alt="Coupe Logo"
+                      alt=""
                     />
                   </Link>
                 </div>
@@ -135,8 +135,11 @@ const Login = () => {
                     onLogin(values);
                   }}
                 >
-                  {({ errors, touched, values, setFieldValue, setFieldTouched, submitCount }) => (
-                    <Form>
+                  {({ errors, touched, values, setFieldValue, setFieldTouched, submitCount }) => {
+                    const emailError = touched.email || submitCount > 0 ? errors.email : undefined;
+                    const passwordError = touched.password || submitCount > 0 ? errors.password : undefined;
+                    return (
+                    <Form noValidate>
                       <FocusFirstError />
                       <div className="flex flex-col gap-5">
                         {userSlice.errMsg &&
@@ -152,15 +155,15 @@ const Login = () => {
                             {googleError}
                           </Alert>
                         )}
-                        <FormField id="login-email" label="Email" error={touched.email || submitCount > 0 ? errors.email : undefined}>
+                        <FormField id="login-email" label="Email" error={emailError}>
                           <Input
                             id="login-email"
                             type="email"
                             name="email"
                             autoComplete="email"
                             inputMode="email"
-                            aria-describedby={touched.email || submitCount > 0 ? "login-email-error" : undefined}
-                            aria-invalid={Boolean((touched.email || submitCount > 0) && errors.email)}
+                            aria-describedby={emailError ? "login-email-error" : undefined}
+                            aria-invalid={Boolean(emailError)}
                             value={values.email}
                             onChange={(e) => setFieldValue("email", e.target.value, Boolean(touched.email || submitCount))}
                             onBlur={() => setFieldTouched("email", true)}
@@ -171,7 +174,7 @@ const Login = () => {
                           id="login-password"
                           label="Password"
                           hint="Use at least 5 characters."
-                          error={touched.password || submitCount > 0 ? errors.password : undefined}
+                          error={passwordError}
                         >
                           <div className="relative">
                             <Input
@@ -181,9 +184,9 @@ const Login = () => {
                               autoComplete="current-password"
                               aria-describedby={[
                                 "login-password-hint",
-                                touched.password || submitCount > 0 ? "login-password-error" : undefined,
+                                passwordError ? "login-password-error" : undefined,
                               ].filter(Boolean).join(" ")}
-                              aria-invalid={Boolean((touched.password || submitCount > 0) && errors.password)}
+                              aria-invalid={Boolean(passwordError)}
                               type={showPassword ? "text" : "password"}
                               value={values["password"]}
                               placeholder="Enter your password"
@@ -192,15 +195,15 @@ const Login = () => {
                               }
                               onBlur={() => setFieldTouched("password", true)}
                             />
-                            <div className="absolute inset-y-0 right-0 p-4 flex items-center">
+                            <div className="absolute inset-y-0 right-0 flex items-center pr-1">
                               <button
                                 type="button"
-                                className="min-h-11 min-w-11"
+                                className="flex min-h-11 min-w-11 items-center justify-center rounded"
                                 onClick={() => setShowPassword(!showPassword)}
                                 aria-label={
                                   showPassword
-                                    ? "Hide Password"
-                                    : "Show Password"
+                                    ? "Hide password"
+                                    : "Show password"
                                 }
                               >
                                 {showPassword ? (
@@ -223,21 +226,18 @@ const Login = () => {
                             </p>
                           </Link>
                         </div>
-                        <button
+                        <Button
                           className={`${
                             userSlice?.isLoggin
-                              ? "bg-white"
-                              : "bg-custom-primary-1"
-                          }  ${
-                            userSlice?.isLoggin
-                              ? "border-custom-primary-1"
-                              : "border-white"
-                          }  font-bold rounded-[0.3125rem] shadow-md text-white w-full h-[2.5rem] justify-center items-center hover:bg-white hover:border hover:border-custom-primary-1 hover:text-custom-primary-1`}
+                              ? "bg-white border-custom-primary-1 text-custom-primary-1 border"
+                              : "bg-custom-primary-1 border-white text-white"
+                          } font-bold rounded-[0.3125rem] shadow-md w-full h-[2.5rem] justify-center items-center hover:bg-white hover:border hover:border-custom-primary-1 hover:text-custom-primary-1`}
                           type="submit"
-                          disabled={userSlice?.isLoggin}
+                          loading={userSlice?.isLoggin}
+                          loadingLabel="Signing in..."
                         >
-                          {userSlice?.isLoggin ? <ButtonSpinner /> : "Login"}
-                        </button>
+                          Login
+                        </Button>
                         <div className="w-full flex flex-col gap-4">
                           <Link to={"/signup"}>
                             <p className="font-medium text-sm flex text-center w-full hover:text-custom-primary-1 cursor-pointer hover:underline">
@@ -253,15 +253,16 @@ const Login = () => {
                               setGoogleError("");
                               googleLogin();
                             }}
-                            className="flex items-center bg-white border border-gray-300 shadow-md justify-center gap-4 rounded-lg px-6 py-3 text-sm font-medium text-gray-800 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 "
+                            className="flex items-center bg-white border border-gray-300 shadow-md justify-center gap-4 rounded-lg px-6 py-3 text-sm font-medium text-gray-800 hover:bg-gray-200"
                           >
-                            <FcGoogle size={20} />
+                            <FcGoogle size={20} aria-hidden="true" />
                             <span>Continue with Google</span>
                           </button>
                         </div>
                       </div>
                     </Form>
-                  )}
+                    );
+                  }}
                 </Formik>
               </div>
             </div>
