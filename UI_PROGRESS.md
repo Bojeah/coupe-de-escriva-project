@@ -49,7 +49,7 @@ Tracking Phase 2 work one component/page at a time. No theme colours changed (co
 - [x] `AuthNavBar.tsx` — label mobile hamburger button and eliminate `button > a` nesting
 - [x] `Login.tsx` — add `<main>`, prevent 360px Remember Me / Forgot Password collision, fix typo
 - [x] `SignUp.tsx` — add `<main>` landmark
-- [ ] `ResetPassword.tsx` — pad password toggle, style disabled submit button, differentiate confirm toggle label
+- [x] `ResetPassword.tsx` — pad password toggle, style disabled submit button, differentiate confirm toggle label
 - [ ] `MatchesPage.tsx` — keep `<h1>` visible when `RequestError` renders
 - [ ] `StatsPage.tsx` — keep `<h1>` visible when `RequestError` renders
 - [ ] `PlayersPage.tsx` — keep `<h1>` visible when `RequestError` renders

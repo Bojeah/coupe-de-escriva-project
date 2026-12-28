@@ -95,9 +95,14 @@ const ResetPassword = () => {
                 if (passwordError) setPasswordError(validatePassword(nextPassword));
                 if (confirmError) setConfirmError(validateConfirmation(cpassword, nextPassword));
               }}
-              className="pr-14"
+              className="pr-16"
             />
-            <button type="button" className="absolute right-1 top-1 min-h-11 min-w-11" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Hide password" : "Show password"}>
+            <button
+              type="button"
+              className="absolute inset-y-0 right-2 flex min-h-11 min-w-11 items-center justify-center rounded px-2 text-sm font-medium"
+              onClick={() => setShowPassword(!showPassword)}
+              aria-label={showPassword ? "Hide new password" : "Show new password"}
+            >
               {showPassword ? "Hide" : "Show"}
             </button>
           </div>
@@ -118,9 +123,14 @@ const ResetPassword = () => {
                 setCpassword(nextValue);
                 if (confirmError) setConfirmError(validateConfirmation(nextValue));
               }}
-              className="pr-14"
+              className="pr-16"
             />
-            <button type="button" className="absolute right-1 top-1 min-h-11 min-w-11" onClick={() => setShowConfirmPassword(!showConfirmPassword)} aria-label={showConfirmPassword ? "Hide password" : "Show password"}>
+            <button
+              type="button"
+              className="absolute inset-y-0 right-2 flex min-h-11 min-w-11 items-center justify-center rounded px-2 text-sm font-medium"
+              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+              aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
+            >
               {showConfirmPassword ? "Hide" : "Show"}
             </button>
           </div>
@@ -132,7 +142,7 @@ const ResetPassword = () => {
           loading={submitting}
           loadingLabel="Changing password..."
           disabled={!hasResetCode}
-          className="bg-custom-primary-1 text-white rounded px-4 py-2"
+          className="bg-custom-primary-1 text-white rounded px-4 py-2 min-h-11 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Change password
         </Button>
