@@ -111,17 +111,17 @@ const StatsPage = () => {
           title={"Stats | Coupe de Escriva"}
           pageUrl={window.location.href}
         />
-        {isLoadingSeasons || isLoadingPlayers ? (
-          <PageLoader label="Loading player stats..." />
-        ) : seasonsError || playersError ? (
-          <RequestError onRetry={() => {
-            if (seasonsError) void refetchSeasons();
-            if (playersError) void refetchPlayers();
-          }} />
-        ) : (
-          <>
-            <div className="flex flex-col gap-8 md:gap-12">
-              <h1 className="text-3xl md:text-4xl font-bold">Stats</h1>
+        <div className="flex flex-col gap-8 md:gap-12">
+          <h1 className="text-3xl md:text-4xl font-bold">Stats</h1>
+          {isLoadingSeasons || isLoadingPlayers ? (
+            <PageLoader label="Loading player stats..." />
+          ) : seasonsError || playersError ? (
+            <RequestError onRetry={() => {
+              if (seasonsError) void refetchSeasons();
+              if (playersError) void refetchPlayers();
+            }} />
+          ) : (
+            <>
               <div className="flex flex-col md:flex-row md:gap-12 gap-4">
                 <div className="flex flex-col gap-2">
                   <p id="stats-season-label" className="font-medium text-base">Season</p>
@@ -204,8 +204,7 @@ const StatsPage = () => {
                   </div>
                 </div>
               </div>
-            </div>
-            <section className="mt-12 flex flex-col gap-8">
+              <section className="flex flex-col gap-8">
               <h2 className="font-bold uppercase text-2xl md:text-3xl">
                 {selectedStat}
               </h2>
@@ -284,9 +283,10 @@ const StatsPage = () => {
                   description={`No player stats are available for ${activeSportMenu?.sport} ${selectedType} in this season.`}
                 />
               )}
-            </section>
-          </>
-        )}
+              </section>
+            </>
+          )}
+        </div>
       </>
     </PageLayout>
   );
