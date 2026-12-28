@@ -138,7 +138,8 @@ button, a, input, select, textarea {
 }
 
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  @apply outline outline-2 outline-offset-2 outline-custom-primary-1;
+  outline: 2px solid #1179FF !important;
+  outline-offset: 2px !important;
 }
 
 

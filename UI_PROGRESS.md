@@ -44,6 +44,18 @@ Tracking Phase 2 work one component/page at a time. No theme colours changed (co
 - [x] `StatsPage.tsx` — semantic table, heading for selected stat, mobile team name, decorative logo `alt=""`
 - [x] `TeamDetails.tsx` — semantic table, visible W/D/L text, check tabs/states
 
+## Live 360px browser pass fixes
+- [x] `index.css` — ensure `:focus-visible` ring is not overridden by Flowbite `focus:outline-none`
+- [ ] `AuthNavBar.tsx` — label mobile hamburger button and eliminate `button > a` nesting
+- [ ] `Login.tsx` — add `<main>`, prevent 360px Remember Me / Forgot Password collision, fix typo
+- [ ] `SignUp.tsx` — add `<main>` landmark
+- [ ] `ResetPassword.tsx` — pad password toggle, style disabled submit button, differentiate confirm toggle label
+- [ ] `MatchesPage.tsx` — keep `<h1>` visible when `RequestError` renders
+- [ ] `StatsPage.tsx` — keep `<h1>` visible when `RequestError` renders
+- [ ] `PlayersPage.tsx` — keep `<h1>` visible when `RequestError` renders
+- [ ] `PicturesPage.tsx` — keep `<h1>` visible when `RequestError` renders
+- [ ] `TeamDetails.tsx` — keep `<h1>` visible on `RequestError` and avoid duplicate `Team not found` heading
+
 ## Still pending approval / runtime environment
 - [ ] Palette/contrast changes (`#888C90`, `#D9D9D9` borders, `#1179FF`, `text-gray-400`) — awaiting user approval
 - [ ] Live 360px visual/keyboard & dialog focus-trap verification across all routes (requires running backend/seed data)
