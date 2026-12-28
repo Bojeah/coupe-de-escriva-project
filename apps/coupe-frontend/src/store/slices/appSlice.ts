@@ -19,15 +19,14 @@ import {
   UserStateProps,
 } from "../interfaces/user.interface";
 import { SeasonProps } from "../interfaces/season.interface";
+import { resolveApiBaseUrl } from "../../config/api";
 
 // Define the base query
 const baseQuery = fetchBaseQuery({
-  // baseUrl: import.meta.env.DEV
-  //   ? "/backend/"
-  //   : "https://coupe-de-escriva-backend.onrender.com/",
-  baseUrl: "http://localhost:3000",
-  prepareHeaders: (headers, { getState }) => {
-    const token = (getState() as { user?: UserStateProps }).user?.token;
+  baseUrl: resolveApiBaseUrl(),
+  prepareHeaders: (headers, { getState }: any) => {
+    const token =
+      getState()?.user?.token || localStorage.getItem("token") || undefined;
 
     if (token) {
       headers.set("x-access-token", token);
@@ -139,7 +138,7 @@ export const appApi = createApi({
     updateStanding: builder.mutation<StandingsProps, Partial<StandingsProps>>({
       query: ({ _id, ...updates }) => ({
         url: `/standings/${_id}`,
-        method: "PUT",
+        method: "PATCH",
         body: updates,
       }),
       invalidatesTags: (_result, _error, { _id }) => [
@@ -198,8 +197,8 @@ export const appApi = createApi({
       { playerId: string | undefined; updates: EditPlayerProps }
     >({
       query: ({ playerId, updates }) => ({
-        url: `/players/update/${playerId}`,
-        method: "PATCH",
+        url: `/players/${playerId}`,
+        method: "PUT",
         body: updates,
       }),
       invalidatesTags: ["Player"],
@@ -230,7 +229,7 @@ export const appApi = createApi({
 
     getPlayersBySeason: builder.query<PlayerProps[], string | undefined>({
       query: (seasonId) => ({
-        url: `/players/${seasonId}`,
+        url: `/players/season/${seasonId}`,
         method: "GET",
       }),
       providesTags: (_result, _error, seasonId) => [

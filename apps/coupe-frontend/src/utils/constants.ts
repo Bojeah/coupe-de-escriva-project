@@ -1,5 +1,6 @@
 import { Division, Sports } from "../store/interfaces/user.interface";
 import type { SeasonProps } from "../store/interfaces/season.interface";
+import { resolveApiBaseUrl } from "../config/api";
 
 export enum SportsType {
   FOOTBALL = "football",
@@ -7,8 +8,7 @@ export enum SportsType {
   VOLLEYBALL = "volleyball",
 }
 
-// export const proxyAddress = "https://coupe-de-escriva-backend.onrender.com";
-export const proxyAddress = "http://localhost:3000";
+export const proxyAddress = resolveApiBaseUrl();
 
 export const getVideoId = (link: string): string => {
   const regex =
