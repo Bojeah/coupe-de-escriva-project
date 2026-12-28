@@ -10,6 +10,7 @@ import { PersistGate } from "redux-persist/integration/react";
 import { AppContext } from "./global/contexts";
 import { HelmetProvider } from "react-helmet-async";
 import { GoogleOAuthProvider } from "@react-oauth/google";
+import { ToastProvider } from "./components/ui/Toast";
 const { VITE_REACT_APP_GOOGLE_CLIENT_ID } = import.meta.env;
 type Props = {
   assetMap?: {
@@ -52,6 +53,7 @@ const App: React.FC<Props> = ({ assetMap }) => {
           <Provider store={store}>
             <PersistGate loading={null} persistor={persister}>
               <HelmetProvider>
+                <ToastProvider>
                 <Router>
                   <Routes>
                     <Route
@@ -293,6 +295,7 @@ const App: React.FC<Props> = ({ assetMap }) => {
                     />
                   </Routes>
                 </Router>
+                </ToastProvider>
               </HelmetProvider>
             </PersistGate>
           </Provider>

@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { ReactNode, useCallback, useEffect, useState } from "react";
+import { ToastContext } from "./toastContext";
 
 interface ToastProps {
   message: string;
@@ -30,6 +31,32 @@ const Toast = ({ message, open, onClose }: ToastProps) => {
         Dismiss
       </button>
     </div>
+  );
+};
+
+export const ToastProvider = ({ children }: { children: ReactNode }) => {
+  const [toast, setToast] = useState<{ id: number; message: string } | null>(
+    null
+  );
+
+  const showToast = useCallback((message: string) => {
+    setToast({ id: Date.now(), message });
+  }, []);
+
+  const handleClose = useCallback(() => {
+    setToast(null);
+  }, []);
+
+  return (
+    <ToastContext.Provider value={{ showToast }}>
+      {children}
+      <Toast
+        key={toast?.id}
+        open={Boolean(toast)}
+        message={toast?.message ?? ""}
+        onClose={handleClose}
+      />
+    </ToastContext.Provider>
   );
 };
 

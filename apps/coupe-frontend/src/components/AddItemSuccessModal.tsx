@@ -1,22 +1,34 @@
 import { useEffect } from "react";
 import Toast from "./ui/Toast";
+import { useToast } from "./ui/toastContext";
 
 interface AddItemSuccessModalProps {
   openModal: boolean;
   setOpenModal: (open: boolean) => void;
   setOpenParentModal: (open: boolean) => void;
-  message:string;
+  message: string;
 }
 
 const AddItemSuccessModal = ({
   openModal,
   setOpenModal,
   setOpenParentModal,
-  message
+  message,
 }: AddItemSuccessModalProps) => {
+  const toastContext = useToast();
+
   useEffect(() => {
-    if (openModal) setOpenParentModal(false);
-  }, [openModal, setOpenParentModal]);
+    if (!openModal) return;
+    if (toastContext) {
+      toastContext.showToast(message);
+      setOpenModal(false);
+    }
+    setOpenParentModal(false);
+  }, [message, openModal, setOpenModal, setOpenParentModal, toastContext]);
+
+  if (toastContext) {
+    return null;
+  }
 
   return (
     <Toast
