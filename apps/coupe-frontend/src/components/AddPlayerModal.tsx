@@ -203,9 +203,6 @@ const AddPlayerModal = ({ openModal, setOpenModal }: AddPlayerModalProps) => {
                     First Name*
                   </label>
                   <div className="w-full">
-                    <p id="add-player-number-hint" className="mb-2 text-sm text-slate-700">
-                      Enter a whole number greater than zero.
-                    </p>
                     <input
                       id="add-player-firstname"
                       name="firstname"
@@ -235,9 +232,6 @@ const AddPlayerModal = ({ openModal, setOpenModal }: AddPlayerModalProps) => {
                     Last Name*
                   </label>
                   <div className="w-full">
-                      <p id="add-player-image-hint" className="mb-2 text-sm text-slate-700">
-                        Paste a full image URL. This field is optional.
-                      </p>
                     <input
                       id="add-player-lastname"
                       name="lastname"
@@ -275,6 +269,9 @@ const AddPlayerModal = ({ openModal, setOpenModal }: AddPlayerModalProps) => {
                       />
                     )}
                     <div className="w-full">
+                      <p id="add-player-image-hint" className="mb-2 text-sm text-slate-700">
+                        Paste a full image URL. This field is optional.
+                      </p>
                       <input
                         type="text"
                         id="add-player-image"
@@ -305,6 +302,9 @@ const AddPlayerModal = ({ openModal, setOpenModal }: AddPlayerModalProps) => {
                     Player Number*
                   </label>
                   <div className="w-full">
+                  <p id="add-player-number-hint" className="mb-2 text-sm text-slate-700">
+                    Enter a whole number greater than zero.
+                  </p>
                   <input
                     type="number"
                     id="add-player-number"

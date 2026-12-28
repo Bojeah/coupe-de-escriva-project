@@ -240,9 +240,6 @@ const EditPlayerModal = ({
                       First Name*
                     </label>
                     <div className="w-full">
-                      <p id="edit-player-number-hint" className="mb-2 text-sm text-slate-700">
-                        Enter a whole number greater than zero.
-                      </p>
                       <input
                         id="edit-player-firstname"
                         name="firstname"
@@ -270,9 +267,6 @@ const EditPlayerModal = ({
                       Last Name*
                     </label>
                     <div className="w-full">
-                      <p id="edit-player-number-hint" className="mb-2 text-sm text-slate-700">
-                        Enter a whole number greater than zero.
-                      </p>
                       <input
                         id="edit-player-lastname"
                         name="lastname"
@@ -335,6 +329,9 @@ const EditPlayerModal = ({
                       Player Number*
                     </label>
                     <div className="w-full">
+                      <p id="edit-player-number-hint" className="mb-2 text-sm text-slate-700">
+                        Enter a whole number greater than zero.
+                      </p>
                       <input
                         type="number"
                         id="edit-player-number"
