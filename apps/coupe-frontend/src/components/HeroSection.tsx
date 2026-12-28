@@ -2,9 +2,17 @@ import { useEffect, useState } from "react";
 import { useGetPlayersCountByCurrentSeasonQuery } from "../store/slices/appSlice";
 
 const useCountUp = (targetValue: number, step: number, delay: number) => {
-  const [count, setCount] = useState(0);
+  const prefersReducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [count, setCount] = useState(prefersReducedMotion ? targetValue : 0);
 
   useEffect(() => {
+    if (prefersReducedMotion) {
+      setCount(targetValue);
+      return;
+    }
+
     const timer = setInterval(() => {
       setCount((prevCount) => {
         const nextCount = prevCount + step;
@@ -13,7 +21,7 @@ const useCountUp = (targetValue: number, step: number, delay: number) => {
     }, delay);
 
     return () => clearInterval(timer);
-  }, [targetValue, step, delay]);
+  }, [targetValue, step, delay, prefersReducedMotion]);
 
   return count;
 };
@@ -95,15 +103,15 @@ const HeroSection = () => {
   }
 
   return (
-    <div
+    <section
       className="w-full grid md:grid-cols-2 border border-[#D9D9D9] rounded-2xl md:rounded-3xl lg:rounded-[2.5rem] shadow-md backdrop:blur-3xl overflow-hidden"
       style={{ background: "linear-gradient(135deg, #ffffff, #f5f5f5)" }}
     >
       <div className=" flex flex-col items-center text-center md:items-start md:text-start gap-[2rem] mx-auto p-[2.5rem]">
-        <p className="lg:text-5xl text-3xl text-center md:text-start font-bold lg:leading-[55px] leading-[40px]">
+        <h1 className="lg:text-5xl text-3xl text-center md:text-start font-bold lg:leading-[55px] leading-[40px]">
           Ignite your sports passion with <br />
           Coupe De Escriva!
-        </p>
+        </h1>
         <p className="md:text-xl text-lg text-start leading-[140%]">
           Get live updates and exclusive content for football, basketball, and
           volleyball, all on our official website.
@@ -114,11 +122,11 @@ const HeroSection = () => {
       <div className="hidden md:flex lg:p-[2.5rem] md:p-[1.5rem] p-[1rem] justify-center items-center w-full">
         <img
           src={"/assets/images/collage-image.png"}
-          alt="Logo"
+          alt="Collage of Coupe De Escriva football, basketball, and volleyball action"
           className="lg:w-[25rem] lg:h-[25rem]"
         />
       </div>
-    </div>
+    </section>
   );
 };
 
