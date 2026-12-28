@@ -199,31 +199,46 @@ const PicturesPage = () => {
         title={id ? "Picture | Coupe de Escriva" : "Pictures | Coupe de Escriva"}
         pageUrl={window.location.href}
       />
-      {loading ? (
-        <PageLoader label={id ? "Loading picture..." : "Loading pictures..."} />
-      ) : error ? (
-        <RequestError onRetry={() => void retry()} />
-      ) : id && !picture ? (
-        <EmptyState title="Picture not found" description="This picture may have been removed." />
-      ) : id && picture ? (
-        <section className="flex flex-col gap-6">
-          <h1 className="text-3xl font-bold">Picture</h1>
-          <img
-            src={picture.image}
-            alt={`Coupe de Escriva match photo from ${formatDateWithoutTime(picture.date)}`}
-            className="max-h-[70vh] w-full rounded-2xl object-contain"
+      <section className="flex flex-col gap-8">
+        <h1 className="text-3xl md:text-4xl font-bold">
+          {id ? "Picture" : "Pictures"}
+        </h1>
+        {loading ? (
+          <PageLoader label={id ? "Loading picture..." : "Loading pictures..."} />
+        ) : error ? (
+          <RequestError onRetry={() => void retry()} />
+        ) : id && !picture ? (
+          <EmptyState
+            title="Picture not found"
+            description="This picture may have been removed."
+            action={
+              <Link className="text-custom-primary-1 underline" to="/images">
+                Back to pictures
+              </Link>
+            }
           />
-          <p>{formatDateWithoutTime(picture.date)}</p>
-          <Link className="text-custom-primary-1 underline" to="/images">Back to pictures</Link>
-        </section>
-      ) : !pictures?.length ? (
-        <EmptyState title="No pictures yet" description="Check back later for match photos." />
-      ) : (
-        <section className="flex flex-col gap-8">
-          <h1 className="text-3xl md:text-4xl font-bold">Pictures</h1>
+        ) : id && picture ? (
+          <div className="flex flex-col gap-6">
+            <img
+              src={picture.image}
+              alt={`Coupe de Escriva match photo from ${formatDateWithoutTime(picture.date)}`}
+              className="max-h-[70vh] w-full rounded-2xl object-contain"
+            />
+            <p>{formatDateWithoutTime(picture.date)}</p>
+            <Link className="text-custom-primary-1 underline" to="/images">
+              Back to pictures
+            </Link>
+          </div>
+        ) : !pictures?.length ? (
+          <EmptyState title="No pictures yet" description="Check back later for match photos." />
+        ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {pictures.map((entry) => (
-              <Link key={entry._id} to={`/images/${entry._id}`} className="rounded-xl border p-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-custom-primary-1">
+              <Link
+                key={entry._id}
+                to={`/images/${entry._id}`}
+                className="rounded-xl border p-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-custom-primary-1"
+              >
                 <img
                   src={entry.image}
                   alt={`Coupe de Escriva match photo from ${formatDateWithoutTime(entry.date)}`}
@@ -233,8 +248,8 @@ const PicturesPage = () => {
               </Link>
             ))}
           </div>
-        </section>
-      )}
+        )}
+      </section>
     </PageLayout>
   );
 };

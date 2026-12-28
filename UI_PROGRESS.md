@@ -53,7 +53,7 @@ Tracking Phase 2 work one component/page at a time. No theme colours changed (co
 - [x] `MatchesPage.tsx` — keep `<h1>` visible when `RequestError` renders
 - [x] `StatsPage.tsx` — keep `<h1>` visible when `RequestError` renders
 - [x] `PlayersPage.tsx` — keep `<h1>` visible when `RequestError` renders
-- [ ] `PicturesPage.tsx` — keep `<h1>` visible when `RequestError` renders
+- [x] `PicturesPage.tsx` — keep `<h1>` visible when `RequestError` renders
 - [ ] `TeamDetails.tsx` — keep `<h1>` visible on `RequestError` and avoid duplicate `Team not found` heading
 
 ## Still pending approval / runtime environment
