@@ -27,6 +27,7 @@ import { useGoogleLogin } from "@react-oauth/google";
 import FormField from "../../components/ui/FormField";
 import FocusFirstError from "../../components/ui/FocusFirstError";
 import Input from "../../components/ui/Input";
+import Button from "../../components/ui/Button";
 
 const SignUp = () => {
   const [showPassword, setShowPassword] = useState<boolean>(false);
@@ -115,7 +116,7 @@ const SignUp = () => {
             <div className="hidden md:flex p-8 justify-center ">
               <img
                 src="/assets/images/signup_illustration.svg"
-                alt="login illustration"
+                alt=""
                 className="h-[35rem]  "
               ></img>
             </div>
@@ -123,11 +124,11 @@ const SignUp = () => {
               <div className="flex flex-col justify-center w-full lg:w-[72%] gap-4 px-8 py-4">
                 <div className="flex w-full justify-between items-center">
                   <h1 className="text-[2rem] font-bold">Sign Up</h1>
-                  <Link to={"/home"}>
+                  <Link to={"/home"} aria-label="Coupe de Escriva home">
                     <img
                       className="flex w-[2.5rem] h-[2.5rem]"
                       src="/assets/images/coupe-logo.svg"
-                      alt="Coupe Logo"
+                      alt=""
                     />
                   </Link>
                 </div>
@@ -145,8 +146,14 @@ const SignUp = () => {
                     onRegister(values);
                   }}
                 >
-                  {({ errors, touched, values, setFieldValue, setFieldTouched, submitCount }) => (
-                    <Form>
+                  {({ errors, touched, values, setFieldValue, setFieldTouched, submitCount }) => {
+                    const firstnameError = touched.firstname || submitCount > 0 ? errors.firstname : undefined;
+                    const lastnameError = touched.lastname || submitCount > 0 ? errors.lastname : undefined;
+                    const emailError = touched.email || submitCount > 0 ? errors.email : undefined;
+                    const passwordError = touched.password || submitCount > 0 ? errors.password : undefined;
+                    const cpasswordError = touched.cpassword || submitCount > 0 ? errors.cpassword : undefined;
+                    return (
+                    <Form noValidate>
                       <FocusFirstError />
                       <div className="flex flex-col gap-4">
                         {userSlice.errMsg &&
@@ -162,35 +169,35 @@ const SignUp = () => {
                             {googleError}
                           </Alert>
                         )}
-                        <FormField id="signup-firstname" label="First name" error={touched.firstname || submitCount > 0 ? errors.firstname : undefined}>
+                        <FormField id="signup-firstname" label="First name" error={firstnameError}>
                           <Input
                             id="signup-firstname"
                             name="firstname"
                             type="text"
                             autoComplete="given-name"
                             value={values.firstname}
-                            aria-describedby={touched.firstname || submitCount > 0 ? "signup-firstname-error" : undefined}
-                            aria-invalid={Boolean((touched.firstname || submitCount > 0) && errors.firstname)}
+                            aria-describedby={firstnameError ? "signup-firstname-error" : undefined}
+                            aria-invalid={Boolean(firstnameError)}
                             onChange={(e) => setFieldValue("firstname", e.target.value, Boolean(touched.firstname || submitCount))}
                             onBlur={() => setFieldTouched("firstname", true)}
                             placeholder="Your firstname"
                           />
                         </FormField>
-                        <FormField id="signup-lastname" label="Last name" error={touched.lastname || submitCount > 0 ? errors.lastname : undefined}>
+                        <FormField id="signup-lastname" label="Last name" error={lastnameError}>
                           <Input
                             id="signup-lastname"
                             name="lastname"
                             type="text"
                             autoComplete="family-name"
                             value={values.lastname}
-                            aria-describedby={touched.lastname || submitCount > 0 ? "signup-lastname-error" : undefined}
-                            aria-invalid={Boolean((touched.lastname || submitCount > 0) && errors.lastname)}
+                            aria-describedby={lastnameError ? "signup-lastname-error" : undefined}
+                            aria-invalid={Boolean(lastnameError)}
                             onChange={(e) => setFieldValue("lastname", e.target.value, Boolean(touched.lastname || submitCount))}
                             onBlur={() => setFieldTouched("lastname", true)}
                             placeholder="Your lastname"
                           />
                         </FormField>
-                        <FormField id="signup-email" label="Email" error={touched.email || submitCount > 0 ? errors.email : undefined}>
+                        <FormField id="signup-email" label="Email" error={emailError}>
                           <Input
                             id="signup-email"
                             name="email"
@@ -198,37 +205,37 @@ const SignUp = () => {
                             inputMode="email"
                             autoComplete="email"
                             value={values.email}
-                            aria-describedby={touched.email || submitCount > 0 ? "signup-email-error" : undefined}
-                            aria-invalid={Boolean((touched.email || submitCount > 0) && errors.email)}
+                            aria-describedby={emailError ? "signup-email-error" : undefined}
+                            aria-invalid={Boolean(emailError)}
                             onChange={(e) => setFieldValue("email", e.target.value, Boolean(touched.email || submitCount))}
                             onBlur={() => setFieldTouched("email", true)}
                             placeholder="Your email address"
                           />
                         </FormField>
-                        <FormField id="signup-password" label="Password" hint="Use at least 5 characters." error={touched.password || submitCount > 0 ? errors.password : undefined}>
+                        <FormField id="signup-password" label="Password" hint="Use at least 5 characters." error={passwordError}>
                           <div className="relative">
                             <Input
                               className="pr-14"
                               id="signup-password"
                               name="password"
                               autoComplete="new-password"
-                              aria-describedby={["signup-password-hint", touched.password || submitCount > 0 ? "signup-password-error" : undefined].filter(Boolean).join(" ")}
-                              aria-invalid={Boolean((touched.password || submitCount > 0) && errors.password)}
+                              aria-describedby={["signup-password-hint", passwordError ? "signup-password-error" : undefined].filter(Boolean).join(" ")}
+                              aria-invalid={Boolean(passwordError)}
                               type={showPassword ? "text" : "password"}
                               value={values["password"]}
                               placeholder="Enter your password"
                               onChange={(e) => setFieldValue("password", e.target.value, Boolean(touched.password || submitCount))}
                               onBlur={() => setFieldTouched("password", true)}
                             />
-                            <div className="absolute inset-y-0 right-0 p-4 flex items-center">
+                            <div className="absolute inset-y-0 right-0 flex items-center pr-1">
                               <button
                                 type="button"
-                                className="min-h-11 min-w-11"
+                                className="flex min-h-11 min-w-11 items-center justify-center rounded"
                                 onClick={() => setShowPassword(!showPassword)}
                                 aria-label={
                                   showPassword
-                                    ? "Hide Password"
-                                    : "Show Password"
+                                    ? "Hide password"
+                                    : "Show password"
                                 }
                               >
                                 {showPassword ? (
@@ -240,32 +247,32 @@ const SignUp = () => {
                             </div>
                           </div>
                         </FormField>
-                        <FormField id="signup-confirm-password" label="Confirm password" error={touched.cpassword || submitCount > 0 ? errors.cpassword : undefined}>
+                        <FormField id="signup-confirm-password" label="Confirm password" error={cpasswordError}>
                           <div className="relative">
                             <Input
                               className="pr-14"
                               id="signup-confirm-password"
                               name="cpassword"
                               autoComplete="new-password"
-                              aria-describedby={touched.cpassword || submitCount > 0 ? "signup-confirm-password-error" : undefined}
-                              aria-invalid={Boolean((touched.cpassword || submitCount > 0) && errors.cpassword)}
+                              aria-describedby={cpasswordError ? "signup-confirm-password-error" : undefined}
+                              aria-invalid={Boolean(cpasswordError)}
                               type={showConfirmPassword ? "text" : "password"}
                               value={values["cpassword"]}
                               placeholder="Confirm your password"
                               onChange={(e) => setFieldValue("cpassword", e.target.value, Boolean(touched.cpassword || submitCount))}
                               onBlur={() => setFieldTouched("cpassword", true)}
                             />
-                            <div className="absolute inset-y-0 right-0 p-4 flex items-center">
+                            <div className="absolute inset-y-0 right-0 flex items-center pr-1">
                               <button
                                 type="button"
-                                className="min-h-11 min-w-11"
+                                className="flex min-h-11 min-w-11 items-center justify-center rounded"
                                 onClick={() =>
                                   setShowConfirmPassword(!showConfirmPassword)
                                 }
                                 aria-label={
                                   showConfirmPassword
-                                    ? "Hide Password"
-                                    : "Show Password"
+                                    ? "Hide confirm password"
+                                    : "Show confirm password"
                                 }
                               >
                                 {showConfirmPassword ? (
@@ -278,25 +285,18 @@ const SignUp = () => {
                           </div>
                         </FormField>
 
-                        <button
+                        <Button
                           className={`${
                             userSlice?.isRegistering
-                              ? "bg-white"
-                              : "bg-custom-primary-1"
-                          }  ${
-                            userSlice?.isRegistering
-                              ? "border-custom-primary-1"
-                              : "border-white"
-                          }  font-bold rounded-[0.3125rem] shadow-md text-white w-full h-[2.5rem] justify-center items-center hover:bg-white hover:border hover:border-custom-primary-1 hover:text-custom-primary-1`}
+                              ? "bg-white border-custom-primary-1 text-custom-primary-1 border"
+                              : "bg-custom-primary-1 border-white text-white"
+                          } font-bold rounded-[0.3125rem] shadow-md w-full h-[2.5rem] justify-center items-center hover:bg-white hover:border hover:border-custom-primary-1 hover:text-custom-primary-1`}
                           type="submit"
-                          disabled={userSlice?.isRegistering}
+                          loading={userSlice?.isRegistering}
+                          loadingLabel="Creating account..."
                         >
-                          {userSlice?.isRegistering ? (
-                            "Creating account..."
-                          ) : (
-                            "Sign up"
-                          )}
-                        </button>
+                          Sign up
+                        </Button>
                         <div className="w-full flex flex-col gap-3">
                           <Link to={"/login"}>
                             <p className="font-medium text-sm flex text-center w-full hover:text-custom-primary-1 cursor-pointer hover:underline">
@@ -312,15 +312,16 @@ const SignUp = () => {
                               setGoogleError("");
                               googleLogin();
                             }}
-                            className="flex items-center bg-white border border-gray-300 shadow-md justify-center gap-4 rounded-lg px-6 py-3 text-sm font-medium text-gray-800 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 "
+                            className="flex items-center bg-white border border-gray-300 shadow-md justify-center gap-4 rounded-lg px-6 py-3 text-sm font-medium text-gray-800 hover:bg-gray-200"
                           >
-                            <FcGoogle size={20} />
+                            <FcGoogle size={20} aria-hidden="true" />
                             <span>Continue with Google</span>
                           </button>
                         </div>
                       </div>
                     </Form>
-                  )}
+                    );
+                  }}
                 </Formik>
               </div>
             </div>

@@ -14,7 +14,7 @@ Tracking Phase 2 work one component/page at a time. No theme colours changed (co
 
 ## Auth pages
 - [x] `Login.tsx` — `noValidate`, conditional `aria-describedby`, `Button` progress label
-- [ ] `SignUp.tsx` — `noValidate`, conditional `aria-describedby`, `Button` progress label
+- [x] `SignUp.tsx` — `noValidate`, conditional `aria-describedby`, `Button` progress label
 - [ ] `RecoverPassword.tsx` — accurate `role="status"` vs `role="alert"` on fallback message
 
 ## Admin modal forms
