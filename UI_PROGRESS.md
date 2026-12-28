@@ -18,7 +18,7 @@ Tracking Phase 2 work one component/page at a time. No theme colours changed (co
 - [x] `RecoverPassword.tsx` — accurate `role="status"` vs `role="alert"` on fallback message
 
 ## Admin modal forms
-- [ ] `AddPlayerModal.tsx` — migrate to `FormField` & `Button`, lift success toast out of dialog
+- [x] `AddPlayerModal.tsx` — migrate to `FormField` & `Button`, lift success toast out of dialog
 - [ ] `EditPlayerModal.tsx` — migrate to `FormField` & `Button`, fix season select value & image preview, lift success toast
 - [ ] `AddMatchModal.tsx` — migrate to `FormField` & `Button`, lift success toast
 - [ ] `AddPostModal.tsx` — add `noValidate`, migrate to `Button`, lift success toast
