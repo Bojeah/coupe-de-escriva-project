@@ -9,6 +9,9 @@ import { useSelector } from "react-redux";
 import { RootState } from "../store/store";
 import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
+import PageLoader from "./PageLoader";
+import RequestError from "./ui/RequestError";
+import EmptyState from "./ui/EmptyState";
 
 const HomeFixtures = () => {
   const [selectedType, setSelectedType] = useState("mens");
@@ -16,22 +19,29 @@ const HomeFixtures = () => {
 
   const activeSportMenu = useSelector((state: RootState) => state.sport);
 
-  const { data: seasonsData } = useGetSeasonsQuery();
-  const defaultSeason = seasonsData?.find(
-    (season) => season.currentSeason
-  );
+  const {
+    data: seasonsData,
+    isLoading: isLoadingSeasons,
+    isError: seasonsError,
+    refetch: refetchSeasons,
+  } = useGetSeasonsQuery();
+  const defaultSeason = seasonsData?.find((season) => season.currentSeason);
 
-  const { data: fixtureResultsData } =
-    useGetFixtureResultsBySeasonDivisionSportQuery(
-      {
-        seasonId: defaultSeason?._id,
-        division: selectedType,
-        sport: activeSportMenu?.sport,
-      },
-      {
-        refetchOnMountOrArgChange: 10,
-      }
-    );
+  const {
+    data: fixtureResultsData,
+    isLoading: isLoadingFixtures,
+    isError: fixturesError,
+    refetch: refetchFixtures,
+  } = useGetFixtureResultsBySeasonDivisionSportQuery(
+    {
+      seasonId: defaultSeason?._id,
+      division: selectedType,
+      sport: activeSportMenu?.sport,
+    },
+    {
+      refetchOnMountOrArgChange: 10,
+    }
+  );
 
   const handleTypeChange = (type: string) => {
     setSelectedType(type);
@@ -45,7 +55,6 @@ const HomeFixtures = () => {
     return Math.ceil(((d.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
   }
 
-  // UseEffect to set default gameweek
   useEffect(() => {
     if (!fixtureResultsData) return;
 
@@ -67,21 +76,32 @@ const HomeFixtures = () => {
     setSelectedGameWeek(closestGameweek);
   }, [fixtureResultsData]);
 
+  const currentFixtures =
+    fixtureResultsData?.filter(
+      (fixture) => fixture.fixtures.gameweek === selectedGameWeek
+    ) ?? [];
+
   return (
-    <div className="flex flex-col gap-8">
-      <div className="flex w-full items-center justify-between">
-        <p className="md:text-3xl text-2xl font-bold">Upcoming Fixtures</p>
-        <Link to={"/matches"}>
-          <div className="flex gap-2 cursor-pointer hover:text-custom-primary-1 items-center">
-            <p className="md:text-base text-sm">View Fixtures</p>
-            <FaArrowRight size={"13"} />
-          </div>
+    <section className="flex flex-col gap-8">
+      <div className="flex w-full items-center justify-between gap-4">
+        <h2 className="md:text-3xl text-2xl font-bold">Upcoming Fixtures</h2>
+        <Link
+          to={"/matches"}
+          className="flex gap-2 items-center hover:text-custom-primary-1 shrink-0"
+        >
+          <span className="md:text-base text-sm">View Fixtures</span>
+          <FaArrowRight size={"13"} aria-hidden="true" />
         </Link>
       </div>
       <div className="flex flex-col md:flex-row md:gap-12 gap-4">
         <div className="flex flex-col gap-2">
-          <p className="font-medium text-base md:text-lg">Type</p>
-          <div className="border-2 w-[15.25rem] border-[#D9D9D9] rounded-[0.5rem]">
+          <p
+            id="home-fixtures-type-label"
+            className="font-medium text-base md:text-lg"
+          >
+            Type
+          </p>
+          <div className="border-2 w-full sm:w-[15.25rem] border-[#D9D9D9] rounded-[0.5rem]">
             <Dropdown
               color=""
               style={{
@@ -92,6 +112,7 @@ const HomeFixtures = () => {
               label={selectedType[0].toUpperCase() + selectedType.slice(1)}
               placement="bottom"
               arrowIcon={false}
+              aria-labelledby="home-fixtures-type-label"
             >
               <DropdownItem onClick={() => handleTypeChange("mens")}>
                 Mens
@@ -104,70 +125,99 @@ const HomeFixtures = () => {
         </div>
       </div>
 
-      <div className="flex lg:flex-row w-full flex-col gap-6 lg:gap-[7rem]">
-        {fixtureResultsData &&
-          fixtureResultsData?.map((fixture, index) => (
-            <>
-              {fixture.fixtures.gameweek === selectedGameWeek && (
-                <Link to={`/matches/${fixture._id}`} className="w-full">
-                  <div
-                    key={index}
-                    className="border flex p-4 justify-center items-center flex-col gap-4 border-[#D9D9D9] rounded-xl hover:border-2 hover:shadow-md w-full"
-                  >
-                    <div className="flex gap-4">
-                      <p className="font-bold">
-                        {formatDate(fixture.fixtures.date)}
+      {isLoadingSeasons || isLoadingFixtures ? (
+        <PageLoader label="Loading upcoming fixtures..." />
+      ) : seasonsError || fixturesError ? (
+        <RequestError
+          onRetry={() => {
+            if (seasonsError) void refetchSeasons();
+            if (fixturesError) void refetchFixtures();
+          }}
+        />
+      ) : currentFixtures.length === 0 ? (
+        <EmptyState
+          title="No upcoming fixtures"
+          description="There are no fixtures scheduled for this gameweek yet."
+        />
+      ) : (
+        <div className="flex lg:flex-row w-full flex-col gap-6 lg:gap-[7rem]">
+          {currentFixtures.map((fixture) => {
+            const homeName = fixture.fixtures.home_team_id.name;
+            const awayName = fixture.fixtures.away_team_id.name;
+            const isLive = Boolean(
+              fixture.fixtures.result && fixture.fixtures.isLive
+            );
+            const matchSummary = `${homeName} vs ${awayName}, ${formatDate(
+              fixture.fixtures.date
+            )}${isLive ? ", live" : ""}`;
+
+            return (
+              <Link
+                key={fixture._id}
+                to={`/matches/${fixture._id}`}
+                aria-label={matchSummary}
+                className="w-full"
+              >
+                <div className="border flex p-4 justify-center items-center flex-col gap-4 border-[#D9D9D9] rounded-xl hover:border-2 hover:shadow-md w-full">
+                  <div className="flex flex-wrap items-center justify-center gap-4">
+                    <p className="font-bold">
+                      {formatDate(fixture.fixtures.date)}
+                    </p>
+                    {isLive && (
+                      <div className="px-[0.6rem] font-bold rounded-full text-[0.75rem] text-[#0e4a20] bg-[#bff9c7] flex gap-2 w-fit h-fit items-center justify-center">
+                        <span
+                          aria-hidden="true"
+                          className="rounded-full bg-[#0e4a20] w-2 h-2"
+                        ></span>
+                        Live
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-2 sm:gap-4 w-full justify-center min-w-0">
+                    <div className="flex items-center justify-end gap-1.5 flex-1 min-w-0">
+                      <p className="font-semibold text-right break-words">
+                        {homeName}
                       </p>
-                      {fixture.fixtures.result && fixture.fixtures.isLive && (
-                        <div className="px-[0.6rem] font-bold rounded-full text-[0.75rem] text-[#0e4a20] bg-[#bff9c7] flex gap-2 w-fit h-fit items-center justify-center ">
-                          <div className="rounded-full bg-[#0e4a20] w-2 h-2"></div>
-                          Live
-                        </div>
+                      <img
+                        src={`/assets/images/${homeName
+                          ?.toLowerCase()
+                          .replace(/\s+/g, "-")}-logo.svg`}
+                        alt=""
+                        className="w-fit h-[2.5rem] sm:h-[3.5rem] shrink-0"
+                      />
+                    </div>
+                    <div className="border flex border-[#D9D9D9] px-2 py-2 shrink-0">
+                      {fixture.fixtures.result ? (
+                        <>
+                          <p className="border-r-2 px-2 border-black">
+                            {fixture.fixtures.result.home_team_score}
+                          </p>
+                          <p className="px-2">
+                            {fixture.fixtures.result.away_team_score}
+                          </p>
+                        </>
+                      ) : (
+                        <p className="px-2">vs</p>
                       )}
                     </div>
-                    <div className="flex items-center gap-1 sm:gap-4 w-full justify-center">
-                      <div className="flex items-center justify-end gap-1 w-full">
-                        <p className="font-semibold text-right">
-                          {fixture.fixtures.home_team_id.name}
-                        </p>
-                        <img
-                          src={`/assets/images/${fixture.fixtures.home_team_id.name?.toLowerCase().replace(/\s+/g, "-")}-logo.svg`}
-                          alt="Logo"
-                          className="w-fit h-[2.5rem] sm:h-[3.5rem]"
-                        />
-                      </div>
-                      <div className="border flex border-[#D9D9D9] px-2 py-2">
-                        {fixture.fixtures.result ? (
-                          <>
-                            <p className="border-r-2 px-2 border-black">
-                              {fixture.fixtures.result.home_team_score}
-                            </p>
-                            <p className="px-2">
-                              {fixture.fixtures.result.away_team_score}
-                            </p>
-                          </>
-                        ) : (
-                          <p className="px-2">vs</p>
-                        )}
-                      </div>
-                      <div className="flex items-center w-full gap-1">
-                        <img
-                          src={`/assets/images/${fixture.fixtures.away_team_id.name?.toLowerCase().replace(/\s+/g, "-")}-logo.svg`}
-                          alt="Logo"
-                          className="w-fit h-[2.5rem] sm:h-[3.5rem]"
-                        />
-                        <p className="font-semibold">
-                          {fixture.fixtures.away_team_id.name}
-                        </p>
-                      </div>
+                    <div className="flex items-center flex-1 min-w-0 gap-1.5">
+                      <img
+                        src={`/assets/images/${awayName
+                          ?.toLowerCase()
+                          .replace(/\s+/g, "-")}-logo.svg`}
+                        alt=""
+                        className="w-fit h-[2.5rem] sm:h-[3.5rem] shrink-0"
+                      />
+                      <p className="font-semibold break-words">{awayName}</p>
                     </div>
                   </div>
-                </Link>
-              )}
-            </>
-          ))}
-      </div>
-    </div>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </section>
   );
 };
 
