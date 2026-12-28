@@ -1,4 +1,11 @@
-import { BasketballPosition, FootballPosition, GameWeek, PlayerRole, VolleyballPosition } from "../../utils/constants";
+import {
+  BasketballPosition,
+  FootballPosition,
+  GameWeek,
+  PlayerRole,
+  TeamsProps,
+  VolleyballPosition,
+} from "../../utils/constants";
 
 export enum Role {
   User = 'user',
@@ -12,20 +19,20 @@ export interface UserSignupProps {
 }
 
 export interface UserStateProps {
-  _id?: any;
+  _id?: string;
   account?: string | null;
   user?: UserProps | null;
   isRegistering?: boolean;
   isLoggin?: boolean;
   isLoading?: boolean;
-  errMsg?: ErrorProps | null | any;
+  errMsg?: ErrorProps | null;
   isRegistered?: boolean;
   loggin?: boolean;
   updatingProfile?: boolean;
   updatedProfile?: boolean;
   isAuthenticated?: boolean;
   updated?: boolean;
-  token?: string | any;
+  token?: string | null;
   reqResettingPass?: boolean;
   passwordRequestedProps?: {
     msg: string;
@@ -37,12 +44,16 @@ export interface UserStateProps {
     changed: boolean;
   } | null;
   loadingUsers?: boolean;
-  createdUsers?: any[] | null;
+  createdUsers?: UserProps[] | null;
 }
 
 export interface LoginProps {
     email: string;
     password: string;
+  }
+
+  export interface GoogleLoginProps {
+    accessToken: string;
   }
 
 export interface AuthProps {
@@ -56,7 +67,7 @@ export interface AuthProps {
   }
 
   export interface UserProps {
-    _id?: any;
+    _id?: string;
     firstname: string;
     lastname: string;
     password?: string;
@@ -101,7 +112,7 @@ export interface AuthProps {
   }
 
   export interface TeamLineup {
-    team_id: any;
+      team_id: string;
     players: PlayerLineup[];
   }
 
@@ -111,7 +122,7 @@ export interface AuthProps {
   
   export interface PlayerLineup {
     stats?: PlayerStats;
-    player_id: any;
+    player_id: string;
     isSubstitute: boolean;
   }
 
@@ -158,9 +169,9 @@ export interface AuthProps {
   }
   
   export interface StandingsProps {
-    _id: any;
-    season: any;
-    team: any;
+    _id: string;
+    season: string;
+    team: TeamsProps;
     position: number;
     metrics: (
       | { metric: FootballStandingMetric; value: number }
@@ -168,7 +179,7 @@ export interface AuthProps {
       | { metric: VolleyballStandingMetric; value: number }
   )[];
     prevPosition?: number;
-    toObject?: () => any;
+    toObject?: () => unknown;
   }
   
   export interface PlayerProps {
@@ -238,7 +249,7 @@ export interface AuthProps {
   }
 
   export interface AddPictureProps {
-    season: any;
+    season: string;
     sport: string;
     gameweek: GameWeek; 
     image: string;

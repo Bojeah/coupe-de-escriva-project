@@ -9,7 +9,9 @@ describe('TeamsController', () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [SeasonsController],
       providers: [SeasonsService],
-    }).compile();
+    })
+      .useMocker(() => ({}))
+      .compile();
 
     controller = module.get<SeasonsController>(SeasonsController);
   });

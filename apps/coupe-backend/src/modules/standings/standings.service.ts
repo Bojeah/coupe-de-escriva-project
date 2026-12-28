@@ -1,4 +1,4 @@
-import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { Standing } from './schemas/standing.schema';
@@ -9,7 +9,6 @@ import {
   StandingsProps,
   VolleyballStandingMetric,
 } from './interfaces/standing.interfaces';
-import { UpdateStandingsDto } from './dto/update-standing.dto';
 import { Teams } from '../teams/schemas/team.schema';
 import { SeasonsService } from '../seasons/seasons.service';
 import { Sports } from '../teams/interfaces/team.interfaces';
@@ -41,10 +40,7 @@ export class StandingsService {
     // Iterate over sorted teams
     for (const team of teams) {
       // Get metrics for the team's sport and division
-      const metrics = this.getMetricsForSportAndDivision(
-        team.sport,
-        team.division,
-      );
+      const metrics = this.getMetricsForSportAndDivision(team.sport);
 
       // Push standing object to standings array
       standings.push({
@@ -68,7 +64,7 @@ export class StandingsService {
     await this.standingModel.insertMany(standings);
   }
 
-  private getMetricsForSportAndDivision(sport: string, division: string) {
+  private getMetricsForSportAndDivision(sport: string) {
     switch (sport) {
       case 'football':
         return this.getFootballMetrics();

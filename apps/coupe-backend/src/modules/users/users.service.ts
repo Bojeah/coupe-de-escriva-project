@@ -11,8 +11,8 @@ import { AuthProps, Role, UserProps } from './interfaces/user.interfaces';
 import { UserEmailVerification } from './schemas/userEmailVerification.schema';
 import { CreateUserDto, LoginUserDto } from './dto/create-user.dto';
 import axios from 'axios';
+import * as jwt from 'jsonwebtoken';
 
-const jwt = require('jsonwebtoken');
 const saltOrRounds = 10;
 
 @Injectable()
@@ -70,7 +70,7 @@ export class UserService {
       );
 
       return response.data.access_token;
-    } catch (error) {
+    } catch {
       throw new Error('Failed to refresh the access token.');
     }
   }
@@ -96,7 +96,7 @@ export class UserService {
       if (!expiresIn || expiresIn <= 0) {
         return true;
       }
-    } catch (error) {
+    } catch {
       return true;
     }
   }
@@ -117,21 +117,7 @@ export class UserService {
   }
 
   async findOneByid(id: string): Promise<UserProps> {
-    const user = await this.userModel
-      .findOne<UserProps>({ _id: id })
-      .populate({
-        path: 'company',
-        select: 'companyName country address city state logo',
-      })
-      .populate({
-        path: 'notifications',
-        select:
-          'payout participants completed recentHackathon hackathonSetup rewards',
-      })
-      .populate({
-        path: 'hackathons',
-      })
-      .exec();
+    const user = await this.userModel.findOne<UserProps>({ _id: id }).exec();
 
     return user;
   }
@@ -156,7 +142,7 @@ export class UserService {
   }
 
   async createUserEmailToken(userData: UserProps): Promise<any> {
-    const { email, firstname } = userData;
+    const { email } = userData;
     if (!email) return { msg: 'No email specified' };
 
     const user = await this.userModel.findOne<UserProps>({ email });
@@ -178,7 +164,7 @@ export class UserService {
       await this.mailService.sendUserVerificationEmail(userData, emailToken);
     } else {
       const currentTime = Date.now();
-      // @ts-ignore
+      // @ts-expect-error createdAt is attached by Mongoose timestamps
       const createdAtTime = emailVerification.createdAt.getTime();
       const timeDifferenceInMinutes =
         (currentTime - createdAtTime) / (1000 * 60);
@@ -190,7 +176,7 @@ export class UserService {
         if (emailVerification.isVerified)
           return { msg: 'Account is verified', account: true };
 
-        const obj = this.userEmailVerificationModel
+        this.userEmailVerificationModel
           .updateOne(
             { user: new Types.ObjectId(userData.id) },
             {
@@ -228,7 +214,7 @@ export class UserService {
 
     if (!emailData) return { msg: 'Invalid verification code' };
 
-    // @ts-ignore
+    // @ts-expect-error the ref is stored as a Mongo ObjectId
     const objectId = new Types.ObjectId(emailData.user);
     const user = await this.userModel.findById<UserProps>(objectId).exec();
 
@@ -302,7 +288,7 @@ export class UserService {
     } else {
       const currentTime = Date.now();
 
-      // @ts-ignore
+      // @ts-expect-error createdAt is attached by Mongoose timestamps
       const createdAtTime = userRecord.createdAt.getTime();
       const timeDifferenceInMinutes =
         (currentTime - createdAtTime) / (1000 * 60);
@@ -357,8 +343,28 @@ export class UserService {
         statusCode: HttpStatusCodes.BAD_REQUEST,
       };
 
+    const createdAtTime = pwdData.createdAt?.getTime();
+    if (!createdAtTime || Date.now() - createdAtTime > 30 * 60 * 1000) {
+      await this.passwordRecoverModel.deleteOne({ _id: pwdData._id }).exec();
+      return {
+        msg: 'Verification code has expired',
+        statusCode: HttpStatusCodes.BAD_REQUEST,
+      };
+    }
+
+    const userId =
+      typeof pwdData.user === 'object' && pwdData.user?.id
+        ? pwdData.user.id
+        : pwdData.user;
+    if (!Types.ObjectId.isValid(userId)) {
+      return {
+        msg: 'Invalid verification code',
+        statusCode: HttpStatusCodes.BAD_REQUEST,
+      };
+    }
+
     const user = await this.userModel.findById<UserProps>(
-      new Types.ObjectId(pwdData.user.id),
+      new Types.ObjectId(userId),
     );
 
     if (!user)
@@ -377,18 +383,50 @@ export class UserService {
     return { userId: user.id, code: pwdData.code };
   }
 
-  async updateUserPassword(
-    data: UserProps,
-  ): Promise<{ msg: string; statusCode: number }> {
-    const isCodeValid = await this.passwordRecoverModel.findOne({
-      code: data.code,
-    });
+  async updateUserPassword(data: {
+    id: string;
+    code: string;
+    password: string;
+    cpassword: string;
+  }): Promise<{ msg: string; statusCode: number }> {
+    if (!data.password || data.password !== data.cpassword) {
+      return {
+        msg: 'Passwords do not match',
+        statusCode: HttpStatusCodes.BAD_REQUEST,
+      };
+    }
 
-    if (!isCodeValid.code)
+    if (!Types.ObjectId.isValid(data.id) || !data.code) {
       return {
         msg: 'Forbidden Request',
         statusCode: HttpStatusCodes.FORBIDDEN,
       };
+    }
+
+    const isCodeValid = await this.passwordRecoverModel.findOne({
+      code: data.code,
+      user: new Types.ObjectId(data.id),
+    });
+
+    if (!isCodeValid) {
+      return {
+        msg: 'Forbidden Request',
+        statusCode: HttpStatusCodes.FORBIDDEN,
+      };
+    }
+
+    const createdAtTime = (
+      isCodeValid as PasswordRecover & { createdAt?: Date }
+    ).createdAt?.getTime();
+    if (!createdAtTime || Date.now() - createdAtTime > 30 * 60 * 1000) {
+      await this.passwordRecoverModel
+        .deleteOne({ _id: isCodeValid._id })
+        .exec();
+      return {
+        msg: 'Verification code has expired',
+        statusCode: HttpStatusCodes.FORBIDDEN,
+      };
+    }
 
     const saltOrRounds = 10;
     const newPasswordHash = await bcrypt.hash(data.password, saltOrRounds);
@@ -492,7 +530,7 @@ export class UserService {
         };
         userData = await this.create(newUser, [Role.User]);
         if (!userData.isVerified)
-        userData = await this.findOneAndUpdateByEmail(userData._id, {
+          userData = await this.findOneAndUpdateByEmail(userData._id, {
             isVerified: true,
           });
       }
@@ -501,6 +539,9 @@ export class UserService {
       const loginData: LoginUserDto = { email, password: 'GeneralPassword123' };
       const loggedUser = await this.login(loginData, userData);
       const { password, createdAt, updatedAt, ...user } = userData.toObject();
+      void password;
+      void createdAt;
+      void updatedAt;
 
       return {
         ...loggedUser,
@@ -508,7 +549,7 @@ export class UserService {
         isAuthenticated: true,
         token: loggedUser.token,
       };
-    } catch (error) {
+    } catch {
       // If verification fails, throw an error
       throw new HttpException(
         'Invalid Google access token',

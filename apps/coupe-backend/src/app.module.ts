@@ -1,7 +1,7 @@
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ServeStaticModule } from '@nestjs/serve-static';
-import { join } from 'path';
+// import { ServeStaticModule } from '@nestjs/serve-static';
+// import { join } from 'path';
 import { ScheduleModule } from '@nestjs/schedule';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import {
@@ -10,6 +10,8 @@ import {
 } from 'nest-winston';
 import * as winston from 'winston';
 import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
+import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { ErrorFilter } from './filters/error.filter';
 import { Logger, MiddlewareConsumer, Module } from '@nestjs/common';
 import { ErrorInterceptor } from './interceptors/error.interceptor';
@@ -28,6 +30,15 @@ import { VideosModule } from './modules/videos/videos.module';
 @Module({
   imports: [
     ScheduleModule.forRoot(),
+    ThrottlerModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => [
+        {
+          ttl: Number(configService.get('THROTTLE_TTL_SECONDS') || 60) * 1000,
+          limit: Number(configService.get('THROTTLE_LIMIT') || 100),
+        },
+      ],
+    }),
     // ServeStaticModule.forRoot({
     //   rootPath: join(__dirname, '../../..', 'coupe-frontend', 'dist'),
     //   exclude: ['/api*'],
@@ -61,12 +72,16 @@ import { VideosModule } from './modules/videos/videos.module';
     TeamModule,
     SeasonModule,
     PostsModule,
-    VideosModule
+    VideosModule,
   ],
   controllers: [AppController],
   providers: [
     AppService,
     Logger,
+    {
+      provide: APP_GUARD,
+      useClass: ThrottlerGuard,
+    },
     {
       provide: APP_INTERCEPTOR,
       useClass: ErrorInterceptor,

@@ -1,5 +1,5 @@
 import { Modal, Alert } from "flowbite-react";
-import { Form, Formik } from "formik";
+import { Form, Formik, getIn } from "formik";
 import { useCallback, useEffect, useState } from "react";
 import { EditPlayerProps } from "../store/interfaces/user.interface";
 import {
@@ -19,11 +19,14 @@ import {
   PlayerRole,
 } from "../utils/constants";
 import PageLoader from "./PageLoader";
+import { getApiErrorMessage } from "../utils/constants";
+import Dialog from "./ui/Dialog";
+import FocusFirstError from "./ui/FocusFirstError";
 
 interface EditPlayerModalProps {
   openModal: boolean;
-  setOpenModal: any;
-  playerId: any;
+  setOpenModal: (open: boolean) => void;
+  playerId?: string;
 }
 
 const EditPlayerModal = ({
@@ -35,32 +38,24 @@ const EditPlayerModal = ({
   const [openStatusModal, setOpenStatusModal] = useState(false);
   const [openStatussModal, setOpenStatussModal] = useState(false);
 
-  console.log(playerId)
-
   const { data: seasonsData } = useGetSeasonsQuery();
 
-  const { data: playerData }: any =
-    useGetPlayerByIdQuery(playerId);
+  const { data: playerData } = useGetPlayerByIdQuery(playerId);
 
   const [selectedTeamSport, setSelectedTeamSport] = useState<string>(
-    playerData?.sport
+    playerData?.team?.sport ?? ""
   );
 
   const { data: teamsData } = useGetTeamsQuery();
 
   const selectedTeamm = teamsData?.find(
-    (team: any) => team._id === playerData?.team?._id
+    (team) => team._id === playerData?.team?._id
   );
 
-  let formattedValue = "";
   useEffect(() => {
     if (selectedTeamm) {
       setSelectedTeamSport(selectedTeamm?.sport);
-      formattedValue = selectedTeamm
-        ? `${selectedTeamm.name} - ${selectedTeamm.sport} - ${selectedTeamm.division}`
-        : "";
     }
-    console.log(formattedValue);
   }, [selectedTeamm]);
 
   // Format the selected team information
@@ -68,9 +63,7 @@ const EditPlayerModal = ({
   const [
     editPlayer,
     { error: editPlayerError, isError: editPlayerIsError },
-  ]: any = useUpdatePlayerMutation();
-
-  console.log(editPlayerError);
+  ] = useUpdatePlayerMutation();
 
   const scrollToTarget = () => {
     const targetElement = document.getElementById("error-alert");
@@ -83,18 +76,18 @@ const EditPlayerModal = ({
     async (props: EditPlayerProps) => {
       setIsEditPlayerLoading(true);
 
-      let inputValue = {
+      const inputValue = {
         playerId: playerId,
         updates: props,
       };
       try {
         const response = await editPlayer(inputValue);
 
-        if (response?.data) {
+        if ("data" in response) {
           setOpenStatusModal(true);
         }
 
-        if (response?.error) {
+        if ("error" in response) {
           scrollToTarget();
           setOpenStatussModal(true);
         }
@@ -107,75 +100,91 @@ const EditPlayerModal = ({
     [
       editPlayer,
       setIsEditPlayerLoading,
-      setOpenModal,
       setOpenStatusModal,
       setOpenStatussModal,
+      playerId,
     ]
   );
 
   return (
     <>
-      <Modal
+      <Dialog
         dismissible
         size={"2xl"}
-        show={openModal}
+        open={openModal}
         onClose={() => setOpenModal(false)}
+        title="Edit player"
       >
-        <Modal.Header className="text-[#1C274C] text-[1.7rem] font-semibold flex justify-center items-center w-full">
-          Edit Player
-        </Modal.Header>
         {playerData?._id !== playerId ? (
           <PageLoader />
         ) : (
           <Modal.Body className="overflow-y-visible flex flex-col justify-center w-full max-w-[62rem] bg-[#ffffff] gap-8 rounded-[1.1875rem] px-8 pb-8">
             <Formik
+              validateOnChange={false}
               initialValues={{
-                firstname: playerData?.firstname,
-                lastname: playerData?.lastname,
-                playerNumber: playerData?.playerNumber,
-                position: playerData?.position, // Default value for dropdown
-                playerRole: playerData?.playerRole, // Default value for dropdown
-                profileImage: playerData?.profileImage, // Default value for dropdown
+                firstname: playerData?.firstname ?? "",
+                lastname: playerData?.lastname ?? "",
+                playerNumber: playerData?.playerNumber ?? 0,
+                position: playerData?.position ?? FootballPosition.FORWARD,
+                playerRole: playerData?.playerRole ?? PlayerRole.PLAYER,
+                profileImage: playerData?.profileImage ?? "",
+                season:
+                  typeof playerData?.season === "string"
+                    ? playerData.season
+                    : playerData?.season?._id ?? "",
+                team: playerData?.team?._id ?? "",
               }}
               validationSchema={EditPlayerSchema}
               onSubmit={handleEditPlayer}
             >
-              {({ errors, values, setFieldValue }) => (
-                <Form className="flex w-full flex-col gap-7 overflow-auto">
+              {({ errors, touched, values, setFieldValue, setFieldTouched, submitCount }) => {
+                const updateField = (field: string, value: string | number) =>
+                  setFieldValue(field, value, Boolean(getIn(touched, field) || submitCount));
+                const hasError = (field: string) =>
+                  Boolean(getIn(touched, field) || submitCount > 0) && Boolean(getIn(errors, field));
+
+                return (
+                <Form noValidate className="flex w-full flex-col gap-7 overflow-auto">
+                  <FocusFirstError />
                   {editPlayerIsError && (
                     <Alert color="failure" className="py-3">
                       <span className="font-medium" id="error-alert">
-                        {editPlayerError && editPlayerError?.data?.message}
+                        {getApiErrorMessage(editPlayerError)}
                       </span>
                     </Alert>
                   )}
 
                   {/* Select Season */}
                   <div className="w-full flex flex-col gap-3 md:gap-0 md:flex-row">
-                    <div className="w-40 text-slate-700 text-sm font-medium  leading-tight">
+                    <label htmlFor="edit-player-season" className="w-40 text-slate-700 text-sm font-medium leading-tight">
                       Select Season*
-                    </div>
+                    </label>
                     <div className="flex flex-col w-full">
                       <select
+                        id="edit-player-season"
+                        name="season"
+                        aria-describedby={hasError("season") ? "edit-player-season-error" : undefined}
+                        aria-invalid={hasError("season")}
+                        onBlur={() => setFieldTouched("season", true)}
                         className="flex shadow-none px-4 py-2 bg-white rounded-lg border-[#D9D9D9] w-full items-center"
                         onChange={(e) => {
                           setFieldValue("season", e.target.value);
                         }}
                         value={
                           seasonsData?.find(
-                            (season: any) => season._id === values.season
+                            (season) => season._id === values.season
                           )?.season
                         }
                         disabled
                       >
-                        {seasonsData?.map((season: any) => (
+                        {seasonsData?.map((season) => (
                           <option key={season._id} value={season._id}>
                             {`${season.season}`}
                           </option>
                         ))}
                       </select>
-                      {errors && errors.season && (
-                        <p className="text-[12px] mt-1 text-custom-danger">
+                      {hasError("season") && (
+                        <p id="edit-player-season-error" role="alert" className="text-[12px] mt-1 text-custom-danger">
                           {errors.season}
                         </p>
                       )}
@@ -184,18 +193,23 @@ const EditPlayerModal = ({
 
                   {/* Select Team */}
                   <div className="w-full flex flex-col gap-3 md:gap-0 md:flex-row">
-                    <div className="w-40 text-slate-700 text-sm font-medium  leading-tight">
+                    <label htmlFor="edit-player-team" className="w-40 text-slate-700 text-sm font-medium leading-tight">
                       Select Team*
-                    </div>
+                    </label>
                     <div className="flex flex-col w-full">
                       <select
+                        id="edit-player-team"
+                        name="team"
+                        aria-describedby={hasError("team") ? "edit-player-team-error" : undefined}
+                        aria-invalid={hasError("team")}
+                        onBlur={() => setFieldTouched("team", true)}
                         className="flex shadow-none px-4 py-2 bg-white rounded-lg border-[#D9D9D9] w-full items-center"
-                        value={formattedValue}
+                        value={playerData?.team?._id ?? ""}
                         onChange={(e) => {
-                          setFieldValue("team", e.target.value);
+                          updateField("team", e.target.value);
                           // Find the selected team object from teams array based on e.target.value
                           const selectedTeam = teamsData?.find(
-                            (team: any) => team._id === e.target.value
+                            (team) => team._id === e.target.value
                           );
                           if (selectedTeam) {
                             setSelectedTeamSport(selectedTeam.sport);
@@ -206,14 +220,14 @@ const EditPlayerModal = ({
                         disabled
                       >
                         <option value="">Select Team</option>
-                        {teamsData?.map((team: any) => (
+                        {teamsData?.map((team) => (
                           <option key={team._id} value={team._id}>
                             {`${team.name} - ${team.sport} - ${team.division}`}
                           </option>
                         ))}
                       </select>
-                      {errors && errors.team && (
-                        <p className="text-[12px] mt-1 text-custom-danger">
+                      {hasError("team") && (
+                        <p id="edit-player-team-error" role="alert" className="text-[12px] mt-1 text-custom-danger">
                           {errors.team}
                         </p>
                       )}
@@ -222,22 +236,28 @@ const EditPlayerModal = ({
 
                   {/* Input fields for player details */}
                   <div className="w-full flex flex-col gap-3 md:gap-0 md:flex-row">
-                    <div className="w-40 text-slate-700 text-sm font-medium  leading-tight">
+                    <label htmlFor="edit-player-firstname" className="w-40 text-slate-700 text-sm font-medium leading-tight">
                       First Name*
-                    </div>
+                    </label>
                     <div className="w-full">
+                      <p id="edit-player-number-hint" className="mb-2 text-sm text-slate-700">
+                        Enter a whole number greater than zero.
+                      </p>
                       <input
+                        id="edit-player-firstname"
+                        name="firstname"
                         type="text"
                         className="bg-gray-50 border w-full border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-custom-primary-1 focus:border-custom-primary-1 block p-2.5 "
                         placeholder="Enter first name"
-                        onChange={(e) =>
-                          setFieldValue("firstname", e.target.value)
-                        }
+                        onChange={(e) => updateField("firstname", e.target.value)}
+                        onBlur={() => setFieldTouched("firstname", true)}
+                        aria-describedby={hasError("firstname") ? "edit-player-firstname-error" : undefined}
+                        aria-invalid={hasError("firstname")}
                         value={values.firstname}
                         required
                       />
-                      {errors && errors.firstname && (
-                        <p className="text-[12px] mt-1 text-custom-danger">
+                      {hasError("firstname") && (
+                        <p id="edit-player-firstname-error" role="alert" className="text-[12px] mt-1 text-custom-danger">
                           {errors.firstname}
                         </p>
                       )}
@@ -246,22 +266,28 @@ const EditPlayerModal = ({
 
                   {/* Input fields for player details */}
                   <div className="w-full flex flex-col gap-3 md:gap-0 md:flex-row">
-                    <div className="w-40 text-slate-700 text-sm font-medium  leading-tight">
+                    <label htmlFor="edit-player-lastname" className="w-40 text-slate-700 text-sm font-medium leading-tight">
                       Last Name*
-                    </div>
+                    </label>
                     <div className="w-full">
+                      <p id="edit-player-number-hint" className="mb-2 text-sm text-slate-700">
+                        Enter a whole number greater than zero.
+                      </p>
                       <input
+                        id="edit-player-lastname"
+                        name="lastname"
                         type="text"
                         className="bg-gray-50 border w-full border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-custom-primary-1 focus:border-custom-primary-1 block p-2.5 "
                         placeholder="Enter last name"
-                        onChange={(e) =>
-                          setFieldValue("lastname", e.target.value)
-                        }
+                        onChange={(e) => updateField("lastname", e.target.value)}
+                        onBlur={() => setFieldTouched("lastname", true)}
+                        aria-describedby={hasError("lastname") ? "edit-player-lastname-error" : undefined}
+                        aria-invalid={hasError("lastname")}
                         required
                         value={values.lastname}
                       />
-                      {errors && errors.lastname && (
-                        <p className="text-[12px] mt-1 text-custom-danger">
+                      {hasError("lastname") && (
+                        <p id="edit-player-lastname-error" role="alert" className="text-[12px] mt-1 text-custom-danger">
                           {errors.lastname}
                         </p>
                       )}
@@ -270,27 +296,31 @@ const EditPlayerModal = ({
 
                   {/* Image Input Box */}
                   <div className="w-full flex flex-col gap-3 md:gap-0 md:flex-row">
-                    <div className="w-40 text-slate-700 text-sm font-medium  leading-tight">
-                      Profile Image
-                    </div>
+                    <label htmlFor="edit-player-image" className="w-40 text-slate-700 text-sm font-medium leading-tight">
+                      Profile Image (optional)
+                    </label>
                     <div className="gap-5 flex items-center w-full flex-row">
                       <img
                         src={values.profileImage || ""}
+                        alt={values.profileImage ? "Player profile image preview" : ""}
+                        aria-hidden={!values.profileImage}
                         className="w-18 h-14 border  bg-gray-100 rounded-full justify-center items-center flex"
                       />
                       <div className="w-full">
                         <input
                           type="text"
-                          id="player_image"
+                          id="edit-player-image"
+                          name="profileImage"
                           value={values.profileImage}
                           className="bg-gray-50 border w-full border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-custom-primary-1 focus:border-custom-primary-1 block p-2.5 "
                           placeholder="e.g. https://imagestock.com/francis.png"
-                          onChange={(e) =>
-                            setFieldValue("profileImage", e.target.value)
-                          }
+                          onChange={(e) => updateField("profileImage", e.target.value)}
+                          onBlur={() => setFieldTouched("profileImage", true)}
+                          aria-describedby={hasError("profileImage") ? "edit-player-image-error" : undefined}
+                          aria-invalid={hasError("profileImage")}
                         />
-                        {errors && errors.profileImage && (
-                          <p className="text-[12px] mt-1 text-custom-danger">
+                        {hasError("profileImage") && (
+                          <p id="edit-player-image-error" role="alert" className="text-[12px] mt-1 text-custom-danger">
                             {errors.profileImage}
                           </p>
                         )}
@@ -300,27 +330,28 @@ const EditPlayerModal = ({
 
                   {/* Repeat similar structure for other input fields */}
                   <div className="w-full flex flex-col gap-3 md:gap-0 md:flex-row">
-                    <div className="w-40 text-slate-700 text-sm font-medium  leading-tight">
+                    <label htmlFor="edit-player-number" className="w-40 text-slate-700 text-sm font-medium leading-tight">
                       {" "}
                       Player Number*
-                    </div>
+                    </label>
                     <div className="w-full">
                       <input
                         type="number"
-                        id="player_number"
+                        id="edit-player-number"
+                        name="playerNumber"
+                        inputMode="numeric"
+                        step="1"
                         className="bg-gray-50 border w-full border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-custom-primary-1 focus:border-custom-primary-1 block p-2.5 "
                         placeholder="66"
                         value={values.playerNumber}
                         required
-                        onChange={(e) =>
-                          setFieldValue(
-                            "playerNumber",
-                            parseInt(e.target.value, 10)
-                          )
-                        }
+                        onChange={(e) => updateField("playerNumber", parseInt(e.target.value, 10))}
+                        onBlur={() => setFieldTouched("playerNumber", true)}
+                        aria-describedby={["edit-player-number-hint", hasError("playerNumber") ? "edit-player-number-error" : undefined].filter(Boolean).join(" ")}
+                        aria-invalid={hasError("playerNumber")}
                       />
-                      {errors && errors.playerNumber && (
-                        <p className="text-[12px] mt-1 text-custom-danger">
+                      {hasError("playerNumber") && (
+                        <p id="edit-player-number-error" role="alert" className="text-[12px] mt-1 text-custom-danger">
                           {errors.playerNumber}
                         </p>
                       )}
@@ -328,14 +359,19 @@ const EditPlayerModal = ({
                   </div>
                   {/* Dropdown for Position */}
                   <div className="w-full flex flex-col gap-3 md:gap-0 md:flex-row">
-                    <div className="w-40 text-slate-700 text-sm font-medium  leading-tight">
+                    <label htmlFor="edit-player-position" className="w-40 text-slate-700 text-sm font-medium leading-tight">
                       Position*
-                    </div>
+                    </label>
                     <div className="flex flex-col w-full">
                       <select
+                        id="edit-player-position"
+                        name="position"
+                        aria-describedby={hasError("position") ? "edit-player-position-error" : undefined}
+                        aria-invalid={hasError("position")}
+                        onBlur={() => setFieldTouched("position", true)}
                         className="flex shadow-none px-4 py-2 bg-white rounded-lg border-[#D9D9D9] w-full items-center"
                         onChange={(e) =>
-                          setFieldValue("position", e.target.value)
+                          updateField("position", e.target.value)
                         }
                         value={values.position}
                         required
@@ -360,8 +396,8 @@ const EditPlayerModal = ({
                             </option>
                           ))}
                       </select>
-                      {errors && errors.position && (
-                        <p className="text-[12px] mt-1 text-custom-danger">
+                      {hasError("position") && (
+                        <p id="edit-player-position-error" role="alert" className="text-[12px] mt-1 text-custom-danger">
                           {errors.position}
                         </p>
                       )}
@@ -370,14 +406,19 @@ const EditPlayerModal = ({
 
                   {/* Dropdown for Player Role */}
                   <div className="w-full flex flex-col gap-3 md:gap-0 md:flex-row">
-                    <div className="w-40 text-slate-700 text-sm font-medium  leading-tight">
+                    <label htmlFor="edit-player-role" className="w-40 text-slate-700 text-sm font-medium leading-tight">
                       Player Role*
-                    </div>
+                    </label>
                     <div className="flex flex-col w-full">
                       <select
+                        id="edit-player-role"
+                        name="playerRole"
+                        aria-describedby={hasError("playerRole") ? "edit-player-role-error" : undefined}
+                        aria-invalid={hasError("playerRole")}
+                        onBlur={() => setFieldTouched("playerRole", true)}
                         className="flex shadow-none px-4 py-2 bg-white rounded-lg border-[#D9D9D9] w-full items-center"
                         onChange={(e) =>
-                          setFieldValue("playerRole", e.target.value)
+                          updateField("playerRole", e.target.value)
                         }
                         value={values.playerRole}
                         required
@@ -389,8 +430,8 @@ const EditPlayerModal = ({
                           </option>
                         ))}
                       </select>
-                      {errors && errors.playerRole && (
-                        <p className="text-[12px] mt-1 text-custom-danger">
+                      {hasError("playerRole") && (
+                        <p id="edit-player-role-error" role="alert" className="text-[12px] mt-1 text-custom-danger">
                           {errors.playerRole}
                         </p>
                       )}
@@ -399,6 +440,7 @@ const EditPlayerModal = ({
 
                   <div className="flex border-0 justify-between w-full">
                     <button
+                      type="button"
                       className={`font-semibold rounded-[0.5125rem] text-custom-primary-1 w-60 h-[2.5rem] px-4 justify-center items-center self-end hover:bg-white hover:border border-3 hover:border-custom-primary-1 hover:text-custom-primary-1`}
                       onClick={() => setOpenModal(false)}
                     >
@@ -413,13 +455,15 @@ const EditPlayerModal = ({
                           : "border-white"
                       }  font-semibold rounded-[0.5125rem]  text-white w-60 h-[2.5rem] px-4 justify-center items-center self-end hover:bg-custom-primary-2 hover:border border-3 hover:border-white hover:text-white`}
                       disabled={isEditPlayerLoading}
+                      aria-busy={isEditPlayerLoading}
                       type="submit"
                     >
-                      {isEditPlayerLoading ? <ButtonSpinner /> : "Edit"}
+                      {isEditPlayerLoading ? <><ButtonSpinner /> Saving player...</> : "Save player"}
                     </button>
                   </div>
                 </Form>
-              )}
+              );
+              }}
             </Formik>
           </Modal.Body>
         )}
@@ -433,9 +477,9 @@ const EditPlayerModal = ({
         <AddItemErrorModal
           openModal={openStatussModal}
           setOpenModal={setOpenStatussModal}
-          message={"An error occurred while editing the player."}
+          message={getApiErrorMessage(editPlayerError) ?? "We couldn't save the player. Check the form and try again."}
         />
-      </Modal>
+      </Dialog>
     </>
   );
 };

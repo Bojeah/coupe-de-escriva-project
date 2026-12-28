@@ -1,4 +1,4 @@
-import { Suspense, createContext, lazy } from "react";
+import { Suspense, lazy } from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import "flowbite";
 import PageLoader from "./components/PageLoader";
@@ -7,7 +7,7 @@ import { persistStore } from "redux-persist";
 import { store } from "./store/store";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
-import { AppContextType } from "./global/contexts";
+import { AppContext } from "./global/contexts";
 import { HelmetProvider } from "react-helmet-async";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 const { VITE_REACT_APP_GOOGLE_CLIENT_ID } = import.meta.env;
@@ -25,14 +25,11 @@ type Props = {
       "hello-message"?: string;
     };
     baseUrl: string;
-    initialI18nStore?: {}; //to be used with the middleware
+    initialI18nStore?: Record<string, unknown>; //to be used with the middleware
     initialLanguage?: string;
     clientFirstAcceptLanguage?: string;
   };
 };
-
-//create a context to be used to pass app props down the component hierarcy, as the need arises.
-export const AppContext = createContext<AppContextType>(null);
 
 const App: React.FC<Props> = ({ assetMap }) => {
   const appBody = () => {
@@ -48,7 +45,7 @@ const App: React.FC<Props> = ({ assetMap }) => {
       // title = assetMap.initialContentMap.title!;
     }
    
-    let persister = persistStore(store);
+    const persister = persistStore(store);
     return (
       <AppContext.Provider value={{ baseUrl }}>
         <GoogleOAuthProvider clientId={VITE_REACT_APP_GOOGLE_CLIENT_ID}>
@@ -93,6 +90,30 @@ const App: React.FC<Props> = ({ assetMap }) => {
                         <Suspense fallback={<PageLoader />}>
                           {React.createElement(
                             lazy(() => import("../src/pages/Auth/SignUp"))
+                          )}
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="/recover-password"
+                      element={
+                        <Suspense fallback={<PageLoader />}>
+                          {React.createElement(
+                            lazy(
+                              () => import("../src/pages/Auth/RecoverPassword")
+                            )
+                          )}
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="/reset-password"
+                      element={
+                        <Suspense fallback={<PageLoader />}>
+                          {React.createElement(
+                            lazy(
+                              () => import("../src/pages/Auth/ResetPassword")
+                            )
                           )}
                         </Suspense>
                       }
@@ -217,6 +238,26 @@ const App: React.FC<Props> = ({ assetMap }) => {
                         </Suspense>
                       }
                     />
+                    <Route
+                      path="/images"
+                      element={
+                        <Suspense fallback={<PageLoader />}>
+                          {React.createElement(
+                            lazy(() => import("../src/pages/Media/PicturesPage"))
+                          )}
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="/images/:id"
+                      element={
+                        <Suspense fallback={<PageLoader />}>
+                          {React.createElement(
+                            lazy(() => import("../src/pages/Media/PicturesPage"))
+                          )}
+                        </Suspense>
+                      }
+                    />
 
                     <Route
                       path="/posts"
@@ -263,7 +304,7 @@ const App: React.FC<Props> = ({ assetMap }) => {
   //Prepare extra css if any
   const additionStyles = () => {
     if (assetMap) {
-      let _additionStyles = assetMap["additional-styles"].map(
+      const _additionStyles = assetMap["additional-styles"].map(
         (additionalStyle) => {
           return <link rel="stylesheet" href={additionalStyle} />;
         }
@@ -275,7 +316,7 @@ const App: React.FC<Props> = ({ assetMap }) => {
   //Prepare extra Jss if any
   const additionalJss = () => {
     if (assetMap) {
-      let _additionalJss = assetMap["additional-jss"].map((additionalJs) => {
+      const _additionalJss = assetMap["additional-jss"].map((additionalJs) => {
         return <script src={additionalJs} />;
       });
       return _additionalJss;

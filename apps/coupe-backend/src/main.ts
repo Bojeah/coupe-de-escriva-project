@@ -6,6 +6,7 @@ import { WinstonModule } from 'nest-winston';
 import { transports, format } from 'winston';
 import 'winston-daily-rotate-file';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import helmet from 'helmet';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
@@ -49,8 +50,25 @@ async function bootstrap() {
     ignoreGlobalPrefix: false,
   });
 
-  // app.enableCors({ origin: [allowed] });
-  app.enableCors();
+  const corsOrigins = (process.env.CORS_ORIGINS || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+  app.use(
+    helmet({
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
+    }),
+  );
+
+  app.enableCors({
+    origin:
+      corsOrigins.length > 0
+        ? corsOrigins
+        : ['http://localhost:5173', 'https://coupedeescriva.netlify.app'],
+    credentials: true,
+    methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  });
 
   app.useGlobalPipes(new ValidationPipe());
 
@@ -66,7 +84,15 @@ async function bootstrap() {
     this.logger.error(error);
   }
 
-  await app.listen(process.env.APP_SERVER_LISTEN_PORT, '0.0.0.0');
+  const configuredPort = process.env.APP_SERVER_LISTEN_PORT?.trim();
+  const port = configuredPort ? Number(configuredPort) : 3000;
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error(
+      'APP_SERVER_LISTEN_PORT must be an integer from 1 to 65535',
+    );
+  }
+
+  await app.listen(port, '0.0.0.0');
 
   console.log(`Application is running on: ${await app.getUrl()}`);
 }

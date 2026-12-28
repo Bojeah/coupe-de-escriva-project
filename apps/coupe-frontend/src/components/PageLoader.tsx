@@ -1,7 +1,15 @@
-const PageLoader = () => {
+interface PageLoaderProps {
+  label?: string;
+  fullScreen?: boolean;
+}
+
+const PageLoader = ({
+  label = "Loading...",
+  fullScreen = false,
+}: PageLoaderProps) => {
   return (
-    <div className="flex justify-center items-center w-full h-[100vh] overflow-hidden">
-      <div role="status">
+    <div className={`flex justify-center items-center w-full ${fullScreen ? "min-h-screen" : "min-h-40"} overflow-hidden`}>
+      <div role="status" aria-live="polite">
         <svg
           aria-hidden="true"
           className="w-8 h-8 text-gray-200 animate-spin dark:text-gray-600 fill-custom-primary-1"
@@ -18,7 +26,7 @@ const PageLoader = () => {
             fill="currentFill"
           />
         </svg>
-        <span className="sr-only">Loading...</span>
+        <span className="sr-only">{label}</span>
       </div>
     </div>
   );

@@ -1,16 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { SeasonProps } from './interfaces/season.interfaces';
 import { UpdateSeasonDto } from './dto/update-season.dto';
 import { CreateSeasonDto } from './dto/create-season.dto';
 import { Season } from './schemas/season.schema';
 
 @Injectable()
 export class SeasonsService {
-  constructor(
-    @InjectModel(Season.name) private seasonModel: Model<Season>,
-  ) {}
+  constructor(@InjectModel(Season.name) private seasonModel: Model<Season>) {}
 
   async create(createSeasonDto: CreateSeasonDto): Promise<any> {
     const createdSeason = new this.seasonModel(createSeasonDto);
@@ -22,9 +19,11 @@ export class SeasonsService {
   }
 
   async findCurrentSeason(): Promise<any> {
-    const season = await this.seasonModel.findOne({ currentSeason: true }).exec();
+    const season = await this.seasonModel
+      .findOne({ currentSeason: true })
+      .exec();
     return season;
-}
+  }
 
   async findAll() {
     const seasons = await this.seasonModel.find();

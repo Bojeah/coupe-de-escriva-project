@@ -1,4 +1,3 @@
-import { Division, Sports } from '@/modules/teams/interfaces/team.interfaces';
 import { Types } from 'mongoose';
 
 export enum FootballStandingMetric {

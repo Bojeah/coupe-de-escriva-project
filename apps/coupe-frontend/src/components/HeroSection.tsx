@@ -18,29 +18,56 @@ const useCountUp = (targetValue: number, step: number, delay: number) => {
   return count;
 };
 
-const CountUpNumber = ({ value }: any) => (
+interface CountUpNumberProps {
+  value: number;
+}
+
+interface CountUpItemProps {
+  targetValue: number;
+  step: number;
+  delay: number;
+  label: string;
+}
+
+interface CountUpSectionProps {
+  targetValues: number[];
+  steps: number[];
+  delays: number[];
+  labels: string[];
+}
+
+const CountUpNumber = ({ value }: CountUpNumberProps) => (
   <p className="text-[1.5rem] lg:text-[2.25rem] font-bold">{value}</p>
 );
 
-const CountUpSection = ({ targetValues, steps, delays, labels }: any) => {
-  const counts = targetValues.map((targetValue: any, index: any) =>
-    useCountUp(targetValue, steps[index], delays[index])
-  );
-
+const CountUpItem = ({ targetValue, step, delay, label }: CountUpItemProps) => {
+  const count = useCountUp(targetValue, step, delay);
   return (
-    <div className="flex w-full lg:justify-normal justify-between lg:items-start items-center gap-full md:gap-[1.5rem]">
-      {labels.map((label: any, index: any) => (
-        <div
-          key={label}
-          className="flex md:p-4 p-2 flex-col items-center gap-2"
-        >
-          <CountUpNumber value={counts[index]} />
-          <p className="font-medium lg:text-[1rem]">{label}</p>
-        </div>
-      ))}
+    <div className="flex md:p-4 p-2 flex-col items-center gap-2">
+      <CountUpNumber value={count} />
+      <p className="font-medium lg:text-[1rem]">{label}</p>
     </div>
   );
 };
+
+const CountUpSection = ({
+  targetValues,
+  steps,
+  delays,
+  labels,
+}: CountUpSectionProps) => (
+  <div className="flex w-full lg:justify-normal justify-between lg:items-start items-center gap-full md:gap-[1.5rem]">
+    {labels.map((label, index) => (
+      <CountUpItem
+        key={label}
+        label={label}
+        targetValue={targetValues[index]}
+        step={steps[index]}
+        delay={delays[index]}
+      />
+    ))}
+  </div>
+);
 
 const HeroSection = () => {
   const steps = [1, 1, 3];

@@ -12,7 +12,7 @@ import {
   UserEmailVerification,
   UserEmailVerificationSchema,
 } from './schemas/userEmailVerification.schema';
-import { GoogleStrategy } from '@/middleware/authorization/google.strategy';
+import { VerifyLogin } from '@/middleware/authorization/verifylogin.strategy';
 
 @Module({
   imports: [
@@ -23,7 +23,7 @@ import { GoogleStrategy } from '@/middleware/authorization/google.strategy';
     ]),
   ],
   controllers: [UserController],
-  providers: [UserService],
+  providers: [UserService, VerifyLogin],
   exports: [MongooseModule],
 })
 export class UserModule {}

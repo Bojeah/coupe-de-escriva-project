@@ -1,5 +1,6 @@
 import {
   Role,
+  GoogleLoginProps,
   UserSignupProps,
   UserStateProps,
 } from "../../store/interfaces/user.interface";
@@ -9,10 +10,9 @@ import { Form, Formik } from "formik";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { LiaEyeSlashSolid, LiaEyeSolid } from "react-icons/lia";
-import ButtonSpinner from "../../components/ButtonSpinner";
 import ConditionalRoute from "../../routes/ConditionalRoute";
 import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "../../store/store";
+import { AppDispatch, RootState } from "../../store/store";
 import { FcGoogle } from "react-icons/fc";
 import UserRegisterSuccessModal from "../../components/UserRegisterSuccessModal";
 import {
@@ -24,14 +24,18 @@ import {
 } from "../../store/slices/userSlice";
 import MetaTags from "../../components/MetaTags";
 import { useGoogleLogin } from "@react-oauth/google";
+import FormField from "../../components/ui/FormField";
+import FocusFirstError from "../../components/ui/FocusFirstError";
+import Input from "../../components/ui/Input";
 
 const SignUp = () => {
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [showConfirmPassword, setShowConfirmPassword] =
     useState<boolean>(false);
   const [openSignupModal, setOpenSignupModal] = useState<boolean>(false);
+  const [googleError, setGoogleError] = useState("");
 
-  const dispatch = useDispatch<any>();
+  const dispatch = useDispatch<AppDispatch>();
   const userSlice = useSelector<RootState, UserStateProps>(
     (state) => state.user
   );
@@ -40,12 +44,12 @@ const SignUp = () => {
     (props: UserSignupProps) => {
       return dispatch(signupUser(props));
     },
-    [dispatch, signupUser]
+    [dispatch]
   );
 
-  const onLoginWithGoogle = useCallback((props: any) => {
+  const onLoginWithGoogle = useCallback((props: GoogleLoginProps) => {
     return dispatch(loginWithGoogle(props));
-  }, []);
+  }, [dispatch]);
 
   const googleLogin = useGoogleLogin({
     onSuccess: async (codeResponse) => {
@@ -53,18 +57,19 @@ const SignUp = () => {
         accessToken: codeResponse.access_token,
       });
     },
-    onError: (error) => console.log("Login Failed:", error),
+    onError: () =>
+      setGoogleError("Google sign-in couldn't be completed. Try again or use email and password."),
   });
 
   const handleClose = useCallback(() => {
     setOpenSignupModal(false);
     dispatch(resetUser());
     dispatch(resetRegistered());
-  }, []);
+  }, [dispatch]);
 
   useEffect(() => {
     dispatch(resetRegistered());
-  }, []);
+  }, [dispatch]);
 
   useEffect(() => {
     if (userSlice.errMsg && userSlice.errMsg.Id === "USER_REGISTER_ERROR") {
@@ -84,7 +89,7 @@ const SignUp = () => {
         dispatch(resetRegistered());
       }, 10000);
     }
-  }, [userSlice, userSlice.user]);
+  }, [dispatch, userSlice]);
 
   return (
     <ConditionalRoute
@@ -117,7 +122,7 @@ const SignUp = () => {
             <div className="flex w-full justify-center">
               <div className="flex flex-col justify-center w-full lg:w-[72%] gap-4 px-8 py-4">
                 <div className="flex w-full justify-between items-center">
-                  <p className=" text-[2rem] font-bold">Sign Up</p>
+                  <h1 className="text-[2rem] font-bold">Sign Up</h1>
                   <Link to={"/home"}>
                     <img
                       className="flex w-[2.5rem] h-[2.5rem]"
@@ -127,6 +132,7 @@ const SignUp = () => {
                   </Link>
                 </div>
                 <Formik
+                  validateOnChange={false}
                   initialValues={{
                     firstname: "",
                     lastname: "",
@@ -139,8 +145,9 @@ const SignUp = () => {
                     onRegister(values);
                   }}
                 >
-                  {({ errors, values, setFieldValue }) => (
+                  {({ errors, touched, values, setFieldValue, setFieldTouched, submitCount }) => (
                     <Form>
+                      <FocusFirstError />
                       <div className="flex flex-col gap-4">
                         {userSlice.errMsg &&
                           userSlice.errMsg.Id === "USER_REGISTER_ERROR" && (
@@ -150,72 +157,73 @@ const SignUp = () => {
                               </span>
                             </Alert>
                           )}
-                        <div className="flex flex-col gap-2">
-                          <p className="text-[#52525C] text-sm">Firstname</p>
-                          <input
-                            className=" flex shadow-none px-4 py-2 bg-white rounded-lg border-2 border-[#D9D9D9] self-stretch gap-2 items-center"
+                        {googleError && (
+                          <Alert color="failure" role="alert" className="py-3">
+                            {googleError}
+                          </Alert>
+                        )}
+                        <FormField id="signup-firstname" label="First name" error={touched.firstname || submitCount > 0 ? errors.firstname : undefined}>
+                          <Input
+                            id="signup-firstname"
+                            name="firstname"
                             type="text"
-                            onChange={(e) =>
-                              setFieldValue("firstname", e.target.value)
-                            }
+                            autoComplete="given-name"
+                            value={values.firstname}
+                            aria-describedby={touched.firstname || submitCount > 0 ? "signup-firstname-error" : undefined}
+                            aria-invalid={Boolean((touched.firstname || submitCount > 0) && errors.firstname)}
+                            onChange={(e) => setFieldValue("firstname", e.target.value, Boolean(touched.firstname || submitCount))}
+                            onBlur={() => setFieldTouched("firstname", true)}
                             placeholder="Your firstname"
                           />
-                          {errors && errors.firstname && (
-                            <p className="text-[12px] mt-1 text-custom-danger">
-                              {errors.firstname}
-                            </p>
-                          )}
-                        </div>
-                        <div className="flex flex-col gap-2">
-                          <p className="text-[#52525C] text-sm">Lastname</p>
-                          <input
-                            className=" flex shadow-none px-4 py-2 bg-white rounded-lg border-2 border-[#D9D9D9] self-stretch gap-2 items-center"
+                        </FormField>
+                        <FormField id="signup-lastname" label="Last name" error={touched.lastname || submitCount > 0 ? errors.lastname : undefined}>
+                          <Input
+                            id="signup-lastname"
+                            name="lastname"
                             type="text"
-                            onChange={(e) =>
-                              setFieldValue("lastname", e.target.value)
-                            }
+                            autoComplete="family-name"
+                            value={values.lastname}
+                            aria-describedby={touched.lastname || submitCount > 0 ? "signup-lastname-error" : undefined}
+                            aria-invalid={Boolean((touched.lastname || submitCount > 0) && errors.lastname)}
+                            onChange={(e) => setFieldValue("lastname", e.target.value, Boolean(touched.lastname || submitCount))}
+                            onBlur={() => setFieldTouched("lastname", true)}
                             placeholder="Your lastname"
                           />
-                          {errors && errors.lastname && (
-                            <p className="text-[12px] mt-1 text-custom-danger">
-                              {errors.lastname}
-                            </p>
-                          )}
-                        </div>
-                        <div className="flex flex-col gap-2">
-                          <p className="text-[#52525C] text-sm">Email</p>
-                          <input
-                            className=" flex shadow-none px-4 py-2 bg-white rounded-lg border-2 border-[#D9D9D9] self-stretch gap-2 items-center"
+                        </FormField>
+                        <FormField id="signup-email" label="Email" error={touched.email || submitCount > 0 ? errors.email : undefined}>
+                          <Input
+                            id="signup-email"
+                            name="email"
                             type="email"
-                            onChange={(e) =>
-                              setFieldValue("email", e.target.value)
-                            }
+                            inputMode="email"
+                            autoComplete="email"
+                            value={values.email}
+                            aria-describedby={touched.email || submitCount > 0 ? "signup-email-error" : undefined}
+                            aria-invalid={Boolean((touched.email || submitCount > 0) && errors.email)}
+                            onChange={(e) => setFieldValue("email", e.target.value, Boolean(touched.email || submitCount))}
+                            onBlur={() => setFieldTouched("email", true)}
                             placeholder="Your email address"
                           />
-                          {errors && errors.email && (
-                            <p className="text-[12px] mt-1 text-custom-danger">
-                              {errors.email}
-                            </p>
-                          )}
-                        </div>
-                        <div className="flex flex-col gap-2">
-                          <p className="text-[#52525C] text-sm">Password</p>
+                        </FormField>
+                        <FormField id="signup-password" label="Password" hint="Use at least 5 characters." error={touched.password || submitCount > 0 ? errors.password : undefined}>
                           <div className="relative">
-                            <input
-                              className=" flex shadow-none px-4 py-2 bg-white rounded-lg border-2 border-[#D9D9D9] self-stretch w-full gap-2 items-center"
+                            <Input
+                              className="pr-14"
+                              id="signup-password"
+                              name="password"
+                              autoComplete="new-password"
+                              aria-describedby={["signup-password-hint", touched.password || submitCount > 0 ? "signup-password-error" : undefined].filter(Boolean).join(" ")}
+                              aria-invalid={Boolean((touched.password || submitCount > 0) && errors.password)}
                               type={showPassword ? "text" : "password"}
                               value={values["password"]}
-                              placeholder={
-                                showPassword
-                                  ? "Enter your password"
-                                  : "********"
-                              }
-                              onChange={(e) =>
-                                setFieldValue("password", e.target.value)
-                              }
+                              placeholder="Enter your password"
+                              onChange={(e) => setFieldValue("password", e.target.value, Boolean(touched.password || submitCount))}
+                              onBlur={() => setFieldTouched("password", true)}
                             />
                             <div className="absolute inset-y-0 right-0 p-4 flex items-center">
                               <button
+                                type="button"
+                                className="min-h-11 min-w-11"
                                 onClick={() => setShowPassword(!showPassword)}
                                 aria-label={
                                   showPassword
@@ -231,33 +239,26 @@ const SignUp = () => {
                               </button>
                             </div>
                           </div>
-                          {errors && errors.password && (
-                            <p className="text-[12px] mt-1 text-custom-danger">
-                              {errors.password}
-                            </p>
-                          )}
-                        </div>
-
-                        <div className="flex flex-col gap-2">
-                          <p className="text-[#52525C] text-sm">
-                            Confirm Password
-                          </p>
+                        </FormField>
+                        <FormField id="signup-confirm-password" label="Confirm password" error={touched.cpassword || submitCount > 0 ? errors.cpassword : undefined}>
                           <div className="relative">
-                            <input
-                              className=" flex shadow-none px-4 py-2 bg-white rounded-lg border-2 border-[#D9D9D9] self-stretch w-full gap-2 items-center"
+                            <Input
+                              className="pr-14"
+                              id="signup-confirm-password"
+                              name="cpassword"
+                              autoComplete="new-password"
+                              aria-describedby={touched.cpassword || submitCount > 0 ? "signup-confirm-password-error" : undefined}
+                              aria-invalid={Boolean((touched.cpassword || submitCount > 0) && errors.cpassword)}
                               type={showConfirmPassword ? "text" : "password"}
                               value={values["cpassword"]}
-                              placeholder={
-                                showConfirmPassword
-                                  ? "Confirm your password"
-                                  : "********"
-                              }
-                              onChange={(e) =>
-                                setFieldValue("cpassword", e.target.value)
-                              }
+                              placeholder="Confirm your password"
+                              onChange={(e) => setFieldValue("cpassword", e.target.value, Boolean(touched.cpassword || submitCount))}
+                              onBlur={() => setFieldTouched("cpassword", true)}
                             />
                             <div className="absolute inset-y-0 right-0 p-4 flex items-center">
                               <button
+                                type="button"
+                                className="min-h-11 min-w-11"
                                 onClick={() =>
                                   setShowConfirmPassword(!showConfirmPassword)
                                 }
@@ -275,12 +276,7 @@ const SignUp = () => {
                               </button>
                             </div>
                           </div>
-                          {errors && errors.cpassword && (
-                            <p className="text-[12px] mt-1 text-custom-danger">
-                              {errors.cpassword}
-                            </p>
-                          )}
-                        </div>
+                        </FormField>
 
                         <button
                           className={`${
@@ -296,7 +292,7 @@ const SignUp = () => {
                           disabled={userSlice?.isRegistering}
                         >
                           {userSlice?.isRegistering ? (
-                            <ButtonSpinner />
+                            "Creating account..."
                           ) : (
                             "Sign up"
                           )}
@@ -311,7 +307,11 @@ const SignUp = () => {
                             Or
                           </p>
                           <button
-                            onClick={() => googleLogin()}
+                            type="button"
+                            onClick={() => {
+                              setGoogleError("");
+                              googleLogin();
+                            }}
                             className="flex items-center bg-white border border-gray-300 shadow-md justify-center gap-4 rounded-lg px-6 py-3 text-sm font-medium text-gray-800 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 "
                           >
                             <FcGoogle size={20} />

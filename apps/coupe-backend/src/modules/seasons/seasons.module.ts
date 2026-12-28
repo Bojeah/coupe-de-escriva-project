@@ -5,8 +5,16 @@ import { SeasonsController } from './seasons.controller';
 import { SeasonsService } from './seasons.service';
 import { User, UserSchema } from '../users/schemas/user.schema';
 import { UserService } from '../users/users.service';
-import { PasswordRecover, PasswordRecoverSchema } from '../users/schemas/passwordRecover.schema';
-import { UserEmailVerification, UserEmailVerificationSchema } from '../users/schemas/userEmailVerification.schema';
+import {
+  PasswordRecover,
+  PasswordRecoverSchema,
+} from '../users/schemas/passwordRecover.schema';
+import {
+  UserEmailVerification,
+  UserEmailVerificationSchema,
+} from '../users/schemas/userEmailVerification.schema';
+import { VerifyLogin } from '@/middleware/authorization/verifylogin.strategy';
+import { RolesGuard } from '@/middleware/authorization/guards/roles.guard';
 
 @Module({
   imports: [
@@ -18,7 +26,7 @@ import { UserEmailVerification, UserEmailVerificationSchema } from '../users/sch
     ]),
   ],
   controllers: [SeasonsController],
-  providers: [SeasonsService, UserService],
+  providers: [SeasonsService, UserService, VerifyLogin, RolesGuard],
   exports: [MongooseModule],
 })
 export class SeasonModule {}

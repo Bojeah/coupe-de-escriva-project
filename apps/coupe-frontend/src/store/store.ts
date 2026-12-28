@@ -15,18 +15,14 @@ import menuSlice from "./slices/menuSlice";
 import userSlice from "./slices/userSlice";
 import sportSlice from "./slices/sportSlice";
 
-export type RootState = {
-  menu: any;
-  user: any;
-  sport: any;
-};
-
-const rootReducer = combineReducers<any>({
+const rootReducer = combineReducers({
   menu: menuSlice,
   user: userSlice,
   sport: sportSlice,
   [appApi.reducerPath]: appApi.reducer,
 });
+
+export type RootState = ReturnType<typeof rootReducer>;
 
 const rootMiddleware = [appApi.middleware];
 
@@ -39,7 +35,7 @@ const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 export const store = configureStore({
   reducer: persistedReducer,
-  middleware: (getDefaultMiddleware: any) =>
+  middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: {
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
@@ -48,3 +44,5 @@ export const store = configureStore({
 });
 
 setupListeners(store.dispatch);
+
+export type AppDispatch = typeof store.dispatch;

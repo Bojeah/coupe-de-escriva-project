@@ -1,11 +1,11 @@
-import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { PlayerProps } from './interfaces/player.interfaces';
 import { PlayerDto } from './dto/create-player.dto';
 import { Player } from './schemas/player.schema';
 import { UpdatePlayerDto } from './dto/update-player.dto';
-import { Sports, TeamsProps } from '../teams/interfaces/team.interfaces';
+import { Sports } from '../teams/interfaces/team.interfaces';
 import { Teams } from '../teams/schemas/team.schema';
 import { SeasonsService } from '../seasons/seasons.service';
 import { PlayerStats } from '../matches/interfaces/match.interfaces';

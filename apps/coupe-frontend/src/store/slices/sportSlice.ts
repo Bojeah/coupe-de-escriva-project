@@ -1,7 +1,7 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 import { SportsType } from '../../utils/constants';
 
-const initialState: any = {
+const initialState: { sport: string } = {
   sport: SportsType.FOOTBALL,
 };
 

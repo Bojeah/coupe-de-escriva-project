@@ -1,5 +1,5 @@
 import { Modal, Alert } from "flowbite-react";
-import { Form, Formik } from "formik";
+import { Form, Formik, getIn } from "formik";
 import { useCallback, useState } from "react";
 import { AddPostProps } from "../store/interfaces/user.interface";
 import {
@@ -12,10 +12,14 @@ import AddItemErrorModal from "./AddItemErrorModal";
 import { AddPostSchema } from "../utils/Yup";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
+import { getApiErrorMessage } from "../utils/constants";
+import Dialog from "./ui/Dialog";
+import FormField from "./ui/FormField";
+import FocusFirstError from "./ui/FocusFirstError";
 
 interface AddPostModalProps {
   openModal: boolean;
-  setOpenModal: any;
+  setOpenModal: (open: boolean) => void;
 }
 
 const AddPostModal = ({ openModal, setOpenModal }: AddPostModalProps) => {
@@ -25,10 +29,10 @@ const AddPostModal = ({ openModal, setOpenModal }: AddPostModalProps) => {
 
   const { data: seasonsData } = useGetSeasonsQuery();
   const defaultSeason = seasonsData?.find(
-    (season: any) => season.currentSeason
+    (season) => season.currentSeason
   );
 
-  const [addPost, { error: addPostError, isError: addPostIsError }]: any =
+  const [addPost, { error: addPostError, isError: addPostIsError }] =
     useCreatePostMutation();
 
   const scrollToTarget = () => {
@@ -45,11 +49,11 @@ const AddPostModal = ({ openModal, setOpenModal }: AddPostModalProps) => {
       try {
         const response = await addPost(props);
 
-        if (response?.data) {
+        if ("data" in response) {
           setOpenStatusModal(true);
         }
 
-        if (response?.error) {
+        if ("error" in response) {
           scrollToTarget();
           setOpenStatussModal(true);
         }
@@ -62,7 +66,6 @@ const AddPostModal = ({ openModal, setOpenModal }: AddPostModalProps) => {
     [
       addPost,
       setIsAddPostLoading,
-      setOpenModal,
       setOpenStatusModal,
       setOpenStatussModal,
     ]
@@ -70,88 +73,86 @@ const AddPostModal = ({ openModal, setOpenModal }: AddPostModalProps) => {
 
   return (
     <>
-      <Modal
+      <Dialog
         dismissible
         size={"2xl"}
-        show={openModal}
+        open={openModal}
         onClose={() => setOpenModal(false)}
+        title="Add post"
       >
-        <Modal.Header className="text-[#1C274C] text-[1.7rem] font-semibold flex justify-center items-center w-full">
-          Add Post
-        </Modal.Header>
 
         <Modal.Body className="overflow-y-visible flex flex-col justify-center w-full max-w-[62rem] bg-[#ffffff] gap-8 rounded-[1.1875rem] px-8 pb-8">
           <Formik
+            validateOnChange={false}
             initialValues={{
-              season: defaultSeason?._id,
+              season: defaultSeason?._id ?? "",
               author: "",
               content: "",
               title: "",
+              image: "",
             }}
             validationSchema={AddPostSchema}
             onSubmit={handleAddPost}
           >
-            {({ errors, values, setFieldValue }) => (
+            {({ errors, touched, values, setFieldValue, setFieldTouched, submitCount }) => {
+              const updateField = (field: string, value: string) =>
+                setFieldValue(field, value, Boolean(getIn(touched, field) || submitCount));
+              const hasError = (field: string) =>
+                Boolean(getIn(touched, field) || submitCount > 0) && Boolean(getIn(errors, field));
+              const errorDescription = (id: string, field: string) =>
+                hasError(field) ? `${id}-error` : undefined;
+
+              return (
               <Form className="flex w-full flex-col gap-7 overflow-auto">
+                <FocusFirstError />
                 {addPostIsError && (
                   <Alert color="failure" className="py-3">
                     <span className="font-medium" id="error-alert">
-                      {addPostError && addPostError?.data?.message}
+                      {getApiErrorMessage(addPostError)}
                     </span>
                   </Alert>
                 )}
 
                 {/* Select Season */}
-                <div className="w-full flex flex-col gap-3 md:gap-0 md:flex-row">
-                  <div className="w-40 text-slate-700 text-sm font-medium  leading-tight">
-                    Select Season*
-                  </div>
-                  <div className="flex flex-col w-full">
+                <FormField id="add-post-season" label="Season" layout="row" error={hasError("season") ? String(getIn(errors, "season")) : undefined}>
                     <select
+                      id="add-post-season"
+                      name="season"
+                      required
+                      aria-describedby={errorDescription("add-post-season", "season")}
+                      aria-invalid={hasError("season")}
+                      value={values.season}
                       className="flex shadow-none px-4 py-2 bg-white rounded-lg border-[#D9D9D9] w-full items-center"
                       onChange={(e) => {
-                        setFieldValue("season", e.target.value);
+                        updateField("season", e.target.value);
                       }}
+                      onBlur={() => setFieldTouched("season", true)}
                     >
-                      {seasonsData?.map((season: any) => (
+                      {seasonsData?.map((season) => (
                         <option key={season._id} value={season._id}>
                           {`${season.season}`}
                         </option>
                       ))}
                     </select>
-                    {errors && errors.season && (
-                      <p className="text-[12px] mt-1 text-custom-danger">
-                        {errors.season}
-                      </p>
-                    )}
-                  </div>
-                </div>
+                </FormField>
 
-                <div className="w-full flex flex-col gap-3 md:gap-0 md:flex-row">
-                  <div className="w-40 text-slate-700 text-sm font-medium  leading-tight">
-                    Title*
-                  </div>
-                  <div className="w-full">
+                <FormField id="add-post-title" label="Title" layout="row" error={hasError("title") ? String(getIn(errors, "title")) : undefined}>
                     <input
+                      id="add-post-title"
+                      name="title"
                       type="text"
                       className="bg-gray-50 border w-full border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-custom-primary-1 focus:border-custom-primary-1 block p-2.5 "
                       placeholder="Enter title"
-                      onChange={(e) => setFieldValue("title", e.target.value)}
+                      value={values.title}
+                      aria-describedby={errorDescription("add-post-title", "title")}
+                      aria-invalid={hasError("title")}
+                      onChange={(e) => updateField("title", e.target.value)}
+                      onBlur={() => setFieldTouched("title", true)}
                       required
                     />
-                    {errors && errors.title && (
-                      <p className="text-[12px] mt-1 text-custom-danger">
-                        {errors.title}
-                      </p>
-                    )}
-                  </div>
-                </div>
+                </FormField>
 
-                <div className="w-full flex flex-col gap-3 md:gap-0 md:flex-row">
-                  <div className="w-40 text-slate-700 text-sm font-medium  leading-tight">
-                    content*
-                  </div>
-                  <div className="w-full">
+                <FormField id="add-post-content" label="Content" layout="row" error={hasError("content") ? String(getIn(errors, "content")) : undefined}>
                     <div
                       style={{
                         height: "200px",
@@ -164,6 +165,10 @@ const AddPostModal = ({ openModal, setOpenModal }: AddPostModalProps) => {
                       }}
                     >
                       <ReactQuill
+                        id="add-post-content"
+                        aria-label="Content"
+                        aria-describedby={errorDescription("add-post-content", "content")}
+                        aria-invalid={hasError("content")}
                         style={{
                           height: "100%",
                           position: "absolute",
@@ -174,67 +179,61 @@ const AddPostModal = ({ openModal, setOpenModal }: AddPostModalProps) => {
                         }}
                         theme="snow"
                         value={values.content}
-                        onChange={(e) => setFieldValue("content", e)}
+                        onChange={(value) => updateField("content", value)}
+                        onBlur={() => setFieldTouched("content", true)}
 
                       />
                     </div>
-                    {errors && errors.content && (
-                      <p className="text-[12px] mt-1 text-custom-danger">
-                        {errors.content}
-                      </p>
-                    )}
-                  </div>
-                </div>
+                </FormField>
 
                 {/* Image Input Box */}
-                <div className="w-full flex flex-col gap-3 md:gap-0 md:flex-row">
-                  <div className="w-40 text-slate-700 text-sm font-medium  leading-tight">
-                    Image
-                  </div>
+                <FormField id="add-post-image" label="Image" optional layout="row" error={hasError("image") ? String(getIn(errors, "image")) : undefined}>
                   <div className="gap-5 flex items-center w-full flex-row">
-                    <img
-                      src={values?.image || ""}
-                      className="w-18 h-14 border  bg-gray-100 rounded-full justify-center items-center flex"
-                    />
+                    {values.image && (
+                      <img
+                        src={values.image}
+                        alt="Post image preview"
+                        className="w-18 h-14 border bg-gray-100 rounded-full justify-center items-center flex"
+                      />
+                    )}
                     <div className="w-full">
                       <input
-                        type="text"
-                        id="item_image"
+                        type="url"
+                        id="add-post-image"
+                        name="image"
+                        inputMode="url"
+                        autoComplete="url"
+                        value={values.image}
+                        aria-describedby={errorDescription("add-post-image", "image")}
+                        aria-invalid={hasError("image")}
                         className="bg-gray-50 border w-full border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-custom-primary-1 focus:border-custom-primary-1 block p-2.5 "
                         placeholder="e.g. https://imagestock.com/francis.png"
-                        onChange={(e) => setFieldValue("image", e.target.value)}
+                        onChange={(e) => updateField("image", e.target.value)}
+                        onBlur={() => setFieldTouched("image", true)}
                       />
-                      {errors && errors.image && (
-                        <p className="text-[12px] mt-1 text-custom-danger">
-                          {errors.image}
-                        </p>
-                      )}
                     </div>
                   </div>
-                </div>
+                </FormField>
 
-                <div className="w-full flex flex-col gap-3 md:gap-0 md:flex-row">
-                  <div className="w-40 text-slate-700 text-sm font-medium  leading-tight">
-                    Author*
-                  </div>
-                  <div className="w-full">
+                <FormField id="add-post-author" label="Author" layout="row" error={hasError("author") ? String(getIn(errors, "author")) : undefined}>
                     <input
+                      id="add-post-author"
+                      name="author"
                       type="text"
                       className="bg-gray-50 border w-full border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-custom-primary-1 focus:border-custom-primary-1 block p-2.5 "
                       placeholder="Enter author"
-                      onChange={(e) => setFieldValue("author", e.target.value)}
+                      value={values.author}
+                      aria-describedby={errorDescription("add-post-author", "author")}
+                      aria-invalid={hasError("author")}
+                      onChange={(e) => updateField("author", e.target.value)}
+                      onBlur={() => setFieldTouched("author", true)}
                       required
                     />
-                    {errors && errors.author && (
-                      <p className="text-[12px] mt-1 text-custom-danger">
-                        {errors.author}
-                      </p>
-                    )}
-                  </div>
-                </div>
+                </FormField>
 
                 <div className="flex border-0 justify-between w-full">
                   <button
+                    type="button"
                     className={`font-semibold rounded-[0.5125rem] text-custom-primary-1 w-60 h-[2.5rem] px-4 justify-center items-center self-end hover:bg-white hover:border border-3 hover:border-custom-primary-1 hover:text-custom-primary-1`}
                     onClick={() => setOpenModal(false)}
                   >
@@ -249,13 +248,15 @@ const AddPostModal = ({ openModal, setOpenModal }: AddPostModalProps) => {
                         : "border-white"
                     }  font-semibold rounded-[0.5125rem]  text-white w-60 h-[2.5rem] px-4 justify-center items-center self-end hover:bg-custom-primary-2 hover:border border-3 hover:border-white hover:text-white`}
                     disabled={isAddPostLoading}
+                    aria-busy={isAddPostLoading}
                     type="submit"
                   >
-                    {isAddPostLoading ? <ButtonSpinner /> : "Add"}
+                    {isAddPostLoading ? <><ButtonSpinner /> Publishing post...</> : "Publish post"}
                   </button>
                 </div>
               </Form>
-            )}
+            );
+            }}
           </Formik>
         </Modal.Body>
 
@@ -268,9 +269,9 @@ const AddPostModal = ({ openModal, setOpenModal }: AddPostModalProps) => {
         <AddItemErrorModal
           openModal={openStatussModal}
           setOpenModal={setOpenStatussModal}
-          message={"An error occurred while adding the post."}
+          message={getApiErrorMessage(addPostError) ?? "We couldn't publish the post. Check the form and try again."}
         />
-      </Modal>
+      </Dialog>
     </>
   );
 };

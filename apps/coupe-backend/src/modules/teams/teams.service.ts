@@ -8,9 +8,7 @@ import { CreateTeamsDto } from './dto/create-team.dto';
 
 @Injectable()
 export class TeamsService {
-  constructor(
-    @InjectModel(Teams.name) private teamModel: Model<Teams>,
-  ) {}
+  constructor(@InjectModel(Teams.name) private teamModel: Model<Teams>) {}
 
   async create(createTeamDto: CreateTeamsDto): Promise<TeamsProps> {
     const createdTeam = new this.teamModel(createTeamDto);
@@ -25,7 +23,6 @@ export class TeamsService {
     return this.teamModel.find<TeamsProps>().sort({ name: 1, sport: 1 });
   }
 
-
   async update(id: string, updateTeamDto: UpdateTeamsDto): Promise<any> {
     return this.teamModel
       .findByIdAndUpdate(id, updateTeamDto, { new: true })
@@ -35,5 +32,4 @@ export class TeamsService {
   async delete(id: string): Promise<void> {
     await this.teamModel.findByIdAndDelete(id).exec();
   }
-
 }

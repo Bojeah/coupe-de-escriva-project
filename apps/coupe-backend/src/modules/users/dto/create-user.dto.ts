@@ -1,7 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { PartialType } from '@nestjs/mapped-types';
 import {
-  Equals,
   IsBoolean,
   IsEmail,
   IsNotEmpty,
@@ -44,7 +43,6 @@ export class CreateUserDto extends BaseUserDto {
 }
 
 class UserDto extends CreateUserDto {}
-
 
 export class UpdateUserDto extends PartialType(UserDto) {}
 

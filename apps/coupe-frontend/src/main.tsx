@@ -10,5 +10,4 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   </React.StrictMode>,
 )
 
-// @ts-ignore
 // hydrateRoot(document, <React.StrictMode><Suspense loading={<PageLoader />}><BrowserRouter><App assetMap={window.assetMap} /></BrowserRouter></Suspense></React.StrictMode>);

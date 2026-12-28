@@ -23,11 +23,11 @@ const HomePictures = () => {
 
   const [selectedGameWeek, setSelectedGameWeek] = useState(GameWeek.GameWeek1);
 
-  const activeSportMenu: any = useSelector<RootState>((state) => state.sport);
+  const activeSportMenu = useSelector((state: RootState) => state.sport);
 
   const { data: seasonsData } = useGetSeasonsQuery();
   const defaultSeason = seasonsData?.find(
-    (season: any) => season.currentSeason
+    (season) => season.currentSeason
   );
 
   const { data: picturesData } = useGetPicturesBySeasonSportWithLimitQuery(
@@ -129,7 +129,7 @@ const HomePictures = () => {
           modules={[Autoplay]}
         >
           {Array.isArray(picturesData) &&
-            picturesData?.map((picture: any, index: any) => (
+            picturesData?.map((picture, index) => (
               <>
               {picture.gameweek === selectedGameWeek && (
               <SwiperSlide key={index} style={{ backgroundColor: "unset" }}>

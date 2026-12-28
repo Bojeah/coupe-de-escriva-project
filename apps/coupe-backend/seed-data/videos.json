@@ -1,0 +1,62 @@
+[
+  {
+    "_id": {
+      "$oid": "65000000000000000000011c"
+    },
+    "videoId": "DEMOvideo01",
+    "title": "DEMO PLACEHOLDER 1 - replace with a real YouTube video ID",
+    "description": "Fictional seed record. This placeholder video does not play.",
+    "publishedAt": "2000-01-01T00:00:00.000Z",
+    "duration": "PT2M30S",
+    "tags": [
+      "DEMO PLACEHOLDER",
+      "Coupe de Escriva"
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000011d"
+    },
+    "videoId": "DEMOvideo02",
+    "title": "DEMO PLACEHOLDER 2 - replace with a real YouTube video ID",
+    "description": "Fictional seed record. This placeholder video does not play.",
+    "publishedAt": "2000-01-02T00:00:00.000Z",
+    "duration": "PT2M30S",
+    "tags": [
+      "DEMO PLACEHOLDER",
+      "Coupe de Escriva"
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000011e"
+    },
+    "videoId": "DEMOvideo03",
+    "title": "DEMO PLACEHOLDER 3 - replace with a real YouTube video ID",
+    "description": "Fictional seed record. This placeholder video does not play.",
+    "publishedAt": "2000-01-03T00:00:00.000Z",
+    "duration": "PT2M30S",
+    "tags": [
+      "DEMO PLACEHOLDER",
+      "Coupe de Escriva"
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  }
+]

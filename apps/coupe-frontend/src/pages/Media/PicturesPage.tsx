@@ -153,10 +153,90 @@
 
 
 
+import { Link, useParams } from "react-router-dom";
+import PageLayout from "../../components/PageLayout";
+import PageLoader from "../../components/PageLoader";
+import MetaTags from "../../components/MetaTags";
+import EmptyState from "../../components/ui/EmptyState";
+import RequestError from "../../components/ui/RequestError";
+import { useSelector } from "react-redux";
+import { RootState } from "../../store/store";
+import {
+  useGetPicturesByIdQuery,
+  useGetPicturesBySeasonSportQuery,
+  useGetSeasonsQuery,
+} from "../../store/slices/appSlice";
+import { formatDateWithoutTime } from "../../utils/constants";
+
 const PicturesPage = () => {
+  const { id } = useParams();
+  const { sport } = useSelector((state: RootState) => state.sport);
+  const { data: seasons } = useGetSeasonsQuery();
+  const currentSeason = seasons?.find((season) => season.currentSeason);
+  const {
+    data: pictures,
+    isLoading: isLoadingPictures,
+    isError: picturesError,
+    refetch: refetchPictures,
+  } = useGetPicturesBySeasonSportQuery(
+    { seasonId: currentSeason?._id, sport },
+    { skip: Boolean(id) }
+  );
+  const {
+    data: picture,
+    isLoading: isLoadingPicture,
+    isError: pictureError,
+    refetch: refetchPicture,
+  } = useGetPicturesByIdQuery(id, { skip: !id });
+
+  const loading = id ? isLoadingPicture : isLoadingPictures;
+  const error = id ? pictureError : picturesError;
+  const retry = id ? refetchPicture : refetchPictures;
+
   return (
-    <div>PicturesPage</div>
-  )
-}
+    <PageLayout>
+      <MetaTags
+        title={id ? "Picture | Coupe de Escriva" : "Pictures | Coupe de Escriva"}
+        pageUrl={window.location.href}
+      />
+      {loading ? (
+        <PageLoader label={id ? "Loading picture..." : "Loading pictures..."} />
+      ) : error ? (
+        <RequestError onRetry={() => void retry()} />
+      ) : id && !picture ? (
+        <EmptyState title="Picture not found" description="This picture may have been removed." />
+      ) : id && picture ? (
+        <section className="flex flex-col gap-6">
+          <h1 className="text-3xl font-bold">Picture</h1>
+          <img
+            src={picture.image}
+            alt={`Coupe de Escriva match photo from ${formatDateWithoutTime(picture.date)}`}
+            className="max-h-[70vh] w-full rounded-2xl object-contain"
+          />
+          <p>{formatDateWithoutTime(picture.date)}</p>
+          <Link className="text-custom-primary-1 underline" to="/images">Back to pictures</Link>
+        </section>
+      ) : !pictures?.length ? (
+        <EmptyState title="No pictures yet" description="Check back later for match photos." />
+      ) : (
+        <section className="flex flex-col gap-8">
+          <h1 className="text-3xl md:text-4xl font-bold">Pictures</h1>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {pictures.map((entry) => (
+              <Link key={entry._id} to={`/images/${entry._id}`} className="rounded-xl border p-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-custom-primary-1">
+                <img
+                  src={entry.image}
+                  alt={`Coupe de Escriva match photo from ${formatDateWithoutTime(entry.date)}`}
+                  className="h-52 w-full rounded-lg object-cover"
+                />
+                <p className="mt-3">{formatDateWithoutTime(entry.date)}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+    </PageLayout>
+  );
+};
 
 export default PicturesPage

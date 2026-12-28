@@ -3,7 +3,7 @@ import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
-  onPageChange: any;
+  onPageChange: (page: number) => void;
 }
 
 const Pagination = ({
@@ -28,6 +28,9 @@ const Pagination = ({
     for (let i = startPage; i <= endPage; i++) {
       buttons.push(
         <button
+          type="button"
+          aria-current={currentPage === i ? "page" : undefined}
+          aria-label={`Page ${i}`}
           key={i}
           className={` ${
             currentPage === i ? 'bg-custom-primary-1 text-white' : 'border'
@@ -43,8 +46,10 @@ const Pagination = ({
   };
 
   return (
-    <div className="flex items-center justify-center gap-2 mt-4">
+    <nav aria-label="Pagination" className="flex items-center justify-center gap-2 mt-4">
       <button
+        type="button"
+        aria-label="Previous page"
         className={` hover:bg-gray-200 text-black border font-bold py-2 px-4 rounded-lg ${
           isPreviousDisabled && 'opacity-50 cursor-not-allowed'
         }`}
@@ -58,6 +63,8 @@ const Pagination = ({
 {renderPageButtons()}
 
       <button
+        type="button"
+        aria-label="Next page"
         className={` hover:bg-gray-200 text-black border font-bold py-2 px-4 rounded-lg ${
           isNextDisabled && 'opacity-50 cursor-not-allowed'
         }`}
@@ -66,7 +73,7 @@ const Pagination = ({
       >
         <FiChevronRight />
       </button>
-    </div>
+    </nav>
   );
 };
 

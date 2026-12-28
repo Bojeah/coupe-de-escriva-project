@@ -8,20 +8,20 @@ export type PostsDocument = HydratedDocument<PostProps>;
 
 @Schema({ timestamps: true })
 export class Post {
-    @Prop({ type: Types.ObjectId, ref: Season.name }) 
-    season: Types.ObjectId;
+  @Prop({ type: Types.ObjectId, ref: Season.name })
+  season: Types.ObjectId;
 
-    @Prop({ required: true })
-    title: string;
+  @Prop({ required: true })
+  title: string;
 
-    @Prop({})
-    image?: string;
+  @Prop({})
+  image?: string;
 
-    @Prop({ required: true })
-    content: string;
+  @Prop({ required: true })
+  content: string;
 
-    @Prop({ required: true })
-    author: string;
+  @Prop({ required: true })
+  author: string;
 }
 
 export const PostSchema = SchemaFactory.createForClass(Post);

@@ -1,0 +1,338 @@
+[
+  {
+    "_id": {
+      "$oid": "650000000000000000000002"
+    },
+    "name": "Blue Jays",
+    "sport": "football",
+    "division": "mens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000003"
+    },
+    "name": "Madiba",
+    "sport": "football",
+    "division": "mens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000004"
+    },
+    "name": "Cirok",
+    "sport": "football",
+    "division": "mens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000005"
+    },
+    "name": "TSG Walkers",
+    "sport": "football",
+    "division": "mens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000006"
+    },
+    "name": "Blue Jays",
+    "sport": "football",
+    "division": "womens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000007"
+    },
+    "name": "Madiba",
+    "sport": "football",
+    "division": "womens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000008"
+    },
+    "name": "Cirok",
+    "sport": "football",
+    "division": "womens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000009"
+    },
+    "name": "TSG Walkers",
+    "sport": "football",
+    "division": "womens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000000a"
+    },
+    "name": "Blue Jays",
+    "sport": "basketball",
+    "division": "mens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000000b"
+    },
+    "name": "Madiba",
+    "sport": "basketball",
+    "division": "mens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000000c"
+    },
+    "name": "Cirok",
+    "sport": "basketball",
+    "division": "mens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000000d"
+    },
+    "name": "TSG Walkers",
+    "sport": "basketball",
+    "division": "mens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000000e"
+    },
+    "name": "Blue Jays",
+    "sport": "basketball",
+    "division": "womens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000000f"
+    },
+    "name": "Madiba",
+    "sport": "basketball",
+    "division": "womens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000010"
+    },
+    "name": "Cirok",
+    "sport": "basketball",
+    "division": "womens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000011"
+    },
+    "name": "TSG Walkers",
+    "sport": "basketball",
+    "division": "womens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000012"
+    },
+    "name": "Blue Jays",
+    "sport": "volleyball",
+    "division": "mens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000013"
+    },
+    "name": "Madiba",
+    "sport": "volleyball",
+    "division": "mens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000014"
+    },
+    "name": "Cirok",
+    "sport": "volleyball",
+    "division": "mens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000015"
+    },
+    "name": "TSG Walkers",
+    "sport": "volleyball",
+    "division": "mens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000016"
+    },
+    "name": "Blue Jays",
+    "sport": "volleyball",
+    "division": "womens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000017"
+    },
+    "name": "Madiba",
+    "sport": "volleyball",
+    "division": "womens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000018"
+    },
+    "name": "Cirok",
+    "sport": "volleyball",
+    "division": "womens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000019"
+    },
+    "name": "TSG Walkers",
+    "sport": "volleyball",
+    "division": "womens",
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  }
+]

@@ -16,16 +16,17 @@ import { CreateSeasonDto } from './dto/create-season.dto';
 import { SeasonProps } from './interfaces/season.interfaces';
 import { UpdateSeasonDto } from './dto/update-season.dto';
 import { ApiTags } from '@nestjs/swagger';
-import { VerifyLogin } from '@/middleware/authorization/verifylogin.strategy';
 import { Role } from '../users/interfaces/user.interfaces';
 import { Roles } from '@/middleware/authorization/roles.decorator';
+import { VerifyLogin } from '@/middleware/authorization/verifylogin.strategy';
+import { RolesGuard } from '@/middleware/authorization/guards/roles.guard';
 
 @ApiTags('seasons')
 @Controller('seasons')
 export class SeasonsController {
   constructor(private readonly seasonsService: SeasonsService) {}
 
-  // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Post('create')
   async create(
@@ -81,7 +82,7 @@ export class SeasonsController {
     }
   }
 
-  // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Put(':id')
   async update(
@@ -102,7 +103,7 @@ export class SeasonsController {
     }
   }
 
-  // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Delete(':id')
   async delete(

@@ -31,7 +31,7 @@ export class Standing {
     | { metric: BasketballStandingMetric; value: number }
     | { metric: VolleyballStandingMetric; value: number }
   )[];
-  
+
   @Prop()
   prevPosition?: number;
 }

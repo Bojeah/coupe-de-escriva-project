@@ -8,8 +8,16 @@ import { SeasonsService } from '../seasons/seasons.service';
 import { Season, SeasonSchema } from '../seasons/schemas/season.schema';
 import { UserService } from '../users/users.service';
 import { User, UserSchema } from '../users/schemas/user.schema';
-import { PasswordRecover, PasswordRecoverSchema } from '../users/schemas/passwordRecover.schema';
-import { UserEmailVerification, UserEmailVerificationSchema } from '../users/schemas/userEmailVerification.schema';
+import {
+  PasswordRecover,
+  PasswordRecoverSchema,
+} from '../users/schemas/passwordRecover.schema';
+import {
+  UserEmailVerification,
+  UserEmailVerificationSchema,
+} from '../users/schemas/userEmailVerification.schema';
+import { VerifyLogin } from '@/middleware/authorization/verifylogin.strategy';
+import { RolesGuard } from '@/middleware/authorization/guards/roles.guard';
 
 @Module({
   imports: [
@@ -23,7 +31,13 @@ import { UserEmailVerification, UserEmailVerificationSchema } from '../users/sch
     ]),
   ],
   controllers: [StandingsController],
-  providers: [StandingsService, SeasonsService, UserService],
+  providers: [
+    StandingsService,
+    SeasonsService,
+    UserService,
+    VerifyLogin,
+    RolesGuard,
+  ],
   exports: [MongooseModule],
 })
 export class StandingsModule {}

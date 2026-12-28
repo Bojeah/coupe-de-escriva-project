@@ -9,23 +9,30 @@ import {
   Res,
   HttpStatus,
   UseGuards,
+  Patch,
 } from '@nestjs/common';
 import { FixtureResultsService } from './matches.service';
-import { FixtureResultDto, SubstitutionDto, TeamLineupDto, UpdateStatsDto } from './dto/create-match.dto';
+import {
+  FixtureResultDto,
+  SubstitutionDto,
+  TeamLineupDto,
+  UpdateStatsDto,
+} from './dto/create-match.dto';
 import { FixtureResultProps } from './interfaces/match.interfaces';
 import { Response } from 'express';
 import { UpdateFixtureResultDto } from './dto/update-match.dto';
 import { ApiTags } from '@nestjs/swagger';
 import { Roles } from '@/middleware/authorization/roles.decorator';
-import { VerifyLogin } from '@/middleware/authorization/verifylogin.strategy';
 import { Role } from '../users/interfaces/user.interfaces';
+import { VerifyLogin } from '@/middleware/authorization/verifylogin.strategy';
+import { RolesGuard } from '@/middleware/authorization/guards/roles.guard';
 
 @ApiTags('fixture-results')
 @Controller('fixture-results')
 export class FixtureResultsController {
   constructor(private readonly fixtureResultsService: FixtureResultsService) {}
-  
-  // @UseGuards(VerifyLogin)
+
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Post()
   async createFixtureResult(
@@ -33,10 +40,14 @@ export class FixtureResultsController {
     @Res() res: Response,
   ): Promise<Response<FixtureResultProps>> {
     try {
-      const createdFixtureResult = await this.fixtureResultsService.create(createFixtureResultDto);
+      const createdFixtureResult = await this.fixtureResultsService.create(
+        createFixtureResultDto,
+      );
       return res.status(HttpStatus.CREATED).json(createdFixtureResult);
     } catch (error) {
-      return res.status(error.status || HttpStatus.INTERNAL_SERVER_ERROR).json({ message: error.message });
+      return res
+        .status(error.status || HttpStatus.INTERNAL_SERVER_ERROR)
+        .json({ message: error.message });
     }
   }
 
@@ -67,7 +78,7 @@ export class FixtureResultsController {
     }
   }
 
-  // // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Put('/result/:id')
   async updateResult(
@@ -75,14 +86,35 @@ export class FixtureResultsController {
     @Res() res: Response,
   ): Promise<Response> {
     try {
-      const updatedFixtureResult = await this.fixtureResultsService.updateFixtureResult(id);
+      const updatedFixtureResult =
+        await this.fixtureResultsService.updateFixtureResult(id);
       return res.status(HttpStatus.OK).json(updatedFixtureResult);
     } catch (error) {
-      return res.status(error.status || HttpStatus.INTERNAL_SERVER_ERROR).json({ message: error.message });
+      return res
+        .status(error.status || HttpStatus.INTERNAL_SERVER_ERROR)
+        .json({ message: error.message });
     }
   }
 
-  // // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
+  @Roles(Role.Admin)
+  @Patch('/end-game/:id')
+  async endMatch(
+    @Param('id') id: string,
+    @Res() res: Response,
+  ): Promise<Response> {
+    try {
+      const updatedFixtureResult =
+        await this.fixtureResultsService.endMatch(id);
+      return res.status(HttpStatus.OK).json(updatedFixtureResult);
+    } catch (error) {
+      return res
+        .status(error.status || HttpStatus.INTERNAL_SERVER_ERROR)
+        .json({ message: error.message });
+    }
+  }
+
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Put('/stats/:id')
   async updateStats(
@@ -91,15 +123,19 @@ export class FixtureResultsController {
     @Res() res: Response,
   ): Promise<Response> {
     try {
-      const updatedFixtureResult = await this.fixtureResultsService.updateStats(id, updateStatsDto);
+      const updatedFixtureResult = await this.fixtureResultsService.updateStats(
+        id,
+        updateStatsDto,
+      );
       return res.status(HttpStatus.OK).json(updatedFixtureResult);
     } catch (error) {
-      return res.status(error.status || HttpStatus.INTERNAL_SERVER_ERROR).json({ message: error.message });
+      return res
+        .status(error.status || HttpStatus.INTERNAL_SERVER_ERROR)
+        .json({ message: error.message });
     }
   }
 
-
-  // @UseGuards(VerifyLogin)y
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Put('/lineup/:id')
   async addLineup(
@@ -108,10 +144,15 @@ export class FixtureResultsController {
     @Res() res: Response,
   ): Promise<Response> {
     try {
-      const updatedFixtureResult = await this.fixtureResultsService.addLineup(id, lineupDto);
+      const updatedFixtureResult = await this.fixtureResultsService.addLineup(
+        id,
+        lineupDto,
+      );
       return res.status(HttpStatus.OK).json(updatedFixtureResult);
     } catch (error) {
-      return res.status(HttpStatus.INTERNAL_SERVER_ERROR).json({ message: error.message });
+      return res
+        .status(HttpStatus.INTERNAL_SERVER_ERROR)
+        .json({ message: error.message });
     }
   }
 
@@ -123,11 +164,12 @@ export class FixtureResultsController {
     @Res() res: Response,
   ) {
     try {
-      const matches = await this.fixtureResultsService.findBySeasonDivisionSport(
-        seasonId,
-        division,
-        sport,
-      );
+      const matches =
+        await this.fixtureResultsService.findBySeasonDivisionSport(
+          seasonId,
+          division,
+          sport,
+        );
       return res.status(HttpStatus.OK).json(matches);
     } catch (error) {
       return res
@@ -136,7 +178,7 @@ export class FixtureResultsController {
     }
   }
 
-  // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Put(':id/substitute')
   async makeSubstitution(
@@ -145,14 +187,17 @@ export class FixtureResultsController {
     @Res() res: Response,
   ): Promise<Response> {
     try {
-      const updatedFixtureResult = await this.fixtureResultsService.makeSubstitution(id, substitutionDto);
+      const updatedFixtureResult =
+        await this.fixtureResultsService.makeSubstitution(id, substitutionDto);
       return res.status(HttpStatus.OK).json(updatedFixtureResult);
     } catch (error) {
-      return res.status(error.status || HttpStatus.INTERNAL_SERVER_ERROR).json({ message: error.message });
+      return res
+        .status(error.status || HttpStatus.INTERNAL_SERVER_ERROR)
+        .json({ message: error.message });
     }
   }
 
-  // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Put(':id')
   async update(
@@ -173,7 +218,7 @@ export class FixtureResultsController {
     }
   }
 
-  // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Delete(':id')
   async delete(

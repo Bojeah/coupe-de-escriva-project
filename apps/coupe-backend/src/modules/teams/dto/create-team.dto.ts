@@ -3,15 +3,15 @@ import { IsString } from 'class-validator';
 import { Division, Sports } from '../interfaces/team.interfaces';
 
 export class CreateTeamsDto {
-    @ApiProperty()
-    @IsString()
-    name: string;
+  @ApiProperty()
+  @IsString()
+  name: string;
 
-    @ApiProperty()
-    @IsString()
-    sport: Sports;
+  @ApiProperty()
+  @IsString()
+  sport: Sports;
 
-    @ApiProperty()
-    @IsString()
-    division: Division;
+  @ApiProperty()
+  @IsString()
+  division: Division;
 }

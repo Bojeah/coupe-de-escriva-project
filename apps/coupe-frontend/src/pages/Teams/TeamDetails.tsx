@@ -1,6 +1,11 @@
 import { Link, useParams } from "react-router-dom";
 import PageLayout from "../../components/PageLayout";
-import { TeamsProps, formatDate, teamsList } from "../../utils/constants";
+import {
+  groupPlayersByPosition,
+  TeamsProps,
+  formatDate,
+  teamsList,
+} from "../../utils/constants";
 import { useState, useRef, useEffect } from "react";
 import {
   useGetFixtureResultsBySeasonDivisionSportQuery,
@@ -12,7 +17,6 @@ import {
 import { useSelector } from "react-redux";
 import { RootState } from "../../store/store";
 import { Avatar, Dropdown, DropdownItem } from "flowbite-react";
-import { groupPlayersByPosition } from "../Players/PlayersPage";
 import PageLoader from "../../components/PageLoader";
 import {
   BasketballStandingMetricAbbreviation,
@@ -22,24 +26,26 @@ import {
 } from "../../store/interfaces/user.interface";
 import { FaChevronDown, FaChevronUp, FaMinus } from "react-icons/fa";
 import MetaTags from "../../components/MetaTags";
+import EmptyState from "../../components/ui/EmptyState";
+import RequestError from "../../components/ui/RequestError";
 
 const TeamDetails = () => {
   const params = useParams();
   const teamName = params?.name;
 
-  const activeSportMenu: any = useSelector<RootState>((state) => state.sport);
+  const activeSportMenu = useSelector((state: RootState) => state.sport);
 
   const [activeDetailTab, setActiveDetailTab] = useState("squad");
   const [selectedType, setSelectedType] = useState("mens");
 
-  const { data: seasonsData } = useGetSeasonsQuery();
+  const { data: seasonsData, isLoading: isLoadingSeasons, isError: seasonsError, refetch: refetchSeasons } = useGetSeasonsQuery();
   const defaultSeason = seasonsData?.find(
-    (season: any) => season.currentSeason
+    (season) => season.currentSeason
   );
 
-  const { data: teamsData } = useGetTeamsQuery();
+  const { data: teamsData, isLoading: isLoadingTeams, isError: teamsError, refetch: refetchTeams } = useGetTeamsQuery();
 
-  const { data: playersData, isLoading: isLoadingPlayers } =
+  const { data: playersData, isLoading: isLoadingPlayers, isError: playersError, refetch: refetchPlayers } =
     useGetPlayersBySeasonDivisionSportQuery(
       {
         seasonId: defaultSeason?._id,
@@ -51,7 +57,7 @@ const TeamDetails = () => {
       }
     );
 
-  const { data: standingsData, isLoading: isLoadingStandings } =
+  const { data: standingsData, isLoading: isLoadingStandings, isError: standingsError, refetch: refetchStandings } =
     useGetStandingsBySeasonDivisionSportQuery(
       {
         seasonId: defaultSeason?._id,
@@ -63,7 +69,7 @@ const TeamDetails = () => {
       }
     );
 
-  const { data: fixtureResultsData, isLoading: isLoadingfixtureResults } =
+  const { data: fixtureResultsData, isLoading: isLoadingfixtureResults, isError: fixturesError, refetch: refetchFixtures } =
     useGetFixtureResultsBySeasonDivisionSportQuery(
       {
         seasonId: defaultSeason?._id,
@@ -75,11 +81,11 @@ const TeamDetails = () => {
       }
     );
 
-  const handleTypeChange = (type: any) => {
+  const handleTypeChange = (type: string) => {
     setSelectedType(type);
   };
 
-  const handleChangeTab = (tabId: any) => {
+  const handleChangeTab = (tabId: string) => {
     setActiveDetailTab(tabId);
     const tabElement = document.getElementById(tabId);
     if (tabElement) {
@@ -98,21 +104,11 @@ const TeamDetails = () => {
   );
 
   // Find the team object in teamsList that matches the label with params?.name
-  const selectedTeam: any = teamsList.find((team) => team.label === teamName);
-
-  if (!selectedTeam) {
-    // Handle case when team is not found
-    return <div>Team not found</div>;
-  }
-
-  if (!selectedTeam) {
-    // Handle case when team is not found
-    return <div>Team not found</div>;
-  }
+  const selectedTeam = teamsList.find((team) => team.label === teamName);
 
   const [isSticky, setIsSticky] = useState(false);
-  const stickyRef = useRef<any>(null);
-  const contentRef = useRef<any>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -132,6 +128,14 @@ const TeamDetails = () => {
     };
   }, []);
 
+  if (!selectedTeam) {
+    return (
+      <PageLayout>
+        <EmptyState title="Team not found" description="This team page is unavailable. Return to the teams list and choose another team." />
+      </PageLayout>
+    );
+  }
+
   return (
     <PageLayout>
       <>
@@ -139,8 +143,16 @@ const TeamDetails = () => {
           title={`${selectedTeam?.title || ""} | Coupe de Escriva`}
           pageUrl={window.location.href}
         />
-        {isLoadingPlayers || isLoadingStandings || isLoadingfixtureResults ? (
-          <PageLoader />
+        {isLoadingSeasons || isLoadingTeams || isLoadingPlayers || isLoadingStandings || isLoadingfixtureResults ? (
+          <PageLoader label="Loading team information..." />
+        ) : seasonsError || teamsError || playersError || standingsError || fixturesError ? (
+          <RequestError onRetry={() => {
+            if (seasonsError) void refetchSeasons();
+            if (teamsError) void refetchTeams();
+            if (playersError) void refetchPlayers();
+            if (standingsError) void refetchStandings();
+            if (fixturesError) void refetchFixtures();
+          }} />
         ) : (
           <div ref={contentRef}>
             <div
@@ -156,16 +168,16 @@ const TeamDetails = () => {
                 <div className="rounded-full p-2 bg-white border-4 border-[#D9D9D9]">
                   <img
                     src={selectedTeam?.logo}
-                    alt="Logo"
+                    alt={`${selectedTeam.title} logo`}
                     className="w-fit h-[5rem] md:h-[7rem] flex self-start"
                   />
                 </div>
-                <div
+                <h1
                   className="lg:text-5xl md:text-4xl text-3xl font-bold uppercase"
                   style={{ color: selectedTeam?.textColor }}
                 >
                   {selectedTeam?.title}
-                </div>
+                </h1>
               </div>
             </div>
             <div className="flex flex-col p-4 gap-2">
@@ -191,31 +203,41 @@ const TeamDetails = () => {
                 </Dropdown>
               </div>
             </div>
-            <div
+            <nav
               ref={stickyRef}
+              aria-label="Team details sections"
               className={`flex bg-white md:gap-8 w-full justify-between md:justify-normal  p-4 sticky-element whitespace-nowrap ${
                 isSticky ? "sticky top-20 z-10" : ""
               }`}
             >
-              <div
-                className={`uppercase p-2 cursor-pointer ${activeDetailTab === "squad" ? "text-custom-primary-1 font-bold border-b-2 border-custom-primary-1" : "text-black"}`}
+            <button
+              type="button"
+              aria-controls="squad"
+              aria-pressed={activeDetailTab === "squad"}
+              className={`min-h-11 uppercase p-2 ${activeDetailTab === "squad" ? "text-custom-primary-1 font-bold border-b-2 border-custom-primary-1" : "text-black"}`}
                 onClick={() => handleChangeTab("squad")}
               >
                 Squad
-              </div>
-              <div
-                className={`uppercase p-2 cursor-pointer ${activeDetailTab === "table" ? "text-custom-primary-1 font-bold border-b-2 border-custom-primary-1 " : "text-black"}`}
+            </button>
+            <button
+              type="button"
+              aria-controls="table"
+              aria-pressed={activeDetailTab === "table"}
+              className={`min-h-11 uppercase p-2 ${activeDetailTab === "table" ? "text-custom-primary-1 font-bold border-b-2 border-custom-primary-1 " : "text-black"}`}
                 onClick={() => handleChangeTab("table")}
               >
                 Table
-              </div>
-              <div
-                className={`uppercase p-2 cursor-pointer ${activeDetailTab === "fixtures" ? "text-custom-primary-1 font-bold border-b-2 border-custom-primary-1" : "text-black"}`}
+            </button>
+            <button
+              type="button"
+              aria-controls="fixtures"
+              aria-pressed={activeDetailTab === "fixtures"}
+              className={`min-h-11 uppercase p-2 ${activeDetailTab === "fixtures" ? "text-custom-primary-1 font-bold border-b-2 border-custom-primary-1" : "text-black"}`}
                 onClick={() => handleChangeTab("fixtures")}
               >
                 Fixtures & Results
-              </div>
-            </div>
+            </button>
+            </nav>
             <div className="flex flex-col gap-12">
               <div id="squad">
                 {groupPlayersByPosition(
@@ -224,14 +246,14 @@ const TeamDetails = () => {
                       player?.team?._id.toString() ===
                       confirmedSelectedTeam[0]?._id.toString()
                   ) || []
-                )?.map(({ position, players }: any, idx: number) => (
+                )?.map(({ position, players }, idx: number) => (
                   <div className="py-4" key={idx}>
                     <p className="text-lg font-bold text-[#888C90] uppercase">
                       {position}
                     </p>
                     {/* Render individual players */}
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 md:py-4">
-                      {players.map((player: any, index: number) => (
+                      {players.map((player, index: number) => (
                         <div
                           key={index}
                           className="border border-[#D9D9D9] text-base md:text-lg flex rounded-md gap-4 py-3 px-4 items-center"
@@ -302,7 +324,7 @@ const TeamDetails = () => {
                     <PageLoader />
                   ) : (
                     <div className="flex flex-col w-[46rem] md:w-full md:items-center">
-                      {standingsData?.map((standing: any, index: any) => (
+                      {standingsData?.map((standing, index) => (
                         <div
                           key={index}
                           className={`${standing.team.name.toLowerCase().replace(/\s+/g, "-") === teamName ? "bg-[#D9D9D9]" : ""} border-b-2 ${(index < 2 && (activeSportMenu.sport === Sports.Football || activeSportMenu.sport === Sports.Volleyball)) || (index < 3 && activeSportMenu.sport === Sports.Basketball) ? "border-l-4 border-l-[#4D8A2F]" : ""} flex h-auto gap-8 border-gray-300 px-3 py-5 md:w-full items-center md:justify-between`}
@@ -331,7 +353,7 @@ const TeamDetails = () => {
                           </div>
                           <div className="flex md:w-full text-center gap-4 md:gap-0 md:justify-around">
                             {/* Render other standing data */}
-                            {standing.metrics.map((metric: any, index: any) => (
+                            {standing.metrics.map((metric, index) => (
                               <p
                                 key={index}
                                 className={`md:w-8 w-6 ${index === standing.metrics.length - 1 ? "font-bold" : ""}`}
@@ -344,7 +366,7 @@ const TeamDetails = () => {
                             {Array.from({ length: 5 }).map((_, i) => {
                               const latestFixtures =
                                 fixtureResultsData
-                                  ?.filter((fixture: any) => {
+                                  ?.filter((fixture) => {
                                     const homeTeamName =
                                       fixture?.fixtures?.home_team_id?.name
                                         .toLowerCase()
@@ -365,7 +387,7 @@ const TeamDetails = () => {
                                     );
                                   })
                                   .sort(
-                                    (a: any, b: any) =>
+                                    (a, b) =>
                                       new Date(b.fixtures.date).getTime() -
                                       new Date(a.fixtures.date).getTime()
                                   )
@@ -457,7 +479,7 @@ const TeamDetails = () => {
               <div id="fixtures">
                 <div className="flex flex-col gap-4">
                   {fixtureResultsData &&
-                    fixtureResultsData?.map((fixture: any, index: number) => (
+                    fixtureResultsData?.map((fixture, index: number) => (
                       <>
                         {(fixture.fixtures.home_team_id.name
                           .toLowerCase()

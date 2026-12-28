@@ -1,0 +1,104 @@
+[
+  {
+    "_id": {
+      "$oid": "650000000000000000000116"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "title": "Test League Preview: Men's Football",
+    "content": "A fictional preview article for validating season, division, and post rendering.",
+    "author": "Demo Admin",
+    "createdAt": {
+      "$date": "2026-09-10T12:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-10T12:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000117"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "title": "Test League Preview: Women's Football",
+    "content": "A fictional match-week preview for the women's football competition.",
+    "author": "Demo Admin",
+    "createdAt": {
+      "$date": "2026-09-11T12:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-11T12:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000118"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "title": "Test League Preview: Men's Basketball",
+    "content": "Sample basketball coverage for exercising the post list and detail pages.",
+    "author": "Demo Admin",
+    "createdAt": {
+      "$date": "2026-09-12T12:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-12T12:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000119"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "title": "Test League Preview: Women's Basketball",
+    "content": "Sample women's basketball coverage with fictional tournament information.",
+    "author": "Demo Admin",
+    "createdAt": {
+      "$date": "2026-09-13T12:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-13T12:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000011a"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "title": "Test League Preview: Men's Volleyball",
+    "content": "Fictional volleyball news for testing the posts feed.",
+    "author": "Demo Admin",
+    "createdAt": {
+      "$date": "2026-09-14T12:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-14T12:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000011b"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "title": "Test League Preview: Women's Volleyball",
+    "content": "Fictional volleyball news for testing the posts feed.",
+    "author": "Demo Admin",
+    "createdAt": {
+      "$date": "2026-09-15T12:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-15T12:00:00.000Z"
+    }
+  }
+]

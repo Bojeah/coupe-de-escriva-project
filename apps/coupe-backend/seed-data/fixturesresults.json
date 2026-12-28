@@ -1,0 +1,1142 @@
+[
+  {
+    "_id": {
+      "$oid": "6500000000000000000000da"
+    },
+    "sport": "football",
+    "division": "mens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000002"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000003"
+      },
+      "date": {
+        "$date": "2026-10-10T14:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 1",
+      "result": {
+        "home_team_score": 2,
+        "away_team_score": 1
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000db"
+    },
+    "sport": "football",
+    "division": "mens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000004"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000005"
+      },
+      "date": {
+        "$date": "2026-10-10T16:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 1",
+      "result": {
+        "home_team_score": 1,
+        "away_team_score": 1
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000dc"
+    },
+    "sport": "football",
+    "division": "mens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000002"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000004"
+      },
+      "date": {
+        "$date": "2026-10-17T14:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 2",
+      "result": {
+        "home_team_score": 0,
+        "away_team_score": 2
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000dd"
+    },
+    "sport": "football",
+    "division": "mens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000003"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000005"
+      },
+      "date": {
+        "$date": "2026-10-17T16:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 2",
+      "result": {
+        "home_team_score": 3,
+        "away_team_score": 0
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000de"
+    },
+    "sport": "football",
+    "division": "mens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000002"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000005"
+      },
+      "date": {
+        "$date": "2027-01-16T14:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 3"
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000df"
+    },
+    "sport": "football",
+    "division": "mens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000003"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000004"
+      },
+      "date": {
+        "$date": "2027-01-16T16:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 3"
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000e0"
+    },
+    "sport": "football",
+    "division": "womens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000006"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000007"
+      },
+      "date": {
+        "$date": "2026-10-10T14:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 1",
+      "result": {
+        "home_team_score": 2,
+        "away_team_score": 1
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000e1"
+    },
+    "sport": "football",
+    "division": "womens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000008"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000009"
+      },
+      "date": {
+        "$date": "2026-10-10T16:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 1",
+      "result": {
+        "home_team_score": 1,
+        "away_team_score": 1
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000e2"
+    },
+    "sport": "football",
+    "division": "womens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000006"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000008"
+      },
+      "date": {
+        "$date": "2026-10-17T14:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 2",
+      "result": {
+        "home_team_score": 0,
+        "away_team_score": 2
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000e3"
+    },
+    "sport": "football",
+    "division": "womens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000007"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000009"
+      },
+      "date": {
+        "$date": "2026-10-17T16:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 2",
+      "result": {
+        "home_team_score": 3,
+        "away_team_score": 0
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000e4"
+    },
+    "sport": "football",
+    "division": "womens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000006"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000009"
+      },
+      "date": {
+        "$date": "2027-01-16T14:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 3"
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000e5"
+    },
+    "sport": "football",
+    "division": "womens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000007"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000008"
+      },
+      "date": {
+        "$date": "2027-01-16T16:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 3"
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000e6"
+    },
+    "sport": "basketball",
+    "division": "mens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "65000000000000000000000a"
+      },
+      "away_team_id": {
+        "$oid": "65000000000000000000000b"
+      },
+      "date": {
+        "$date": "2026-10-10T14:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 1",
+      "result": {
+        "home_team_score": 78,
+        "away_team_score": 64
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000e7"
+    },
+    "sport": "basketball",
+    "division": "mens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "65000000000000000000000c"
+      },
+      "away_team_id": {
+        "$oid": "65000000000000000000000d"
+      },
+      "date": {
+        "$date": "2026-10-10T16:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 1",
+      "result": {
+        "home_team_score": 81,
+        "away_team_score": 74
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000e8"
+    },
+    "sport": "basketball",
+    "division": "mens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "65000000000000000000000a"
+      },
+      "away_team_id": {
+        "$oid": "65000000000000000000000c"
+      },
+      "date": {
+        "$date": "2026-10-17T14:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 2",
+      "result": {
+        "home_team_score": 69,
+        "away_team_score": 75
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000e9"
+    },
+    "sport": "basketball",
+    "division": "mens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "65000000000000000000000b"
+      },
+      "away_team_id": {
+        "$oid": "65000000000000000000000d"
+      },
+      "date": {
+        "$date": "2026-10-17T16:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 2",
+      "result": {
+        "home_team_score": 90,
+        "away_team_score": 72
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000ea"
+    },
+    "sport": "basketball",
+    "division": "mens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "65000000000000000000000a"
+      },
+      "away_team_id": {
+        "$oid": "65000000000000000000000d"
+      },
+      "date": {
+        "$date": "2027-01-16T14:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 3"
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000eb"
+    },
+    "sport": "basketball",
+    "division": "mens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "65000000000000000000000b"
+      },
+      "away_team_id": {
+        "$oid": "65000000000000000000000c"
+      },
+      "date": {
+        "$date": "2027-01-16T16:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 3"
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000ec"
+    },
+    "sport": "basketball",
+    "division": "womens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "65000000000000000000000e"
+      },
+      "away_team_id": {
+        "$oid": "65000000000000000000000f"
+      },
+      "date": {
+        "$date": "2026-10-10T14:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 1",
+      "result": {
+        "home_team_score": 78,
+        "away_team_score": 64
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000ed"
+    },
+    "sport": "basketball",
+    "division": "womens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000010"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000011"
+      },
+      "date": {
+        "$date": "2026-10-10T16:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 1",
+      "result": {
+        "home_team_score": 81,
+        "away_team_score": 74
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000ee"
+    },
+    "sport": "basketball",
+    "division": "womens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "65000000000000000000000e"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000010"
+      },
+      "date": {
+        "$date": "2026-10-17T14:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 2",
+      "result": {
+        "home_team_score": 69,
+        "away_team_score": 75
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000ef"
+    },
+    "sport": "basketball",
+    "division": "womens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "65000000000000000000000f"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000011"
+      },
+      "date": {
+        "$date": "2026-10-17T16:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 2",
+      "result": {
+        "home_team_score": 90,
+        "away_team_score": 72
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000f0"
+    },
+    "sport": "basketball",
+    "division": "womens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "65000000000000000000000e"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000011"
+      },
+      "date": {
+        "$date": "2027-01-16T14:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 3"
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000f1"
+    },
+    "sport": "basketball",
+    "division": "womens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "65000000000000000000000f"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000010"
+      },
+      "date": {
+        "$date": "2027-01-16T16:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 3"
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000f2"
+    },
+    "sport": "volleyball",
+    "division": "mens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000012"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000013"
+      },
+      "date": {
+        "$date": "2026-10-10T14:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 1",
+      "result": {
+        "home_team_score": 3,
+        "away_team_score": 1
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000f3"
+    },
+    "sport": "volleyball",
+    "division": "mens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000014"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000015"
+      },
+      "date": {
+        "$date": "2026-10-10T16:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 1",
+      "result": {
+        "home_team_score": 3,
+        "away_team_score": 2
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000f4"
+    },
+    "sport": "volleyball",
+    "division": "mens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000012"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000014"
+      },
+      "date": {
+        "$date": "2026-10-17T14:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 2",
+      "result": {
+        "home_team_score": 1,
+        "away_team_score": 3
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000f5"
+    },
+    "sport": "volleyball",
+    "division": "mens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000013"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000015"
+      },
+      "date": {
+        "$date": "2026-10-17T16:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 2",
+      "result": {
+        "home_team_score": 3,
+        "away_team_score": 0
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000f6"
+    },
+    "sport": "volleyball",
+    "division": "mens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000012"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000015"
+      },
+      "date": {
+        "$date": "2027-01-16T14:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 3"
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000f7"
+    },
+    "sport": "volleyball",
+    "division": "mens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000013"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000014"
+      },
+      "date": {
+        "$date": "2027-01-16T16:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 3"
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000f8"
+    },
+    "sport": "volleyball",
+    "division": "womens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000016"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000017"
+      },
+      "date": {
+        "$date": "2026-10-10T14:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 1",
+      "result": {
+        "home_team_score": 3,
+        "away_team_score": 1
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000f9"
+    },
+    "sport": "volleyball",
+    "division": "womens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000018"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000019"
+      },
+      "date": {
+        "$date": "2026-10-10T16:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 1",
+      "result": {
+        "home_team_score": 3,
+        "away_team_score": 2
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000fa"
+    },
+    "sport": "volleyball",
+    "division": "womens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000016"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000018"
+      },
+      "date": {
+        "$date": "2026-10-17T14:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 2",
+      "result": {
+        "home_team_score": 1,
+        "away_team_score": 3
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000fb"
+    },
+    "sport": "volleyball",
+    "division": "womens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000017"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000019"
+      },
+      "date": {
+        "$date": "2026-10-17T16:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 2",
+      "result": {
+        "home_team_score": 3,
+        "away_team_score": 0
+      }
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000fc"
+    },
+    "sport": "volleyball",
+    "division": "womens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000016"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000019"
+      },
+      "date": {
+        "$date": "2027-01-16T14:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 3"
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000fd"
+    },
+    "sport": "volleyball",
+    "division": "womens",
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "fixtures": {
+      "home_team_id": {
+        "$oid": "650000000000000000000017"
+      },
+      "away_team_id": {
+        "$oid": "650000000000000000000018"
+      },
+      "date": {
+        "$date": "2027-01-16T16:00:00.000Z"
+      },
+      "isLive": false,
+      "gameweek": "GameWeek 3"
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  }
+]

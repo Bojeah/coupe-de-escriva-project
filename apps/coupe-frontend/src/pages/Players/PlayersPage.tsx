@@ -14,6 +14,9 @@ import MetaTags from "../../components/MetaTags";
 import PageLoader from "../../components/PageLoader";
 import { FaEdit } from "react-icons/fa";
 import EditPlayerModal from "../../components/EditPlayerModal";
+import { groupPlayersByPosition } from "../../utils/constants";
+import EmptyState from "../../components/ui/EmptyState";
+import RequestError from "../../components/ui/RequestError";
 
 const PlayersPage = () => {
   const [selectedType, setSelectedType] = useState("mens");
@@ -26,18 +29,18 @@ const PlayersPage = () => {
     (state) => state.user
   );
 
-  const activeSportMenu: any = useSelector<RootState>((state) => state.sport);
+  const activeSportMenu = useSelector((state: RootState) => state.sport);
 
   const { data: seasonsData } = useGetSeasonsQuery();
   const defaultSeason = seasonsData?.find(
-    (season: any) => season.currentSeason
+    (season) => season.currentSeason
   );
 
-  const { data: teamsData } = useGetTeamsQuery();
+  const { data: teamsData, isLoading: isLoadingTeams, isError: teamsError, refetch: refetchTeams } = useGetTeamsQuery();
 
   const [selectedSeason, setSelectedSeason] = useState(defaultSeason);
 
-  const { data: playersData, isLoading: isLoadingPlayers } =
+  const { data: playersData, isLoading: isLoadingPlayers, isError: playersError, refetch: refetchPlayers } =
     useGetPlayersBySeasonDivisionSportQuery(
       {
         seasonId: selectedSeason?._id,
@@ -49,11 +52,11 @@ const PlayersPage = () => {
       }
     );
 
-  const handleSeasonChange = (season: any) => {
+  const handleSeasonChange = (season: NonNullable<typeof defaultSeason>) => {
     setSelectedSeason(season);
   };
 
-  const handleTypeChange = (type: any) => {
+  const handleTypeChange = (type: string) => {
     setSelectedType(type);
   };
 
@@ -77,12 +80,17 @@ const PlayersPage = () => {
           title={"Players | Coupe de Escriva"}
           pageUrl={window.location.href}
         />
-        {isLoadingPlayers ? (
-          <PageLoader />
+        {isLoadingPlayers || isLoadingTeams ? (
+          <PageLoader label="Loading players..." />
+        ) : teamsError || playersError ? (
+          <RequestError onRetry={() => {
+            if (teamsError) void refetchTeams();
+            if (playersError) void refetchPlayers();
+          }} />
         ) : (
           <>
             <div className="flex flex-col gap-8 md:gap-12">
-              <div className="text-3xl md:text-4xl font-bold">Players</div>
+            <h1 className="text-3xl md:text-4xl font-bold">Players</h1>
               <div className="flex flex-col md:flex-row md:gap-12 gap-4">
                 <div className="flex flex-col gap-2">
                   <p className="font-medium text-base">Season</p>
@@ -98,9 +106,9 @@ const PlayersPage = () => {
                       placement="bottom"
                       arrowIcon={false}
                     >
-                      {seasonsData?.map((season: any) => (
+                      {seasonsData?.map((season) => (
                         <DropdownItem
-                          key={season.id}
+                          key={season._id}
                           onClick={() => handleSeasonChange(season)}
                         >
                           {season.season}
@@ -179,22 +187,23 @@ const PlayersPage = () => {
               </div>
               {userSlice?.user?.roles.includes(Role.Admin) && (
                 <button
+                  type="button"
                   className="bg-custom-primary-1 flex w-52 text-white text-[16px] h-fit font-[700] py-2 px-4 rounded-[5px] justify-center hover:text-custom-primary-1 hover:border-custom-primary-1 hover:border hover:bg-white"
                   onClick={handleAddPlayer}
                 >
                   Add a new player
                 </button>
               )}
-              <Accordion collapseAll className="border-0">
+              {playersData?.length ? <Accordion collapseAll className="border-0">
                 {selectedTeam === "All"
                   ? (teamsData || [])
                       ?.filter(
-                        (team: any) =>
+                        (team) =>
                           team.division === selectedType &&
                           team.sport === activeSportMenu?.sport
                       )
                       .slice(0, 4)
-                      .map((team: any, index: number) => (
+                      .map((team, index: number) => (
                         <Accordion.Panel key={index}>
                           <Accordion.Title>
                             <div className="flex gap-4">
@@ -218,7 +227,7 @@ const PlayersPage = () => {
                                   team._id.toString()
                               ) || []
                             )?.map(
-                              ({ position, players }: any, idx: number) => (
+                              ({ position, players }, idx: number) => (
                                 <div className="py-4" key={idx}>
                                   <p className="text-lg font-bold text-[#888C90] uppercase">
                                     {position}
@@ -226,7 +235,7 @@ const PlayersPage = () => {
                                   {/* Render individual players */}
                                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 md:py-4">
                                     {players.map(
-                                      (player: any, index: number) => (
+                                      (player, index: number) => (
                                         <div
                                           key={index}
                                           className="border border-[#D9D9D9] text-base md:text-lg flex rounded-md gap-4 py-3 px-4 items-center"
@@ -250,14 +259,16 @@ const PlayersPage = () => {
                                           {userSlice?.user?.roles.includes(
                                             Role.Admin
                                           ) && (
-                                            <div
-                                              className="px-2 cursor-pointer"
+                                            <button
+                                              className="inline-flex min-h-11 min-w-11 items-center justify-center"
+                                              type="button"
+                                              aria-label={`Edit ${player.firstname} ${player.lastname}`}
                                               onClick={() =>
                                                 handleEditPlayer(player?._id)
                                               }
                                             >
                                               <FaEdit />
-                                            </div>
+                                            </button>
                                           )}
                                         </div>
                                       )
@@ -277,7 +288,7 @@ const PlayersPage = () => {
                           team.division === selectedType &&
                           team.sport === activeSportMenu?.sport
                       )
-                      .map((team: any, index: number) => (
+                      .map((team, index: number) => (
                         <Accordion.Panel key={index}>
                           <Accordion.Title>
                             <div className="flex gap-4">
@@ -301,7 +312,7 @@ const PlayersPage = () => {
                                   team._id.toString()
                               ) || []
                             )?.map(
-                              ({ position, players }: any, idx: number) => (
+                              ({ position, players }, idx: number) => (
                                 <div className="py-4" key={idx}>
                                   <p className="text-lg font-bold text-[#888C90] uppercase">
                                     {position}
@@ -309,7 +320,7 @@ const PlayersPage = () => {
                                   {/* Render individual players */}
                                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 md:py-4">
                                     {players.map(
-                                      (player: any, index: number) => (
+                                      (player, index: number) => (
                                         <div
                                           key={index}
                                           className="border border-[#D9D9D9] text-base md:text-lg flex rounded-md gap-4 py-3 px-4 items-center"
@@ -340,7 +351,7 @@ const PlayersPage = () => {
                           </Accordion.Content>
                         </Accordion.Panel>
                       ))}
-              </Accordion>
+              </Accordion> : <EmptyState title="No players available" description="There are no players registered for this season and division." />}
             </div>
             <AddPlayerModal
               openModal={openAddPlayerModal}
@@ -358,25 +369,5 @@ const PlayersPage = () => {
   );
 };
 
-export const groupPlayersByPosition = (players: any[]) => {
-  const groupedPlayers: { position: string; players: any[] }[] = [];
-
-  players?.forEach((player: any) => {
-    // Check if the position already exists in groupedPlayers
-    const existingPositionIndex = groupedPlayers.findIndex(
-      (groupedPlayer) => groupedPlayer.position === player.position
-    );
-
-    if (existingPositionIndex !== -1) {
-      // Add player to existing position
-      groupedPlayers[existingPositionIndex].players.push(player);
-    } else {
-      // Create new position and add player
-      groupedPlayers.push({ position: player.position, players: [player] });
-    }
-  });
-
-  return groupedPlayers;
-};
 
 export default PlayersPage;

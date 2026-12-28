@@ -1,32 +1,34 @@
-import { Modal } from "flowbite-react";
+import Dialog from "./ui/Dialog";
 
 
 interface YoutubeModalProps {
   videoId: string;
+  title: string;
   openModal: boolean;
-  setOpenModal: any;
+  setOpenModal: (open: boolean) => void;
 }
 
-const YoutubeModal = ({ videoId, openModal, setOpenModal }: YoutubeModalProps) => {
+const YoutubeModal = ({ videoId, title, openModal, setOpenModal }: YoutubeModalProps) => {
 
   return (
     <>
-      <Modal
+      <Dialog
         dismissible
         size={"2xl"}
-        show={openModal}
+        open={openModal}
         onClose={() => setOpenModal(false)}
+        title={title}
       >
         <div className="modal-content">
         <iframe
-          title="YouTube Video"
+          title={title}
           className="w-full h-[315px]"
           src={`https://www.youtube.com/embed/${videoId}`}
           allowFullScreen
         ></iframe>
       </div>
         
-      </Modal>
+      </Dialog>
     </>
   );
 };

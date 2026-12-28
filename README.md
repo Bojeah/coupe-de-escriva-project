@@ -54,21 +54,53 @@ Built with a **modern tech stack**, it offers fast performance, seamless interac
    git clone https://github.com/francisojeah/coupe-de-escriva-project
    cd coupe-de-escriva-project
    ```
-2. Install dependencies:
+2. Install the pinned Node.js 20.19.0 runtime:
 
    ```bash
-   npm install
+   nvm use
    ```
-3. Run frontend:
+
+   If you do not use `nvm`, use Node.js 20.19.0 or a compatible Node 20 release.
+
+3. Install dependencies reproducibly:
 
    ```bash
-   cd apps/frontend
-   npm run dev
+   npm ci
    ```
-4. Run backend:
+
+4. Create local environment files:
 
    ```bash
-   cd apps/backend
-   npm run start:dev
+   cp apps/coupe-backend/.env.example apps/coupe-backend/.env
+   cp apps/coupe-frontend/.env.example apps/coupe-frontend/.env
    ```
-5. Open your browser at `http://localhost:5173`
+
+   Required backend settings include `DB_URI`, `JWT_SECRET`, Google OAuth credentials,
+   SMTP credentials, frontend/backend URLs, Swagger metadata, and YouTube credentials.
+   The frontend requires `VITE_REACT_APP_GOOGLE_CLIENT_ID`.
+
+5. Run the applications:
+
+   ```bash
+   npm run dev --workspace=coupe-backend
+   npm run dev --workspace=coupe-frontend
+   ```
+
+   The frontend is available at `http://localhost:5173` by default. In development,
+   API requests are proxied to `VITE_BACKEND_URL` (defaults to
+   `http://127.0.0.1:3000`); change it in `apps/coupe-frontend/.env` if the backend
+   uses another port. To test from a phone on the same Wi-Fi, open
+   `http://<your-computer-LAN-IP>:5173`. The Vite dev server listens on the local
+   network; use it only on a trusted network. Production builds continue to use the
+   deployed backend URL.
+
+## ✅ Tests and checks
+
+```bash
+npm run lint
+npm run build
+npm run test:ci
+npm run test --workspace=coupe-backend
+npm run test:e2e --workspace=coupe-backend
+npm run test --workspace=coupe-frontend
+```

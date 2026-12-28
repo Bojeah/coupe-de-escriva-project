@@ -14,12 +14,14 @@ import { useSelector } from "react-redux";
 import { RootState } from "../../store/store";
 import { Role, UserStateProps } from "../../store/interfaces/user.interface";
 import MetaTags from "../../components/MetaTags";
+import EmptyState from "../../components/ui/EmptyState";
+import RequestError from "../../components/ui/RequestError";
 
 const PostsPage = () => {
   const [openAddPostModal, setOpenAddPostModal] = useState(false);
   const { data: seasonsData } = useGetSeasonsQuery();
   const defaultSeason = seasonsData?.find(
-    (season: any) => season.currentSeason
+    (season) => season.currentSeason
   );
 
   const userSlice = useSelector<RootState, UserStateProps>(
@@ -30,7 +32,7 @@ const PostsPage = () => {
 
   const [currentPage, setCurrentPage] = useState(1);
 
-  const handleSeasonChange = (season: any) => {
+  const handleSeasonChange = (season: NonNullable<typeof selectedSeason>) => {
     setSelectedSeason(season);
   };
 
@@ -38,7 +40,7 @@ const PostsPage = () => {
     setOpenAddPostModal(true);
   };
 
-  const { data: postsData, isLoading: postsIsLoading } =
+  const { data: postsData, isLoading: postsIsLoading, isError, refetch } =
     useGetPostsBySeasonQuery(selectedSeason?._id, {
       refetchOnMountOrArgChange: 10,
     });
@@ -65,7 +67,7 @@ const PostsPage = () => {
           pageUrl={window.location.href}
         />
         <div className="flex flex-col gap-8 md:gap-12">
-          <div className="text-3xl md:text-4xl font-bold">News & Stories</div>
+          <h1 className="text-3xl md:text-4xl font-bold">News & Stories</h1>
           <div className="flex flex-col md:flex-row md:gap-12 gap-4">
             <div className="flex flex-col gap-2">
               <p className="font-medium text-base">Season</p>
@@ -81,9 +83,9 @@ const PostsPage = () => {
                   placement="bottom"
                   arrowIcon={false}
                 >
-                  {seasonsData?.map((season: any) => (
+                  {seasonsData?.map((season) => (
                     <DropdownItem
-                      key={season.id}
+                      key={season._id}
                       onClick={() => handleSeasonChange(season)}
                     >
                       {season.season}
@@ -103,7 +105,11 @@ const PostsPage = () => {
           )}
           <>
             {postsIsLoading ? (
-              <PageLoader />
+              <PageLoader label="Loading news and stories..." />
+            ) : isError ? (
+              <RequestError onRetry={() => void refetch()} />
+            ) : !currentPosts?.length ? (
+              <EmptyState title="No stories yet" description="Check back later for news and stories." />
             ) : (
               <div className="grid lg:grid-cols-3 md:grid-cols-3 grid-cols-2  h-full gap-4 md:gap-8">
                 {currentPosts?.map((post, index) => (
@@ -137,11 +143,11 @@ const PostsPage = () => {
                 ))}
               </div>
             )}
-            <Pagination
+            {totalPages > 1 && <Pagination
               currentPage={currentPage}
               totalPages={totalPages}
               onPageChange={onPageChange}
-            />
+            />}
           </>
         </div>
         <AddPostModal

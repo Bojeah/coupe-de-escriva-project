@@ -1,22 +1,18 @@
 import { join } from 'path';
 import { MailService } from './mail.service';
-import { ConfigService } from '@nestjs/config';
+// import { ConfigService } from '@nestjs/config';
 import { Global, Module } from '@nestjs/common';
 import { MailerModule } from '@nestjs-modules/mailer';
 import { HandlebarsAdapter } from '@nestjs-modules/mailer/dist/adapters/handlebars.adapter';
-require('dotenv').config();
+import 'dotenv/config';
 
-const {
-  EMAIL_USER,
-  EMAIL_HOST,
-  EMAIL_PASSWORD,
-} = process.env;
+const { EMAIL_USER, EMAIL_HOST, EMAIL_PASSWORD } = process.env;
 
 @Global()
 @Module({
   imports: [
     MailerModule.forRootAsync({
-      useFactory: async (configService: ConfigService) => ({
+      useFactory: async () => ({
         transport: {
           secure: false,
           port: 587,
@@ -24,7 +20,7 @@ const {
           auth: {
             user: EMAIL_USER,
             pass: EMAIL_PASSWORD,
-        }
+          },
         },
         defaults: {
           from: `"Coupe de Escriva" <sport@pau.edu.ng>`,
@@ -37,7 +33,6 @@ const {
           },
         },
       }),
-      inject: [ConfigService],
     }),
   ],
   providers: [MailService],

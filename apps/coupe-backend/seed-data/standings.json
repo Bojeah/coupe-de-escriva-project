@@ -1,0 +1,1274 @@
+[
+  {
+    "_id": {
+      "$oid": "6500000000000000000000fe"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "650000000000000000000004"
+    },
+    "position": 1,
+    "prevPosition": 1,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 1
+      },
+      {
+        "metric": "Draws",
+        "value": 1
+      },
+      {
+        "metric": "Losses",
+        "value": 0
+      },
+      {
+        "metric": "Goals For",
+        "value": 3
+      },
+      {
+        "metric": "Goals Against",
+        "value": 1
+      },
+      {
+        "metric": "Goal Difference",
+        "value": 2
+      },
+      {
+        "metric": "Points",
+        "value": 4
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000ff"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "650000000000000000000003"
+    },
+    "position": 2,
+    "prevPosition": 2,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 1
+      },
+      {
+        "metric": "Draws",
+        "value": 0
+      },
+      {
+        "metric": "Losses",
+        "value": 1
+      },
+      {
+        "metric": "Goals For",
+        "value": 4
+      },
+      {
+        "metric": "Goals Against",
+        "value": 2
+      },
+      {
+        "metric": "Goal Difference",
+        "value": 2
+      },
+      {
+        "metric": "Points",
+        "value": 3
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000100"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "650000000000000000000002"
+    },
+    "position": 3,
+    "prevPosition": 3,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 1
+      },
+      {
+        "metric": "Draws",
+        "value": 0
+      },
+      {
+        "metric": "Losses",
+        "value": 1
+      },
+      {
+        "metric": "Goals For",
+        "value": 2
+      },
+      {
+        "metric": "Goals Against",
+        "value": 3
+      },
+      {
+        "metric": "Goal Difference",
+        "value": -1
+      },
+      {
+        "metric": "Points",
+        "value": 3
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000101"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "650000000000000000000005"
+    },
+    "position": 4,
+    "prevPosition": 4,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 0
+      },
+      {
+        "metric": "Draws",
+        "value": 1
+      },
+      {
+        "metric": "Losses",
+        "value": 1
+      },
+      {
+        "metric": "Goals For",
+        "value": 1
+      },
+      {
+        "metric": "Goals Against",
+        "value": 4
+      },
+      {
+        "metric": "Goal Difference",
+        "value": -3
+      },
+      {
+        "metric": "Points",
+        "value": 1
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000102"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "650000000000000000000008"
+    },
+    "position": 1,
+    "prevPosition": 1,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 1
+      },
+      {
+        "metric": "Draws",
+        "value": 1
+      },
+      {
+        "metric": "Losses",
+        "value": 0
+      },
+      {
+        "metric": "Goals For",
+        "value": 3
+      },
+      {
+        "metric": "Goals Against",
+        "value": 1
+      },
+      {
+        "metric": "Goal Difference",
+        "value": 2
+      },
+      {
+        "metric": "Points",
+        "value": 4
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000103"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "650000000000000000000007"
+    },
+    "position": 2,
+    "prevPosition": 2,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 1
+      },
+      {
+        "metric": "Draws",
+        "value": 0
+      },
+      {
+        "metric": "Losses",
+        "value": 1
+      },
+      {
+        "metric": "Goals For",
+        "value": 4
+      },
+      {
+        "metric": "Goals Against",
+        "value": 2
+      },
+      {
+        "metric": "Goal Difference",
+        "value": 2
+      },
+      {
+        "metric": "Points",
+        "value": 3
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000104"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "650000000000000000000006"
+    },
+    "position": 3,
+    "prevPosition": 3,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 1
+      },
+      {
+        "metric": "Draws",
+        "value": 0
+      },
+      {
+        "metric": "Losses",
+        "value": 1
+      },
+      {
+        "metric": "Goals For",
+        "value": 2
+      },
+      {
+        "metric": "Goals Against",
+        "value": 3
+      },
+      {
+        "metric": "Goal Difference",
+        "value": -1
+      },
+      {
+        "metric": "Points",
+        "value": 3
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000105"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "650000000000000000000009"
+    },
+    "position": 4,
+    "prevPosition": 4,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 0
+      },
+      {
+        "metric": "Draws",
+        "value": 1
+      },
+      {
+        "metric": "Losses",
+        "value": 1
+      },
+      {
+        "metric": "Goals For",
+        "value": 1
+      },
+      {
+        "metric": "Goals Against",
+        "value": 4
+      },
+      {
+        "metric": "Goal Difference",
+        "value": -3
+      },
+      {
+        "metric": "Points",
+        "value": 1
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000106"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "65000000000000000000000c"
+    },
+    "position": 1,
+    "prevPosition": 1,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 2
+      },
+      {
+        "metric": "Losses",
+        "value": 0
+      },
+      {
+        "metric": "Winning Percentage",
+        "value": 100
+      },
+      {
+        "metric": "Points For",
+        "value": 156
+      },
+      {
+        "metric": "Points Against",
+        "value": 143
+      },
+      {
+        "metric": "Point Difference",
+        "value": 13
+      },
+      {
+        "metric": "Points",
+        "value": 4
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000107"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "65000000000000000000000a"
+    },
+    "position": 2,
+    "prevPosition": 2,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 1
+      },
+      {
+        "metric": "Losses",
+        "value": 1
+      },
+      {
+        "metric": "Winning Percentage",
+        "value": 50
+      },
+      {
+        "metric": "Points For",
+        "value": 147
+      },
+      {
+        "metric": "Points Against",
+        "value": 139
+      },
+      {
+        "metric": "Point Difference",
+        "value": 8
+      },
+      {
+        "metric": "Points",
+        "value": 2
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000108"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "65000000000000000000000b"
+    },
+    "position": 3,
+    "prevPosition": 3,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 1
+      },
+      {
+        "metric": "Losses",
+        "value": 1
+      },
+      {
+        "metric": "Winning Percentage",
+        "value": 50
+      },
+      {
+        "metric": "Points For",
+        "value": 154
+      },
+      {
+        "metric": "Points Against",
+        "value": 150
+      },
+      {
+        "metric": "Point Difference",
+        "value": 4
+      },
+      {
+        "metric": "Points",
+        "value": 2
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000109"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "65000000000000000000000d"
+    },
+    "position": 4,
+    "prevPosition": 4,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 0
+      },
+      {
+        "metric": "Losses",
+        "value": 2
+      },
+      {
+        "metric": "Winning Percentage",
+        "value": 0
+      },
+      {
+        "metric": "Points For",
+        "value": 146
+      },
+      {
+        "metric": "Points Against",
+        "value": 171
+      },
+      {
+        "metric": "Point Difference",
+        "value": -25
+      },
+      {
+        "metric": "Points",
+        "value": 0
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000010a"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "650000000000000000000010"
+    },
+    "position": 1,
+    "prevPosition": 1,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 2
+      },
+      {
+        "metric": "Losses",
+        "value": 0
+      },
+      {
+        "metric": "Winning Percentage",
+        "value": 100
+      },
+      {
+        "metric": "Points For",
+        "value": 156
+      },
+      {
+        "metric": "Points Against",
+        "value": 143
+      },
+      {
+        "metric": "Point Difference",
+        "value": 13
+      },
+      {
+        "metric": "Points",
+        "value": 4
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000010b"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "65000000000000000000000e"
+    },
+    "position": 2,
+    "prevPosition": 2,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 1
+      },
+      {
+        "metric": "Losses",
+        "value": 1
+      },
+      {
+        "metric": "Winning Percentage",
+        "value": 50
+      },
+      {
+        "metric": "Points For",
+        "value": 147
+      },
+      {
+        "metric": "Points Against",
+        "value": 139
+      },
+      {
+        "metric": "Point Difference",
+        "value": 8
+      },
+      {
+        "metric": "Points",
+        "value": 2
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000010c"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "65000000000000000000000f"
+    },
+    "position": 3,
+    "prevPosition": 3,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 1
+      },
+      {
+        "metric": "Losses",
+        "value": 1
+      },
+      {
+        "metric": "Winning Percentage",
+        "value": 50
+      },
+      {
+        "metric": "Points For",
+        "value": 154
+      },
+      {
+        "metric": "Points Against",
+        "value": 150
+      },
+      {
+        "metric": "Point Difference",
+        "value": 4
+      },
+      {
+        "metric": "Points",
+        "value": 2
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000010d"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "650000000000000000000011"
+    },
+    "position": 4,
+    "prevPosition": 4,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 0
+      },
+      {
+        "metric": "Losses",
+        "value": 2
+      },
+      {
+        "metric": "Winning Percentage",
+        "value": 0
+      },
+      {
+        "metric": "Points For",
+        "value": 146
+      },
+      {
+        "metric": "Points Against",
+        "value": 171
+      },
+      {
+        "metric": "Point Difference",
+        "value": -25
+      },
+      {
+        "metric": "Points",
+        "value": 0
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000010e"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "650000000000000000000014"
+    },
+    "position": 1,
+    "prevPosition": 1,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 2
+      },
+      {
+        "metric": "Losses",
+        "value": 0
+      },
+      {
+        "metric": "Winning Percentage",
+        "value": 100
+      },
+      {
+        "metric": "Sets Won",
+        "value": 6
+      },
+      {
+        "metric": "Sets Lost",
+        "value": 3
+      },
+      {
+        "metric": "Set Difference",
+        "value": 3
+      },
+      {
+        "metric": "Points",
+        "value": 4
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000010f"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "650000000000000000000013"
+    },
+    "position": 2,
+    "prevPosition": 2,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 1
+      },
+      {
+        "metric": "Losses",
+        "value": 1
+      },
+      {
+        "metric": "Winning Percentage",
+        "value": 50
+      },
+      {
+        "metric": "Sets Won",
+        "value": 4
+      },
+      {
+        "metric": "Sets Lost",
+        "value": 3
+      },
+      {
+        "metric": "Set Difference",
+        "value": 1
+      },
+      {
+        "metric": "Points",
+        "value": 2
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000110"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "650000000000000000000012"
+    },
+    "position": 3,
+    "prevPosition": 3,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 1
+      },
+      {
+        "metric": "Losses",
+        "value": 1
+      },
+      {
+        "metric": "Winning Percentage",
+        "value": 50
+      },
+      {
+        "metric": "Sets Won",
+        "value": 4
+      },
+      {
+        "metric": "Sets Lost",
+        "value": 4
+      },
+      {
+        "metric": "Set Difference",
+        "value": 0
+      },
+      {
+        "metric": "Points",
+        "value": 2
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000111"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "650000000000000000000015"
+    },
+    "position": 4,
+    "prevPosition": 4,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 0
+      },
+      {
+        "metric": "Losses",
+        "value": 2
+      },
+      {
+        "metric": "Winning Percentage",
+        "value": 0
+      },
+      {
+        "metric": "Sets Won",
+        "value": 2
+      },
+      {
+        "metric": "Sets Lost",
+        "value": 6
+      },
+      {
+        "metric": "Set Difference",
+        "value": -4
+      },
+      {
+        "metric": "Points",
+        "value": 0
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000112"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "650000000000000000000018"
+    },
+    "position": 1,
+    "prevPosition": 1,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 2
+      },
+      {
+        "metric": "Losses",
+        "value": 0
+      },
+      {
+        "metric": "Winning Percentage",
+        "value": 100
+      },
+      {
+        "metric": "Sets Won",
+        "value": 6
+      },
+      {
+        "metric": "Sets Lost",
+        "value": 3
+      },
+      {
+        "metric": "Set Difference",
+        "value": 3
+      },
+      {
+        "metric": "Points",
+        "value": 4
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000113"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "650000000000000000000017"
+    },
+    "position": 2,
+    "prevPosition": 2,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 1
+      },
+      {
+        "metric": "Losses",
+        "value": 1
+      },
+      {
+        "metric": "Winning Percentage",
+        "value": 50
+      },
+      {
+        "metric": "Sets Won",
+        "value": 4
+      },
+      {
+        "metric": "Sets Lost",
+        "value": 3
+      },
+      {
+        "metric": "Set Difference",
+        "value": 1
+      },
+      {
+        "metric": "Points",
+        "value": 2
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000114"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "650000000000000000000016"
+    },
+    "position": 3,
+    "prevPosition": 3,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 1
+      },
+      {
+        "metric": "Losses",
+        "value": 1
+      },
+      {
+        "metric": "Winning Percentage",
+        "value": 50
+      },
+      {
+        "metric": "Sets Won",
+        "value": 4
+      },
+      {
+        "metric": "Sets Lost",
+        "value": 4
+      },
+      {
+        "metric": "Set Difference",
+        "value": 0
+      },
+      {
+        "metric": "Points",
+        "value": 2
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000115"
+    },
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "team": {
+      "$oid": "650000000000000000000019"
+    },
+    "position": 4,
+    "prevPosition": 4,
+    "metrics": [
+      {
+        "metric": "Played",
+        "value": 2
+      },
+      {
+        "metric": "Wins",
+        "value": 0
+      },
+      {
+        "metric": "Losses",
+        "value": 2
+      },
+      {
+        "metric": "Winning Percentage",
+        "value": 0
+      },
+      {
+        "metric": "Sets Won",
+        "value": 2
+      },
+      {
+        "metric": "Sets Lost",
+        "value": 6
+      },
+      {
+        "metric": "Set Difference",
+        "value": -4
+      },
+      {
+        "metric": "Points",
+        "value": 0
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  }
+]

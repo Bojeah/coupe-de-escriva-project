@@ -5,7 +5,7 @@ import { VideoProps, VideosWithDetails } from './interfaces/video.interfaces';
 import { Video } from './schemas/video.schema';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import axios from 'axios';
-require('dotenv').config();
+import 'dotenv/config';
 
 const { CHANNEL_ID, API_KEY } = process.env;
 

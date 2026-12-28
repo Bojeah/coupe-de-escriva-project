@@ -4,7 +4,6 @@ import {
   Body,
   Get,
   Param,
-  Put,
   Delete,
   Res,
   HttpStatus,
@@ -18,16 +17,17 @@ import { Response } from 'express';
 import { StandingsService } from './standings.service';
 import { StandingDto } from './dto/create-standing.dto';
 import { ApiTags } from '@nestjs/swagger';
-import { VerifyLogin } from '@/middleware/authorization/verifylogin.strategy';
 import { Role } from '../users/interfaces/user.interfaces';
 import { Roles } from '@/middleware/authorization/roles.decorator';
+import { VerifyLogin } from '@/middleware/authorization/verifylogin.strategy';
+import { RolesGuard } from '@/middleware/authorization/guards/roles.guard';
 
 @ApiTags('standings')
 @Controller('standings')
 export class StandingsController {
   constructor(private readonly standingsService: StandingsService) {}
 
-  // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Post()
   async createStanding(@Body() standingDto: StandingDto, @Res() res: Response) {
@@ -41,7 +41,7 @@ export class StandingsController {
     }
   }
 
-  // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Post('create-all')
   async createAllStanding(@Res() res: Response) {
@@ -105,7 +105,7 @@ export class StandingsController {
     }
   }
 
-  // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Patch('/:id')
   async updateStanding(
@@ -124,7 +124,7 @@ export class StandingsController {
     }
   }
 
-  // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Delete(':id')
   async delete(

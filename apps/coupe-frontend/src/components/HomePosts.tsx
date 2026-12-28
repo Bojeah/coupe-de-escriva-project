@@ -19,7 +19,7 @@ const HomePosts = () => {
 
   const { data: seasonsData } = useGetSeasonsQuery();
   const defaultSeason = seasonsData?.find(
-    (season: any) => season.currentSeason
+    (season) => season.currentSeason
   );
 
   const { data: postsData } = useGetPostsBySeasonWithLimitQuery(
@@ -57,7 +57,7 @@ const HomePosts = () => {
           modules={[Autoplay]}
         >
           {Array.isArray(postsData) &&
-            postsData?.map((post: any, index: any) => (
+            postsData?.map((post, index) => (
               <SwiperSlide key={index} style={{ backgroundColor: "unset" }}>
                 <Link to={`/posts/${post?._id}`}>
                   <div className="cursor-pointer flex flex-col gap-3">

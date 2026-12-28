@@ -1,15 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Types } from 'mongoose';
-import {
-  FootballPosition,
-  BasketballPosition,
-  VolleyballPosition,
-  FootballFormation,
-  BasketballFormation,
-  VolleyballFormation,
-  GameWeek,
-  PlayerStats,
-} from '../interfaces/match.interfaces';
+import { GameWeek, PlayerStats } from '../interfaces/match.interfaces';
 
 // DTO for player lineup
 export class PlayerLineupDto {
@@ -48,6 +39,9 @@ export class FixtureDto {
     home_team_score: number;
     away_team_score: number;
   };
+
+  @ApiProperty()
+  isLive?: boolean;
 
   @ApiProperty({ type: TeamLineupDto })
   lineup?: {

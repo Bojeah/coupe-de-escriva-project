@@ -7,8 +7,6 @@ import {
   Put,
   Delete,
   Res,
-  UsePipes,
-  ValidationPipe,
   HttpStatus,
   UseGuards,
 } from '@nestjs/common';
@@ -18,16 +16,17 @@ import { PlayerProps } from './interfaces/player.interfaces';
 import { Response } from 'express';
 import { UpdatePlayerDto } from './dto/update-player.dto';
 import { ApiTags } from '@nestjs/swagger';
-import { VerifyLogin } from '@/middleware/authorization/verifylogin.strategy';
 import { Roles } from '@/middleware/authorization/roles.decorator';
 import { Role } from '../users/interfaces/user.interfaces';
+import { VerifyLogin } from '@/middleware/authorization/verifylogin.strategy';
+import { RolesGuard } from '@/middleware/authorization/guards/roles.guard';
 
 @ApiTags('players')
 @Controller('players')
 export class PlayersController {
   constructor(private readonly playersService: PlayersService) {}
 
-  // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Post()
   async create(
@@ -138,7 +137,7 @@ export class PlayersController {
     }
   }
 
-  // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Put(':id')
   async update(
@@ -159,7 +158,7 @@ export class PlayersController {
     }
   }
 
-  // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Delete(':id')
   async delete(

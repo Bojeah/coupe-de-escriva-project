@@ -20,13 +20,14 @@ import { ApiTags } from '@nestjs/swagger';
 import { Roles } from '@/middleware/authorization/roles.decorator';
 import { Role } from '../users/interfaces/user.interfaces';
 import { VerifyLogin } from '@/middleware/authorization/verifylogin.strategy';
+import { RolesGuard } from '@/middleware/authorization/guards/roles.guard';
 
 @ApiTags('posts')
 @Controller('posts')
 export class PostsController {
   constructor(private readonly postsService: PostsService) {}
 
-  // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Post()
   async create(
@@ -64,7 +65,6 @@ export class PostsController {
     @Res() res: Response,
   ): Promise<Response<PostProps[]>> {
     try {
-
       const posts = await this.postsService.findBySeason(seasonId);
       return res.status(200).json(posts);
     } catch (error) {
@@ -81,7 +81,10 @@ export class PostsController {
     @Res() res: Response,
   ): Promise<Response<PostProps[]>> {
     try {
-      const posts = await this.postsService.findBySeasonWithLimit(seasonId, limit);
+      const posts = await this.postsService.findBySeasonWithLimit(
+        seasonId,
+        limit,
+      );
       return res.status(200).json(posts);
     } catch (error) {
       return res
@@ -102,7 +105,7 @@ export class PostsController {
     }
   }
 
-  // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Put(':id')
   async update(
@@ -120,7 +123,7 @@ export class PostsController {
     }
   }
 
-  // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Delete(':id')
   async delete(

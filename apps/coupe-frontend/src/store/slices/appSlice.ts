@@ -7,13 +7,27 @@ import {
   TeamsProps,
   VideosWithDetails,
 } from "../../utils/constants";
-import { StandingsProps } from "../interfaces/user.interface";
+import {
+  AddFixtureResultProps,
+  AddMatchStatsProps,
+  AddPictureProps,
+  AddPlayerProps,
+  AddPostProps,
+  EditPlayerProps,
+  PlayerLineup,
+  StandingsProps,
+  UserStateProps,
+} from "../interfaces/user.interface";
+import { SeasonProps } from "../interfaces/season.interface";
 
 // Define the base query
 const baseQuery = fetchBaseQuery({
-  baseUrl: "https://coupe-de-escriva-backend.onrender.com/",
-  prepareHeaders: (headers, { getState }: any) => {
-    const token = getState()?.auth?.token;
+  // baseUrl: import.meta.env.DEV
+  //   ? "/backend/"
+  //   : "https://coupe-de-escriva-backend.onrender.com/",
+  baseUrl: "http://localhost:3000",
+  prepareHeaders: (headers, { getState }) => {
+    const token = (getState() as { user?: UserStateProps }).user?.token;
 
     if (token) {
       headers.set("x-access-token", token);
@@ -29,12 +43,12 @@ export const appApi = createApi({
   tagTypes: ["User", "Standing", "Post", "Player", "Team", "Match", "Picture"],
   keepUnusedDataFor: 0,
   endpoints: (builder) => ({
-    loadUser: builder.query<any, void>({
-      query: () => "users/user",
+    loadUser: builder.query<UserStateProps, void>({
+      query: () => "/user",
       providesTags: ["User"],
     }),
 
-    getSeasons: builder.query<any, void>({
+    getSeasons: builder.query<SeasonProps[], void>({
       query: () => "/seasons",
     }),
 
@@ -42,23 +56,26 @@ export const appApi = createApi({
       query: () => "/videos",
     }),
 
-    getVideosWithLimit: builder.query<VideosWithDetails, any>({
+    getVideosWithLimit: builder.query<VideosWithDetails, number>({
       query: (maxLimit) => `/videos/videos-with-limit/${maxLimit}`,
     }),
 
-    getPostsById: builder.query<PostProps, any>({
+    getPostsById: builder.query<PostProps, string | undefined>({
       query: (postId) => `/posts/${postId}`,
       providesTags: (_result, _error, postId) => [{ type: "Post", id: postId }],
     }),
 
-    getPostsBySeason: builder.query<PostProps[], any>({
+    getPostsBySeason: builder.query<PostProps[], string | undefined>({
       query: (seasonId) => `/posts/season/${seasonId}`,
       providesTags: (_result, _error, seasonId) => [
         { type: "Post", id: seasonId },
       ],
     }),
 
-    getPostsBySeasonWithLimit: builder.query<PostProps[], any>({
+    getPostsBySeasonWithLimit: builder.query<
+      PostProps[],
+      { seasonId: string | undefined; maxLimit: number }
+    >({
       query: ({ seasonId, maxLimit }) =>
         `/posts/season/${seasonId}/posts-with-limit/${maxLimit}`,
       providesTags: (_result, _error, { seasonId, maxLimit }) => [
@@ -66,21 +83,27 @@ export const appApi = createApi({
       ],
     }),
 
-    getPicturesById: builder.query<PictureProps, any>({
+    getPicturesById: builder.query<PictureProps, string | undefined>({
       query: (pictureId) => `/pictures/${pictureId}`,
       providesTags: (_result, _error, pictureId) => [
         { type: "Picture", id: pictureId },
       ],
     }),
 
-    getPicturesBySeasonSport: builder.query<PictureProps[], any>({
+    getPicturesBySeasonSport: builder.query<
+      PictureProps[],
+      { seasonId: string | undefined; sport: string }
+    >({
       query: ({ seasonId, sport }) => `/pictures/season/${seasonId}/${sport}`,
       providesTags: (_result, _error, { seasonId, sport }) => [
         { type: "Picture", id: `${seasonId}-${sport}` },
       ],
     }),
 
-    getPicturesBySeasonSportWithLimit: builder.query<PictureProps[], any>({
+    getPicturesBySeasonSportWithLimit: builder.query<
+      PictureProps[],
+      { seasonId: string | undefined; sport: string; maxLimit: number }
+    >({
       query: ({ seasonId, maxLimit }) =>
         `/pictures/season/${seasonId}/${seasonId}/pictures-with-limit/${maxLimit}`,
       providesTags: (_result, _error, { seasonId, sport, maxLimit }) => [
@@ -102,7 +125,7 @@ export const appApi = createApi({
 
     getStandingsBySeasonDivisionSport: builder.query<
       StandingsProps[],
-      { seasonId: string; division: string; sport: string }
+      { seasonId: string | undefined; division: string; sport: string }
     >({
       query: ({ seasonId, division, sport }) => ({
         url: `/standings/${seasonId}/${division}/${sport}`,
@@ -124,7 +147,7 @@ export const appApi = createApi({
       ], // Invalidate cache for the updated standing
     }),
 
-    createPost: builder.mutation<PostProps, any>({
+    createPost: builder.mutation<PostProps, AddPostProps>({
       query: (postDto) => ({
         url: "/posts",
         method: "POST",
@@ -133,7 +156,7 @@ export const appApi = createApi({
       invalidatesTags: ["Post"], // Invalidate cache for players after creating a new player
     }),
 
-    createPicture: builder.mutation<PictureProps, any>({
+    createPicture: builder.mutation<PictureProps, AddPictureProps>({
       query: (pictureDto) => ({
         url: "/pictures",
         method: "POST",
@@ -142,7 +165,7 @@ export const appApi = createApi({
       invalidatesTags: ["Picture"], // Invalidate cache for players after creating a new player
     }),
 
-    createPlayer: builder.mutation<PlayerProps, any>({
+    createPlayer: builder.mutation<PlayerProps, AddPlayerProps>({
       query: (playerDto) => ({
         url: "/players",
         method: "POST",
@@ -151,14 +174,14 @@ export const appApi = createApi({
       invalidatesTags: ["Player"], // Invalidate cache for players after creating a new player
     }),
 
-    getPlayerById: builder.query<PlayerProps, string>({
+    getPlayerById: builder.query<PlayerProps, string | undefined>({
       query: (playerId) => `/players/${playerId}`,
       providesTags: (_result, _error, playerId) => [
         { type: "Player", id: playerId },
       ],
     }),
 
-    getPlayersByTeamId: builder.query<PlayerProps[], string>({
+    getPlayersByTeamId: builder.query<PlayerProps[], string | undefined>({
       query: (teamId) => `/players/team/${teamId}`,
       providesTags: (_result, _error, teamId) => [
         { type: "Player", id: teamId },
@@ -170,7 +193,10 @@ export const appApi = createApi({
       providesTags: [{ type: "Team" }],
     }),
 
-    updatePlayer: builder.mutation<PlayerProps, any>({
+    updatePlayer: builder.mutation<
+      PlayerProps,
+      { playerId: string | undefined; updates: EditPlayerProps }
+    >({
       query: ({ playerId, updates }) => ({
         url: `/players/update/${playerId}`,
         method: "PATCH",
@@ -190,8 +216,8 @@ export const appApi = createApi({
     }),
 
     getPlayersBySeasonDivisionSport: builder.query<
-      any[],
-      { seasonId: string; division: string; sport: string }
+      PlayerProps[],
+      { seasonId: string | undefined; division: string; sport: string }
     >({
       query: ({ seasonId, division, sport }) => ({
         url: `/players/${seasonId}/${division}/${sport}`,
@@ -202,7 +228,7 @@ export const appApi = createApi({
       ], // Provide a tag for caching
     }),
 
-    getPlayersBySeason: builder.query<any[], string>({
+    getPlayersBySeason: builder.query<PlayerProps[], string | undefined>({
       query: (seasonId) => ({
         url: `/players/${seasonId}`,
         method: "GET",
@@ -219,7 +245,7 @@ export const appApi = createApi({
 
     getFixtureResultsBySeasonDivisionSport: builder.query<
       FixtureResultProps[],
-      any
+      { seasonId: string | undefined; division: string; sport: string }
     >({
       query: ({ seasonId, division, sport }) => ({
         url: `/fixture-results/${seasonId}/${division}/${sport}`,
@@ -230,7 +256,10 @@ export const appApi = createApi({
       ], // Provide a tag for caching
     }),
 
-    createFixtureResult: builder.mutation<FixtureResultProps, any>({
+    createFixtureResult: builder.mutation<
+      FixtureResultProps,
+      AddFixtureResultProps
+    >({
       query: (createFixtureResultDto) => ({
         url: "/fixture-results",
         method: "POST",
@@ -239,7 +268,7 @@ export const appApi = createApi({
       invalidatesTags: ["Match", "Player", "Standing"], // Invalidate standing cache after creating a new fixture result
     }),
 
-    getFixtureResultById: builder.query<FixtureResultProps, any>({
+    getFixtureResultById: builder.query<FixtureResultProps, string | undefined>({
       query: (id) => `/fixture-results/${id}`,
       providesTags: (_result, _error, id) => [{ type: "Match", id }],
     }),
@@ -249,7 +278,10 @@ export const appApi = createApi({
       providesTags: [{ type: "Match" }],
     }),
 
-    addLineUp: builder.mutation<FixtureResultProps, any>({
+    addLineUp: builder.mutation<
+      FixtureResultProps,
+      { id: string | undefined; team_id: string; players: PlayerLineup[] }
+    >({
       query: ({ id, ...addLineUpDto }) => ({
         url: `/fixture-results/lineup/${id}`,
         method: "PUT",
@@ -258,7 +290,10 @@ export const appApi = createApi({
       invalidatesTags: ["Match", "Team"], // Invalidate match cache after updating a fixture result
     }),
 
-    updateFixtureResult: builder.mutation<FixtureResultProps, any>({
+    updateFixtureResult: builder.mutation<
+      FixtureResultProps,
+      { id: string | undefined }
+    >({
       query: ({ id }) => ({
         url: `/fixture-results/result/${id}`,
         method: "PUT",
@@ -266,7 +301,7 @@ export const appApi = createApi({
       invalidatesTags: ["Match", "Player", "Standing", "Team"], // Invalidate match cache after updating a fixture result
     }),
 
-    endMatch: builder.mutation<FixtureResultProps, any>({
+    endMatch: builder.mutation<FixtureResultProps, { id: string | undefined }>({
       query: ({ id }) => ({
         url: `/fixture-results/end-game/${id}`,
         method: "PATCH",
@@ -274,7 +309,10 @@ export const appApi = createApi({
       invalidatesTags: ["Match"], // Invalidate match cache after updating a fixture result
     }),
 
-    updateFixtureResultStats: builder.mutation<FixtureResultProps, any>({
+    updateFixtureResultStats: builder.mutation<
+      FixtureResultProps,
+      { id: string | undefined; props: AddMatchStatsProps }
+    >({
       query: ({ id, props }) => ({
         url: `/fixture-results/stats/${id}`,
         method: "PUT",

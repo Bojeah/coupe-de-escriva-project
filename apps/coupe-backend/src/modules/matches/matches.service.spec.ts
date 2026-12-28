@@ -7,7 +7,9 @@ describe('FixtureResultsService', () => {
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [FixtureResultsService],
-    }).compile();
+    })
+      .useMocker(() => ({}))
+      .compile();
 
     service = module.get<FixtureResultsService>(FixtureResultsService);
   });

@@ -7,7 +7,7 @@ const LandingPage = () => {
   const navigate = useNavigate();
   useEffect(() => {
     navigate("/home", { replace: true });
-  }, []);
+  }, [navigate]);
 
   return (
     <PageLayout>

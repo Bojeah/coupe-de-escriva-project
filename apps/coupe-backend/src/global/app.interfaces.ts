@@ -1,3 +1,3 @@
 export interface RequestExtended extends Request {
-    i18n: any
+  i18n: any;
 }

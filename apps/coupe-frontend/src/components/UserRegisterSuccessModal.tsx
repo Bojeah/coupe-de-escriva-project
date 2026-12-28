@@ -1,8 +1,9 @@
 import { Modal } from "flowbite-react";
+import Dialog from "./ui/Dialog";
 
 interface UserRegisterSuccessModalProps {
   openModal: boolean;
-  setOpenModal: any;
+  setOpenModal: (open: boolean) => void;
   email: string;
 }
 
@@ -13,16 +14,15 @@ const UserRegisterSuccessModal = ({
 }: UserRegisterSuccessModalProps) => {
   return (
     <>
-      <Modal
+      <Dialog
         size={"lg"}
-        dismissible
-        show={openModal}
-        onClose={setOpenModal}
+        open={openModal}
+        onClose={() => setOpenModal(false)}
+        title="Verify your account"
       >
-        <Modal.Header className="border-none pb-0"></Modal.Header>
         <Modal.Body className="pt-0">
           <div className="flex gap-2 items-center">
-            <img src="/assets/icons/user-register-success-icon.svg" />
+            <img src="/assets/icons/user-register-success-icon.svg" alt="" />
             <div className="flex flex-col gap-4">
               <p className="font-bold text-xl text-custom-primary-1">
                 Verify Your Account
@@ -35,7 +35,7 @@ const UserRegisterSuccessModal = ({
             </div>
           </div>
         </Modal.Body>
-      </Modal>
+      </Dialog>
     </>
   );
 };

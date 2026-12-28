@@ -1,21 +1,13 @@
 import { ApiProperty } from '@nestjs/swagger';
-import {
-  IsArray,
-  IsEnum,
-  IsObject,
-  IsOptional,
-  IsString,
-} from 'class-validator';
+import { IsEnum, IsObject, IsOptional, IsString } from 'class-validator';
 import {
   BasketballPosition,
   FootballPosition,
   PlayerRole,
   VolleyballPosition,
 } from '../interfaces/player.interfaces';
-import { Types } from 'mongoose';
 
 export class PlayerDto {
-
   @ApiProperty()
   @IsString()
   firstname: string;

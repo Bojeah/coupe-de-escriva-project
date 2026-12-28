@@ -1,22 +1,13 @@
 import { join } from 'path';
-import moment from 'moment';
-import nodemailer from 'nodemailer';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { ISendMailOptions, MailerService } from '@nestjs-modules/mailer';
-import { AuthProps, UserProps } from '../users/interfaces/user.interfaces';
-require('dotenv').config();
-
-const {
-  EMAIL_USER,
-  EMAIL_HOST,
-  EMAIL_PASSWORD,
-} = process.env;
+import { UserProps } from '../users/interfaces/user.interfaces';
+import 'dotenv/config';
 export const emailIconsPath = join(
   __dirname,
   '../../../src/modules/mail/attachments',
 );
-
 
 export const emailAttachments = [
   // {

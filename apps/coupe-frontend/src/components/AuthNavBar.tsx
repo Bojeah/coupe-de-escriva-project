@@ -16,6 +16,37 @@ import { updateMenu } from "../store/slices/menuSlice";
 import { updateSport } from "../store/slices/sportSlice";
 import { SportsType } from "../utils/constants";
 
+const menus = [
+  { title: "Home", link: "home", isActive: true },
+  { title: "Standings", link: "standings", isActive: false },
+  { title: "Fixtures & Results", link: "matches", isActive: false },
+  { title: "Teams", link: "teams", isActive: false },
+  { title: "Stats", link: "stats", isActive: false },
+  { title: "Players", link: "players", isActive: false },
+  { title: "Fantasy Coupe", link: "fantasy", isActive: false },
+];
+
+const sports = [
+  {
+    title: "Football",
+    link: SportsType.FOOTBALL,
+    icon: "/assets/icons/football-icon.svg",
+    isActive: true,
+  },
+  {
+    title: "Basketball",
+    link: SportsType.BASKETBALL,
+    icon: "/assets/icons/basketball-icon.svg",
+    isActive: false,
+  },
+  {
+    title: "Volleyball",
+    link: SportsType.VOLLEYBALL,
+    icon: "/assets/icons/volleyball-icon.svg",
+    isActive: false,
+  },
+];
+
 const AuthNavBar = () => {
   const userSlice = useSelector<RootState, UserStateProps>(
     (state) => state.user
@@ -23,88 +54,24 @@ const AuthNavBar = () => {
 
   const location = useLocation();
   const dispatch = useDispatch();
-  const activeNavBarMenu = useSelector<RootState>((state) => state.menu);
-  const activeSportMenu = useSelector<RootState>((state) => state.sport);
+  const activeNavBarMenu = useSelector((state: RootState) => state.menu);
+  const activeSportMenu = useSelector((state: RootState) => state.sport);
 
-  const { menu }: any = activeNavBarMenu;
-  const { sport }: any = activeSportMenu;
+  const { menu } = activeNavBarMenu;
+  const { sport } = activeSportMenu;
 
-  const handleNavBarMenuClick = (navBarMenu: number) => {
+  const handleNavBarMenuClick = useCallback((navBarMenu: number) => {
     dispatch(updateMenu(navBarMenu));
-  };
+  }, [dispatch]);
 
   const handleSportMenuClick = (sport: string) => {
     dispatch(updateSport(sport));
   };
 
-  const menus = [
-    {
-      title: "Home",
-      link: "home",
-      isActive: true,
-    },
-    {
-      title: "Standings",
-      link: "standings",
-      isActive: false,
-    },
-    {
-      title: "Fixtures & Results",
-      link: "matches",
-      isActive: false,
-    },
-    {
-      title: "Teams",
-      link: "teams",
-      isActive: false,
-    },
-    {
-      title: "Stats",
-      link: "stats",
-      isActive: false,
-    },
-    {
-      title: "Players",
-      link: "players",
-      isActive: false,
-    },
-    {
-      title: "Fantasy Coupe",
-      link: "fantasy",
-      isActive: false,
-    },
-    // {
-    //   title: "Table Predictor",
-    //   link: "table-predictor",
-    //   isActive: false,
-    // },
-  ];
-
-  const sports = [
-    {
-      title: "Football",
-      link: SportsType.FOOTBALL,
-      icon: "/assets/icons/football-icon.svg",
-      isActive: true,
-    },
-    {
-      title: "Basketball",
-      link: SportsType.BASKETBALL,
-      icon: "/assets/icons/basketball-icon.svg",
-      isActive: false,
-    },
-    {
-      title: "Volleyball",
-      link: SportsType.VOLLEYBALL,
-      icon: "/assets/icons/volleyball-icon.svg",
-      isActive: false,
-    },
-  ];
-
   const handleLogout = useCallback(() => {
     dispatch(appApi.util.resetApiState());
     dispatch(logoutUser());
-  }, []);
+  }, [dispatch]);
 
   // const {data: currentSessionData} = useGetCurrentSessionQuery();
 
@@ -113,24 +80,25 @@ const AuthNavBar = () => {
       .split("/")
       .filter((element) => element !== "");
     const pathTitle = pathName[0];
-    const navBarMenuTitle = menus.find(
+    const navBarMenuIndex = menus.findIndex(
       (navBarmenu) => navBarmenu.link === pathTitle
-    )?.title;
+    );
 
-    if (navBarMenuTitle && navBarMenuTitle !== activeNavBarMenu) {
-      handleNavBarMenuClick(
-        menus.findIndex((navBarmenu) => navBarmenu.title === navBarMenuTitle)
-      );
+    if (navBarMenuIndex !== -1 && navBarMenuIndex !== activeNavBarMenu.menu) {
+      handleNavBarMenuClick(navBarMenuIndex);
     }
-  }, [location.pathname, menus, activeNavBarMenu, dispatch]);
+  }, [location.pathname, activeNavBarMenu.menu, handleNavBarMenuClick]);
 
   return (
-    <div className=" flex flex-col w-full justify-between items-center bg-white shadow-md z-20 top-0 left-0 fixed">
+    <nav aria-label="Main" className=" flex flex-col w-full justify-between items-center bg-white shadow-md z-20 top-0 left-0 fixed">
       <div className="w-full  flex justify-center items-center border-b py-1 px-4 border-b-[#E0E1E3]">
         <div className="w-full max-w-[90rem] flex items-center">
           <div className="flex text-[0.875rem] gap-4 h-full w-full md:w-fit  whitespace-nowrap">
             {sports.map(({ title, link, icon }, index) => (
-              <div
+              <button
+                type="button"
+                aria-pressed={sport === link}
+                aria-label={`Show ${title}`}
                 className={`w-full h-full cursor-pointer ${
                   sport === link
                     ? "border-b-2 border-b-custom-primary-1 text-custom-primary-1 font-semibold"
@@ -145,7 +113,7 @@ const AuthNavBar = () => {
                   <img src={icon} alt="Logo" className="w-fit h-[0.9375rem]" />
                   {title}
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -170,6 +138,7 @@ const AuthNavBar = () => {
                   ? "border-b-2 border-b-custom-primary-1 text-custom-primary-1 font-semibold"
                   : ""
               }`}
+              aria-current={location.pathname.split("/")[1] === link ? "page" : undefined}
               to={`/${link}`}
               key={index}
             >
@@ -296,7 +265,7 @@ const AuthNavBar = () => {
           </Dropdown>
         </div>
       </div>
-    </div>
+    </nav>
   );
 };
 

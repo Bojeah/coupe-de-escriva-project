@@ -1,4 +1,4 @@
-import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { PostProps } from './interfaces/post.interfaces';
@@ -37,13 +37,13 @@ export class PostsService {
         ? new Types.ObjectId(seasonId)
         : undefined;
 
-        if (!seasonObjectId) {
-          return
-        }
+    if (!seasonObjectId) {
+      return;
+    }
 
     // Query posts for the given seasonId
     return await this.postModel
-      .find({ season: seasonObjectId }) 
+      .find({ season: seasonObjectId })
       .sort({ createdAt: -1 })
       .exec();
   }
@@ -54,9 +54,9 @@ export class PostsService {
         ? new Types.ObjectId(seasonId)
         : undefined;
 
-        if (!seasonObjectId) {
-          return
-        }
+    if (!seasonObjectId) {
+      return;
+    }
 
     // Query posts for the given seasonId
     return await this.postModel

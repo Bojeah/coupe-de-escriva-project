@@ -127,16 +127,18 @@ html {
   scroll-behavior: smooth;
 }
 
-
-button, a {
-  @apply cursor-pointer transition-all duration-200;
-
-  /* Focus styles */
-  
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
-button:focus, a:focus {
-  @apply outline-none; 
+button, a, input, select, textarea {
+  @apply cursor-pointer transition-all duration-200;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  @apply outline outline-2 outline-offset-2 outline-custom-primary-1;
 }
 
 

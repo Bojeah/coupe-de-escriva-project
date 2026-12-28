@@ -9,7 +9,9 @@ describe('FixtureResultsController', () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [FixtureResultsController],
       providers: [FixtureResultsService],
-    }).compile();
+    })
+      .useMocker(() => ({}))
+      .compile();
 
     controller = module.get<FixtureResultsController>(FixtureResultsController);
   });

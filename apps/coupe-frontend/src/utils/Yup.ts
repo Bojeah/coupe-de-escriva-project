@@ -16,7 +16,7 @@ export const UserSignupSchema = Yup.object().shape({
   cpassword: Yup.string()
     .required("Please confirm your password")
     .min(5, "Password should be at least 5 characters long")
-    // @ts-ignore
+    // @ts-expect-error null is accepted by Yup's schema at runtime
     .oneOf([Yup.ref("password"), null], "Passwords must match"),
 });
 

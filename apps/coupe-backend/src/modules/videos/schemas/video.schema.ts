@@ -1,4 +1,4 @@
-import { HydratedDocument, Types } from 'mongoose';
+import { HydratedDocument } from 'mongoose';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { customTimestampPlugin } from '@/utils/custom-timestamp.plugin';
 import { VideoProps } from '../interfaces/video.interfaces';

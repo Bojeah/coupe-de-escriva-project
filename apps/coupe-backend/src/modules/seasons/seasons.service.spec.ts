@@ -1,15 +1,17 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { TeamsService } from './seasons.service';
+import { SeasonsService } from './seasons.service';
 
-describe('TeamsService', () => {
-  let service: TeamsService;
+describe('SeasonsService', () => {
+  let service: SeasonsService;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [TeamsService],
-    }).compile();
+      providers: [SeasonsService],
+    })
+      .useMocker(() => ({}))
+      .compile();
 
-    service = module.get<TeamsService>(TeamsService);
+    service = module.get<SeasonsService>(SeasonsService);
   });
 
   it('should be defined', () => {

@@ -13,26 +13,28 @@ import PageLoader from "../../components/PageLoader";
 import { Role, UserStateProps } from "../../store/interfaces/user.interface";
 import AddMatchModal from "../../components/AddMatchModal";
 import { Link } from "react-router-dom";
+import EmptyState from "../../components/ui/EmptyState";
+import RequestError from "../../components/ui/RequestError";
 
 const MatchesPage = () => {
   const [selectedType, setSelectedType] = useState("mens");
   const [selectedGameWeek, setSelectedGameWeek] = useState(GameWeek.GameWeek1);
 
-  const activeSportMenu: any = useSelector<RootState>((state) => state.sport);
+  const activeSportMenu = useSelector((state: RootState) => state.sport);
 
   const userSlice = useSelector<RootState, UserStateProps>(
     (state) => state.user
   );
 
-  const { data: seasonsData } = useGetSeasonsQuery();
+  const { data: seasonsData, isError: seasonsError, refetch: refetchSeasons } = useGetSeasonsQuery();
   const defaultSeason = seasonsData?.find(
-    (season: any) => season.currentSeason
+    (season) => season.currentSeason
   );
 
   const [selectedSeason, setSelectedSeason] = useState(defaultSeason);
   const [openAddFixtureModal, setOpenAddFixtureModal] = useState(false);
 
-  const { data: fixtureResultsData, isLoading: isLoadingfixtureResults } =
+  const { data: fixtureResultsData, isLoading: isLoadingfixtureResults, isError: fixturesError, refetch: refetchFixtures } =
     useGetFixtureResultsBySeasonDivisionSportQuery(
       {
         seasonId: selectedSeason?._id,
@@ -44,11 +46,11 @@ const MatchesPage = () => {
       }
     );
 
-  const handleSeasonChange = (season: any) => {
+  const handleSeasonChange = (season: NonNullable<typeof selectedSeason>) => {
     setSelectedSeason(season);
   };
 
-  const handleTypeChange = (type: any) => {
+  const handleTypeChange = (type: string) => {
     setSelectedType(type);
   };
 
@@ -59,6 +61,10 @@ const MatchesPage = () => {
   const handleGameweekChange = (gameweek: GameWeek) => {
     setSelectedGameWeek(gameweek);
   };
+
+  const selectedFixtures = (fixtureResultsData ?? []).filter(
+    (fixture) => fixture.fixtures.gameweek === selectedGameWeek
+  );
 
   function getISOWeek(date: Date) {
     const d = new Date(date);
@@ -98,16 +104,21 @@ const MatchesPage = () => {
           pageUrl={window.location.href}
         />
         {isLoadingfixtureResults ? (
-          <PageLoader />
+          <PageLoader label="Loading fixtures and results..." />
+        ) : seasonsError || fixturesError ? (
+          <RequestError onRetry={() => {
+            if (seasonsError) void refetchSeasons();
+            if (fixturesError) void refetchFixtures();
+          }} />
         ) : (
           <>
             <div className="flex flex-col gap-12">
-              <div className="text-3xl md:text-4xl font-bold">
+              <h1 className="text-3xl md:text-4xl font-bold">
                 Fixtures & Results
-              </div>
+              </h1>
               <div className="flex flex-col md:flex-row md:gap-12 gap-4">
-                <div className="flex flex-col gap-2">
-                  <p className="font-medium text-base md:text-lg">Season</p>
+                <div className="flex flex-col gap-2" role="group" aria-labelledby="matches-season-label">
+                  <p id="matches-season-label" className="font-medium text-base md:text-lg">Season</p>
                   <div className="border-2 w-[15.25rem] border-[#D9D9D9] rounded-[0.5rem]">
                     <Dropdown
                       color=""
@@ -120,9 +131,9 @@ const MatchesPage = () => {
                       placement="bottom"
                       arrowIcon={false}
                     >
-                      {seasonsData?.map((season: any) => (
+                      {seasonsData?.map((season) => (
                         <DropdownItem
-                          key={season.id}
+                          key={season._id}
                           onClick={() => handleSeasonChange(season)}
                         >
                           {season.season}
@@ -132,8 +143,8 @@ const MatchesPage = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-2">
-                  <p className="font-medium text-base md:text-lg">Gameweek</p>
+                <div className="flex flex-col gap-2" role="group" aria-labelledby="matches-gameweek-label">
+                  <p id="matches-gameweek-label" className="font-medium text-base md:text-lg">Gameweek</p>
                   <div className="border-2 w-[15.25rem] border-[#D9D9D9] rounded-[0.5rem]">
                     <Dropdown
                       color=""
@@ -157,8 +168,8 @@ const MatchesPage = () => {
                     </Dropdown>
                   </div>
                 </div>
-                <div className="flex flex-col gap-2">
-                  <p className="font-medium text-base md:text-lg">Type</p>
+                <div className="flex flex-col gap-2" role="group" aria-labelledby="matches-type-label">
+                  <p id="matches-type-label" className="font-medium text-base md:text-lg">Type</p>
                   <div className="border-2 w-[15.25rem] border-[#D9D9D9] rounded-[0.5rem]">
                     <Dropdown
                       color=""
@@ -192,14 +203,13 @@ const MatchesPage = () => {
                 </button>
               )}
 
+              {selectedFixtures.length === 0 ? (
+                <EmptyState title="No fixtures for this gameweek" description="Choose another gameweek or check back later." />
+              ) : (
               <div className="flex flex-col gap-4">
-                {fixtureResultsData &&
-                  fixtureResultsData?.map((fixture: any, index: number) => (
-                    <>
-                      {fixture.fixtures.gameweek === selectedGameWeek && (
-                        <Link to={`/matches/${fixture._id}`}>
+                {selectedFixtures.map((fixture) => (
+                        <Link key={fixture._id} to={`/matches/${fixture._id}`}>
                           <div
-                            key={index}
                             className="border flex p-4 justify-center items-center flex-col gap-4 border-[#D9D9D9] rounded-xl hover:border-2 hover:shadow-md w-full"
                           >
                             <div className="flex gap-4">
@@ -252,10 +262,9 @@ const MatchesPage = () => {
                             </div>
                           </div>
                         </Link>
-                      )}
-                    </>
                   ))}
               </div>
+              )}
             </div>
             <AddMatchModal
               openModal={openAddFixtureModal}

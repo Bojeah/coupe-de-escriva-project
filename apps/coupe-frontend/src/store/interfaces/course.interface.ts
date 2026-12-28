@@ -4,7 +4,7 @@ export enum CourseType {
   }
 
 export interface CourseProps {
-    _id?: any;
+    _id?: string;
     courseCode: string;
     courseTitle: string;
     description: string;

@@ -14,11 +14,11 @@ const HomeFixtures = () => {
   const [selectedType, setSelectedType] = useState("mens");
   const [selectedGameWeek, setSelectedGameWeek] = useState(GameWeek.GameWeek1);
 
-  const activeSportMenu: any = useSelector<RootState>((state) => state.sport);
+  const activeSportMenu = useSelector((state: RootState) => state.sport);
 
   const { data: seasonsData } = useGetSeasonsQuery();
   const defaultSeason = seasonsData?.find(
-    (season: any) => season.currentSeason
+    (season) => season.currentSeason
   );
 
   const { data: fixtureResultsData } =
@@ -33,7 +33,7 @@ const HomeFixtures = () => {
       }
     );
 
-  const handleTypeChange = (type: any) => {
+  const handleTypeChange = (type: string) => {
     setSelectedType(type);
   };
 
@@ -106,7 +106,7 @@ const HomeFixtures = () => {
 
       <div className="flex lg:flex-row w-full flex-col gap-6 lg:gap-[7rem]">
         {fixtureResultsData &&
-          fixtureResultsData?.map((fixture: any, index: number) => (
+          fixtureResultsData?.map((fixture, index) => (
             <>
               {fixture.fixtures.gameweek === selectedGameWeek && (
                 <Link to={`/matches/${fixture._id}`} className="w-full">

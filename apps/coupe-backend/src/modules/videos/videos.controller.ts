@@ -1,10 +1,7 @@
 import {
   Controller,
-  Post,
-  Body,
   Get,
   Param,
-  Put,
   Delete,
   Res,
   ParseIntPipe,
@@ -15,9 +12,10 @@ import { VideosService } from './videos.service';
 import { VideoProps } from './interfaces/video.interfaces';
 import { Response } from 'express';
 import { ApiTags } from '@nestjs/swagger';
-import { VerifyLogin } from '@/middleware/authorization/verifylogin.strategy';
 import { Role } from '../users/interfaces/user.interfaces';
 import { Roles } from '@/middleware/authorization/roles.decorator';
+import { VerifyLogin } from '@/middleware/authorization/verifylogin.strategy';
+import { RolesGuard } from '@/middleware/authorization/guards/roles.guard';
 
 @ApiTags('videos')
 @Controller('videos')
@@ -66,7 +64,7 @@ export class VideosController {
     }
   }
 
-  // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Delete(':id')
   async delete(

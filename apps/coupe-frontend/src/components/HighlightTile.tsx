@@ -2,6 +2,7 @@ import { FaPlay } from "react-icons/fa";
 import YoutubeModal from "./YoutubeModal";
 import { useState } from "react";
 import { formatDateWithoutTime } from "../utils/constants";
+import { VideoDetails } from "../utils/constants";
 
 const YoutubeTile = ({
   useType,
@@ -9,13 +10,13 @@ const YoutubeTile = ({
   title,
   publishedAt,
   duration,
-}: any) => {
+}: VideoDetails & { useType: string }) => {
   const thumbnailUrl = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
 
   // Format duration from ISO 8601 duration format to mm:ss
-  const formatDuration = (isoDuration: any) => {
+  const formatDuration = (isoDuration: string) => {
     const durationRegex = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/;
-    const [, , minutes, seconds]: any = durationRegex.exec(isoDuration);
+    const [, , minutes, seconds] = durationRegex.exec(isoDuration) ?? [];
     const formattedMinutes = minutes ? parseInt(minutes) : 0;
     const formattedSeconds = seconds ? parseInt(seconds) : 0;
     return `${formattedMinutes}:${formattedSeconds.toString().padStart(2, "0")}`;
@@ -31,8 +32,10 @@ const YoutubeTile = ({
 
   return (
     <>
-      <div
-        className="youtube-tile cursor-pointer flex flex-col gap-3"
+      <button
+        type="button"
+        aria-label={`Play video: ${title}`}
+        className="youtube-tile flex w-full flex-col gap-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-custom-primary-1"
         onClick={handleYoutube}
       >
         <div className="relative overflow-hidden rounded-2xl">
@@ -54,11 +57,12 @@ const YoutubeTile = ({
           <p className="text-sm font-medium">{title}</p>
           <p className="text-sm">{formatDateWithoutTime(publishedAt)}</p>
         </div>
-      </div>
+      </button>
       <YoutubeModal
         openModal={openYoutubeModal}
         setOpenModal={setOpenYoutubeModal}
         videoId={videoId}
+        title={title}
       />
     </>
   );

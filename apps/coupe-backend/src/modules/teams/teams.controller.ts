@@ -16,16 +16,17 @@ import { CreateTeamsDto } from './dto/create-team.dto';
 import { TeamsProps } from './interfaces/team.interfaces';
 import { UpdateTeamsDto } from './dto/update-team.dto';
 import { ApiTags } from '@nestjs/swagger';
-import { VerifyLogin } from '@/middleware/authorization/verifylogin.strategy';
 import { Role } from '../users/interfaces/user.interfaces';
 import { Roles } from '@/middleware/authorization/roles.decorator';
+import { VerifyLogin } from '@/middleware/authorization/verifylogin.strategy';
+import { RolesGuard } from '@/middleware/authorization/guards/roles.guard';
 
 @ApiTags('teams')
 @Controller('teams')
 export class TeamsController {
   constructor(private readonly teamsService: TeamsService) {}
 
-  // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Post()
   async create(
@@ -69,7 +70,7 @@ export class TeamsController {
     }
   }
 
-  // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Put(':id')
   async update(
@@ -87,7 +88,7 @@ export class TeamsController {
     }
   }
 
-  // @UseGuards(VerifyLogin)
+  @UseGuards(VerifyLogin, RolesGuard)
   @Roles(Role.Admin)
   @Delete(':id')
   async delete(

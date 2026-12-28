@@ -114,7 +114,7 @@ export interface Fixture {
 
 // Define interface for fixture result properties
 export interface FixtureResultProps {
-  _id?: any,
+  _id?: any;
   sport: string;
   division: string;
   season: any;

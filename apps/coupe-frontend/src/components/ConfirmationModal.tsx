@@ -1,15 +1,17 @@
-import { Modal } from "flowbite-react";
 import { useCallback, useState } from "react";
 import ButtonSpinner from "./ButtonSpinner";
 import AddItemSuccessModal from "./AddItemSuccessModal";
 import AddItemErrorModal from "./AddItemErrorModal";
+import Dialog from "./ui/Dialog";
 
 interface ConfirmationModalProps {
   openModal: boolean;
-  setOpenModal: any;
-  confirmationFunction?: any;
-  isLoading?: any;
+  setOpenModal: (open: boolean) => void;
+  confirmationFunction: () => Promise<{ data?: unknown; error?: unknown }>;
+  isLoading?: boolean;
   message: string;
+  actionLabel: string;
+  successMessage: string;
 }
 
 const ConfirmationModal = ({
@@ -18,6 +20,8 @@ const ConfirmationModal = ({
   confirmationFunction,
   isLoading,
   message,
+  actionLabel,
+  successMessage,
 }: ConfirmationModalProps) => {
   const [isConfirmationLoading, setIsConfirmationLoading] = useState(false);
   const [openStatusModal, setOpenStatusModal] = useState(false);
@@ -39,6 +43,7 @@ const ConfirmationModal = ({
         }
       } catch (error) {
         console.error(error);
+        setOpenStatussModal(true);
       } finally {
         setIsConfirmationLoading(false);
       }
@@ -46,7 +51,6 @@ const ConfirmationModal = ({
     [
       confirmationFunction,
       setIsConfirmationLoading,
-      setOpenModal,
       setOpenStatusModal,
       setOpenStatussModal,
     ]
@@ -54,28 +58,27 @@ const ConfirmationModal = ({
 
   return (
     <>
-      <Modal
+      <Dialog
         dismissible
         size={"lg"}
-        show={openModal}
+        open={openModal}
         onClose={() => setOpenModal(false)}
+        title="Confirm match action"
       >
-        <Modal.Header className="text-[#1C274C] text-[1.7rem] font-semibold flex justify-center items-center w-full">
-          Confirmation
-        </Modal.Header>
-
-        <Modal.Body className="overflow-y-visible flex flex-col justify-center w-full  bg-[#ffffff] gap-8 rounded-[1.1875rem] px-8 pb-8">
+        <div className="flex flex-col justify-center gap-8 px-8 pb-8 pt-6">
           <p className="font-semibold text-base text-black">{message}</p>
-        </Modal.Body>
+        </div>
 
-        <Modal.Footer className="flex justify-between w-full">
+        <div className="flex w-full justify-between gap-4 px-6 pb-6">
           <button
+            type="button"
             className={`font-semibold rounded-[0.5125rem] text-custom-primary-1 w-60 h-[2.5rem] px-4 justify-center items-center self-end hover:bg-white hover:border border-3 hover:border-custom-primary-1 hover:text-custom-primary-1`}
             onClick={() => setOpenModal(false)}
           >
             Cancel
           </button>
           <button
+            type="button"
             className={`${
               isLoading || isConfirmationLoading ? "bg-white" : "bg-custom-primary-1"
             }  ${
@@ -84,22 +87,22 @@ const ConfirmationModal = ({
             disabled={isLoading || isConfirmationLoading}
             onClick={handleConfirmationFunction}
           >
-            {isLoading || isConfirmationLoading ? <ButtonSpinner /> : "Confirm"}
+            {isLoading || isConfirmationLoading ? <ButtonSpinner /> : actionLabel}
           </button>
-        </Modal.Footer>
+        </div>
 
         <AddItemSuccessModal
           openModal={openStatusModal}
           setOpenModal={setOpenStatusModal}
           setOpenParentModal={setOpenModal}
-          message={"You have successfully performed this operation."}
+          message={successMessage}
         />
         <AddItemErrorModal
           openModal={openStatussModal}
           setOpenModal={setOpenStatussModal}
           message={"An error occurred while performing this operation"}
         />
-      </Modal>
+      </Dialog>
     </>
   );
 };

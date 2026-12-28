@@ -1,0 +1,6146 @@
+[
+  {
+    "_id": {
+      "$oid": "65000000000000000000001a"
+    },
+    "firstname": "Amara",
+    "lastname": "Bello",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Goalkeeper",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "650000000000000000000002"
+    },
+    "stats": {
+      "goals": 4,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 2,
+      "shotsOnTarget": 1,
+      "fouls": 1,
+      "offsides": 0,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000001b"
+    },
+    "firstname": "Chidi",
+    "lastname": "Chukwu",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Defender",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000002"
+    },
+    "stats": {
+      "goals": 0,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 3,
+      "shotsOnTarget": 2,
+      "fouls": 2,
+      "offsides": 1,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000001c"
+    },
+    "firstname": "Dara",
+    "lastname": "Danjuma",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Midfielder",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000002"
+    },
+    "stats": {
+      "goals": 1,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 4,
+      "shotsOnTarget": 3,
+      "fouls": 3,
+      "offsides": 0,
+      "corners": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000001d"
+    },
+    "firstname": "Efe",
+    "lastname": "Eze",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000002"
+    },
+    "stats": {
+      "goals": 2,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 5,
+      "shotsOnTarget": 4,
+      "fouls": 1,
+      "offsides": 1,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000001e"
+    },
+    "firstname": "Ife",
+    "lastname": "Okafor",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Defender",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000002"
+    },
+    "stats": {
+      "goals": 3,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 6,
+      "shotsOnTarget": 1,
+      "fouls": 2,
+      "offsides": 0,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000001f"
+    },
+    "firstname": "Kene",
+    "lastname": "Soyinka",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Midfielder",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000002"
+    },
+    "stats": {
+      "goals": 4,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 7,
+      "shotsOnTarget": 2,
+      "fouls": 3,
+      "offsides": 1,
+      "corners": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000020"
+    },
+    "firstname": "Nneka",
+    "lastname": "Yakubu",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000002"
+    },
+    "stats": {
+      "goals": 0,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 8,
+      "shotsOnTarget": 3,
+      "fouls": 1,
+      "offsides": 0,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000021"
+    },
+    "firstname": "Tomi",
+    "lastname": "Adebayo",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Goalkeeper",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000002"
+    },
+    "stats": {
+      "goals": 1,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 9,
+      "shotsOnTarget": 4,
+      "fouls": 2,
+      "offsides": 1,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000022"
+    },
+    "firstname": "Amara",
+    "lastname": "Soyinka",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Goalkeeper",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "650000000000000000000003"
+    },
+    "stats": {
+      "goals": 1,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 2,
+      "shotsOnTarget": 1,
+      "fouls": 1,
+      "offsides": 0,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000023"
+    },
+    "firstname": "Chidi",
+    "lastname": "Yakubu",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Defender",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000003"
+    },
+    "stats": {
+      "goals": 2,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 3,
+      "shotsOnTarget": 2,
+      "fouls": 2,
+      "offsides": 1,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000024"
+    },
+    "firstname": "Dara",
+    "lastname": "Adebayo",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Midfielder",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000003"
+    },
+    "stats": {
+      "goals": 3,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 4,
+      "shotsOnTarget": 3,
+      "fouls": 3,
+      "offsides": 0,
+      "corners": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000025"
+    },
+    "firstname": "Efe",
+    "lastname": "Bello",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000003"
+    },
+    "stats": {
+      "goals": 4,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 5,
+      "shotsOnTarget": 4,
+      "fouls": 1,
+      "offsides": 1,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000026"
+    },
+    "firstname": "Ife",
+    "lastname": "Chukwu",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Defender",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000003"
+    },
+    "stats": {
+      "goals": 0,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 6,
+      "shotsOnTarget": 1,
+      "fouls": 2,
+      "offsides": 0,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000027"
+    },
+    "firstname": "Kene",
+    "lastname": "Danjuma",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Midfielder",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000003"
+    },
+    "stats": {
+      "goals": 1,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 7,
+      "shotsOnTarget": 2,
+      "fouls": 3,
+      "offsides": 1,
+      "corners": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000028"
+    },
+    "firstname": "Nneka",
+    "lastname": "Eze",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000003"
+    },
+    "stats": {
+      "goals": 2,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 8,
+      "shotsOnTarget": 3,
+      "fouls": 1,
+      "offsides": 0,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000029"
+    },
+    "firstname": "Tomi",
+    "lastname": "Okafor",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Goalkeeper",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000003"
+    },
+    "stats": {
+      "goals": 3,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 9,
+      "shotsOnTarget": 4,
+      "fouls": 2,
+      "offsides": 1,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000002a"
+    },
+    "firstname": "Amara",
+    "lastname": "Okafor",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Goalkeeper",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "650000000000000000000004"
+    },
+    "stats": {
+      "goals": 0,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 2,
+      "shotsOnTarget": 1,
+      "fouls": 1,
+      "offsides": 0,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000002b"
+    },
+    "firstname": "Chidi",
+    "lastname": "Soyinka",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Defender",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000004"
+    },
+    "stats": {
+      "goals": 1,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 3,
+      "shotsOnTarget": 2,
+      "fouls": 2,
+      "offsides": 1,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000002c"
+    },
+    "firstname": "Dara",
+    "lastname": "Yakubu",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Midfielder",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000004"
+    },
+    "stats": {
+      "goals": 2,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 4,
+      "shotsOnTarget": 3,
+      "fouls": 3,
+      "offsides": 0,
+      "corners": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000002d"
+    },
+    "firstname": "Efe",
+    "lastname": "Adebayo",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000004"
+    },
+    "stats": {
+      "goals": 3,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 5,
+      "shotsOnTarget": 4,
+      "fouls": 1,
+      "offsides": 1,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000002e"
+    },
+    "firstname": "Ife",
+    "lastname": "Bello",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Defender",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000004"
+    },
+    "stats": {
+      "goals": 4,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 6,
+      "shotsOnTarget": 1,
+      "fouls": 2,
+      "offsides": 0,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000002f"
+    },
+    "firstname": "Kene",
+    "lastname": "Chukwu",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Midfielder",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000004"
+    },
+    "stats": {
+      "goals": 0,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 7,
+      "shotsOnTarget": 2,
+      "fouls": 3,
+      "offsides": 1,
+      "corners": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000030"
+    },
+    "firstname": "Nneka",
+    "lastname": "Danjuma",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000004"
+    },
+    "stats": {
+      "goals": 1,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 8,
+      "shotsOnTarget": 3,
+      "fouls": 1,
+      "offsides": 0,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000031"
+    },
+    "firstname": "Tomi",
+    "lastname": "Eze",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Goalkeeper",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000004"
+    },
+    "stats": {
+      "goals": 2,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 9,
+      "shotsOnTarget": 4,
+      "fouls": 2,
+      "offsides": 1,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000032"
+    },
+    "firstname": "Amara",
+    "lastname": "Danjuma",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Goalkeeper",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "650000000000000000000005"
+    },
+    "stats": {
+      "goals": 1,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 2,
+      "shotsOnTarget": 1,
+      "fouls": 1,
+      "offsides": 0,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000033"
+    },
+    "firstname": "Chidi",
+    "lastname": "Eze",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Defender",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000005"
+    },
+    "stats": {
+      "goals": 2,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 3,
+      "shotsOnTarget": 2,
+      "fouls": 2,
+      "offsides": 1,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000034"
+    },
+    "firstname": "Dara",
+    "lastname": "Okafor",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Midfielder",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000005"
+    },
+    "stats": {
+      "goals": 3,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 4,
+      "shotsOnTarget": 3,
+      "fouls": 3,
+      "offsides": 0,
+      "corners": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000035"
+    },
+    "firstname": "Efe",
+    "lastname": "Soyinka",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000005"
+    },
+    "stats": {
+      "goals": 4,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 5,
+      "shotsOnTarget": 4,
+      "fouls": 1,
+      "offsides": 1,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000036"
+    },
+    "firstname": "Ife",
+    "lastname": "Yakubu",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Defender",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000005"
+    },
+    "stats": {
+      "goals": 0,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 6,
+      "shotsOnTarget": 1,
+      "fouls": 2,
+      "offsides": 0,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000037"
+    },
+    "firstname": "Kene",
+    "lastname": "Adebayo",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Midfielder",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000005"
+    },
+    "stats": {
+      "goals": 1,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 7,
+      "shotsOnTarget": 2,
+      "fouls": 3,
+      "offsides": 1,
+      "corners": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000038"
+    },
+    "firstname": "Nneka",
+    "lastname": "Bello",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000005"
+    },
+    "stats": {
+      "goals": 2,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 8,
+      "shotsOnTarget": 3,
+      "fouls": 1,
+      "offsides": 0,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000039"
+    },
+    "firstname": "Tomi",
+    "lastname": "Chukwu",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Goalkeeper",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000005"
+    },
+    "stats": {
+      "goals": 3,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 9,
+      "shotsOnTarget": 4,
+      "fouls": 2,
+      "offsides": 1,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000003a"
+    },
+    "firstname": "Amara",
+    "lastname": "Bello",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Goalkeeper",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "650000000000000000000006"
+    },
+    "stats": {
+      "goals": 4,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 2,
+      "shotsOnTarget": 1,
+      "fouls": 1,
+      "offsides": 0,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000003b"
+    },
+    "firstname": "Chidi",
+    "lastname": "Chukwu",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Defender",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000006"
+    },
+    "stats": {
+      "goals": 0,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 3,
+      "shotsOnTarget": 2,
+      "fouls": 2,
+      "offsides": 1,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000003c"
+    },
+    "firstname": "Dara",
+    "lastname": "Danjuma",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Midfielder",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000006"
+    },
+    "stats": {
+      "goals": 1,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 4,
+      "shotsOnTarget": 3,
+      "fouls": 3,
+      "offsides": 0,
+      "corners": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000003d"
+    },
+    "firstname": "Efe",
+    "lastname": "Eze",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000006"
+    },
+    "stats": {
+      "goals": 2,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 5,
+      "shotsOnTarget": 4,
+      "fouls": 1,
+      "offsides": 1,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000003e"
+    },
+    "firstname": "Ife",
+    "lastname": "Okafor",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Defender",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000006"
+    },
+    "stats": {
+      "goals": 3,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 6,
+      "shotsOnTarget": 1,
+      "fouls": 2,
+      "offsides": 0,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000003f"
+    },
+    "firstname": "Kene",
+    "lastname": "Soyinka",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Midfielder",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000006"
+    },
+    "stats": {
+      "goals": 4,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 7,
+      "shotsOnTarget": 2,
+      "fouls": 3,
+      "offsides": 1,
+      "corners": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000040"
+    },
+    "firstname": "Nneka",
+    "lastname": "Yakubu",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000006"
+    },
+    "stats": {
+      "goals": 0,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 8,
+      "shotsOnTarget": 3,
+      "fouls": 1,
+      "offsides": 0,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000041"
+    },
+    "firstname": "Tomi",
+    "lastname": "Adebayo",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Goalkeeper",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000006"
+    },
+    "stats": {
+      "goals": 1,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 9,
+      "shotsOnTarget": 4,
+      "fouls": 2,
+      "offsides": 1,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000042"
+    },
+    "firstname": "Amara",
+    "lastname": "Soyinka",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Goalkeeper",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "650000000000000000000007"
+    },
+    "stats": {
+      "goals": 1,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 2,
+      "shotsOnTarget": 1,
+      "fouls": 1,
+      "offsides": 0,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000043"
+    },
+    "firstname": "Chidi",
+    "lastname": "Yakubu",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Defender",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000007"
+    },
+    "stats": {
+      "goals": 2,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 3,
+      "shotsOnTarget": 2,
+      "fouls": 2,
+      "offsides": 1,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000044"
+    },
+    "firstname": "Dara",
+    "lastname": "Adebayo",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Midfielder",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000007"
+    },
+    "stats": {
+      "goals": 3,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 4,
+      "shotsOnTarget": 3,
+      "fouls": 3,
+      "offsides": 0,
+      "corners": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000045"
+    },
+    "firstname": "Efe",
+    "lastname": "Bello",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000007"
+    },
+    "stats": {
+      "goals": 4,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 5,
+      "shotsOnTarget": 4,
+      "fouls": 1,
+      "offsides": 1,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000046"
+    },
+    "firstname": "Ife",
+    "lastname": "Chukwu",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Defender",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000007"
+    },
+    "stats": {
+      "goals": 0,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 6,
+      "shotsOnTarget": 1,
+      "fouls": 2,
+      "offsides": 0,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000047"
+    },
+    "firstname": "Kene",
+    "lastname": "Danjuma",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Midfielder",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000007"
+    },
+    "stats": {
+      "goals": 1,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 7,
+      "shotsOnTarget": 2,
+      "fouls": 3,
+      "offsides": 1,
+      "corners": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000048"
+    },
+    "firstname": "Nneka",
+    "lastname": "Eze",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000007"
+    },
+    "stats": {
+      "goals": 2,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 8,
+      "shotsOnTarget": 3,
+      "fouls": 1,
+      "offsides": 0,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000049"
+    },
+    "firstname": "Tomi",
+    "lastname": "Okafor",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Goalkeeper",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000007"
+    },
+    "stats": {
+      "goals": 3,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 9,
+      "shotsOnTarget": 4,
+      "fouls": 2,
+      "offsides": 1,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000004a"
+    },
+    "firstname": "Amara",
+    "lastname": "Okafor",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Goalkeeper",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "650000000000000000000008"
+    },
+    "stats": {
+      "goals": 0,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 2,
+      "shotsOnTarget": 1,
+      "fouls": 1,
+      "offsides": 0,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000004b"
+    },
+    "firstname": "Chidi",
+    "lastname": "Soyinka",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Defender",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000008"
+    },
+    "stats": {
+      "goals": 1,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 3,
+      "shotsOnTarget": 2,
+      "fouls": 2,
+      "offsides": 1,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000004c"
+    },
+    "firstname": "Dara",
+    "lastname": "Yakubu",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Midfielder",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000008"
+    },
+    "stats": {
+      "goals": 2,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 4,
+      "shotsOnTarget": 3,
+      "fouls": 3,
+      "offsides": 0,
+      "corners": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000004d"
+    },
+    "firstname": "Efe",
+    "lastname": "Adebayo",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000008"
+    },
+    "stats": {
+      "goals": 3,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 5,
+      "shotsOnTarget": 4,
+      "fouls": 1,
+      "offsides": 1,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000004e"
+    },
+    "firstname": "Ife",
+    "lastname": "Bello",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Defender",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000008"
+    },
+    "stats": {
+      "goals": 4,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 6,
+      "shotsOnTarget": 1,
+      "fouls": 2,
+      "offsides": 0,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000004f"
+    },
+    "firstname": "Kene",
+    "lastname": "Chukwu",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Midfielder",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000008"
+    },
+    "stats": {
+      "goals": 0,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 7,
+      "shotsOnTarget": 2,
+      "fouls": 3,
+      "offsides": 1,
+      "corners": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000050"
+    },
+    "firstname": "Nneka",
+    "lastname": "Danjuma",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000008"
+    },
+    "stats": {
+      "goals": 1,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 8,
+      "shotsOnTarget": 3,
+      "fouls": 1,
+      "offsides": 0,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000051"
+    },
+    "firstname": "Tomi",
+    "lastname": "Eze",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Goalkeeper",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000008"
+    },
+    "stats": {
+      "goals": 2,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 9,
+      "shotsOnTarget": 4,
+      "fouls": 2,
+      "offsides": 1,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000052"
+    },
+    "firstname": "Amara",
+    "lastname": "Danjuma",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Goalkeeper",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "650000000000000000000009"
+    },
+    "stats": {
+      "goals": 1,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 2,
+      "shotsOnTarget": 1,
+      "fouls": 1,
+      "offsides": 0,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000053"
+    },
+    "firstname": "Chidi",
+    "lastname": "Eze",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Defender",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000009"
+    },
+    "stats": {
+      "goals": 2,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 3,
+      "shotsOnTarget": 2,
+      "fouls": 2,
+      "offsides": 1,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000054"
+    },
+    "firstname": "Dara",
+    "lastname": "Okafor",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Midfielder",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000009"
+    },
+    "stats": {
+      "goals": 3,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 4,
+      "shotsOnTarget": 3,
+      "fouls": 3,
+      "offsides": 0,
+      "corners": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000055"
+    },
+    "firstname": "Efe",
+    "lastname": "Soyinka",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000009"
+    },
+    "stats": {
+      "goals": 4,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 5,
+      "shotsOnTarget": 4,
+      "fouls": 1,
+      "offsides": 1,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000056"
+    },
+    "firstname": "Ife",
+    "lastname": "Yakubu",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Defender",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000009"
+    },
+    "stats": {
+      "goals": 0,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 6,
+      "shotsOnTarget": 1,
+      "fouls": 2,
+      "offsides": 0,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000057"
+    },
+    "firstname": "Kene",
+    "lastname": "Adebayo",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Midfielder",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000009"
+    },
+    "stats": {
+      "goals": 1,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 7,
+      "shotsOnTarget": 2,
+      "fouls": 3,
+      "offsides": 1,
+      "corners": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000058"
+    },
+    "firstname": "Nneka",
+    "lastname": "Bello",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000009"
+    },
+    "stats": {
+      "goals": 2,
+      "assists": 0,
+      "yellowCards": 0,
+      "redCards": 0,
+      "shots": 8,
+      "shotsOnTarget": 3,
+      "fouls": 1,
+      "offsides": 0,
+      "corners": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000059"
+    },
+    "firstname": "Tomi",
+    "lastname": "Chukwu",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Goalkeeper",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000009"
+    },
+    "stats": {
+      "goals": 3,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0,
+      "shots": 9,
+      "shotsOnTarget": 4,
+      "fouls": 2,
+      "offsides": 1,
+      "corners": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000005a"
+    },
+    "firstname": "Amara",
+    "lastname": "Bello",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Point Guard",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "65000000000000000000000a"
+    },
+    "stats": {
+      "points": 6,
+      "rebounds": 1,
+      "assists": 0,
+      "blocks": 0,
+      "steals": 0,
+      "turnovers": 0,
+      "fieldGoalsMade": 2,
+      "fieldGoalsAttempted": 4,
+      "threePointersMade": 0,
+      "threePointersAttempted": 1,
+      "freeThrowsMade": 0,
+      "freeThrowsAttempted": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000005b"
+    },
+    "firstname": "Chidi",
+    "lastname": "Chukwu",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Shooting Guard",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000a"
+    },
+    "stats": {
+      "points": 9,
+      "rebounds": 2,
+      "assists": 1,
+      "blocks": 1,
+      "steals": 1,
+      "turnovers": 1,
+      "fieldGoalsMade": 3,
+      "fieldGoalsAttempted": 5,
+      "threePointersMade": 1,
+      "threePointersAttempted": 2,
+      "freeThrowsMade": 1,
+      "freeThrowsAttempted": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000005c"
+    },
+    "firstname": "Dara",
+    "lastname": "Danjuma",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Small Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000a"
+    },
+    "stats": {
+      "points": 12,
+      "rebounds": 3,
+      "assists": 2,
+      "blocks": 2,
+      "steals": 2,
+      "turnovers": 2,
+      "fieldGoalsMade": 4,
+      "fieldGoalsAttempted": 6,
+      "threePointersMade": 2,
+      "threePointersAttempted": 3,
+      "freeThrowsMade": 2,
+      "freeThrowsAttempted": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000005d"
+    },
+    "firstname": "Efe",
+    "lastname": "Eze",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Power Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000a"
+    },
+    "stats": {
+      "points": 15,
+      "rebounds": 4,
+      "assists": 3,
+      "blocks": 0,
+      "steals": 3,
+      "turnovers": 0,
+      "fieldGoalsMade": 5,
+      "fieldGoalsAttempted": 7,
+      "threePointersMade": 0,
+      "threePointersAttempted": 4,
+      "freeThrowsMade": 3,
+      "freeThrowsAttempted": 4
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000005e"
+    },
+    "firstname": "Ife",
+    "lastname": "Okafor",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Center",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000a"
+    },
+    "stats": {
+      "points": 18,
+      "rebounds": 5,
+      "assists": 4,
+      "blocks": 1,
+      "steals": 0,
+      "turnovers": 1,
+      "fieldGoalsMade": 6,
+      "fieldGoalsAttempted": 8,
+      "threePointersMade": 1,
+      "threePointersAttempted": 1,
+      "freeThrowsMade": 0,
+      "freeThrowsAttempted": 5
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000005f"
+    },
+    "firstname": "Kene",
+    "lastname": "Soyinka",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Point Guard",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000a"
+    },
+    "stats": {
+      "points": 21,
+      "rebounds": 6,
+      "assists": 5,
+      "blocks": 2,
+      "steals": 1,
+      "turnovers": 2,
+      "fieldGoalsMade": 2,
+      "fieldGoalsAttempted": 9,
+      "threePointersMade": 2,
+      "threePointersAttempted": 2,
+      "freeThrowsMade": 1,
+      "freeThrowsAttempted": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000060"
+    },
+    "firstname": "Nneka",
+    "lastname": "Yakubu",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Small Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000a"
+    },
+    "stats": {
+      "points": 24,
+      "rebounds": 7,
+      "assists": 0,
+      "blocks": 0,
+      "steals": 2,
+      "turnovers": 0,
+      "fieldGoalsMade": 3,
+      "fieldGoalsAttempted": 4,
+      "threePointersMade": 0,
+      "threePointersAttempted": 3,
+      "freeThrowsMade": 2,
+      "freeThrowsAttempted": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000061"
+    },
+    "firstname": "Tomi",
+    "lastname": "Adebayo",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Center",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000a"
+    },
+    "stats": {
+      "points": 27,
+      "rebounds": 1,
+      "assists": 1,
+      "blocks": 1,
+      "steals": 3,
+      "turnovers": 1,
+      "fieldGoalsMade": 4,
+      "fieldGoalsAttempted": 5,
+      "threePointersMade": 1,
+      "threePointersAttempted": 4,
+      "freeThrowsMade": 3,
+      "freeThrowsAttempted": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000062"
+    },
+    "firstname": "Amara",
+    "lastname": "Soyinka",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Point Guard",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "65000000000000000000000b"
+    },
+    "stats": {
+      "points": 6,
+      "rebounds": 1,
+      "assists": 0,
+      "blocks": 0,
+      "steals": 0,
+      "turnovers": 0,
+      "fieldGoalsMade": 2,
+      "fieldGoalsAttempted": 4,
+      "threePointersMade": 0,
+      "threePointersAttempted": 1,
+      "freeThrowsMade": 0,
+      "freeThrowsAttempted": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000063"
+    },
+    "firstname": "Chidi",
+    "lastname": "Yakubu",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Shooting Guard",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000b"
+    },
+    "stats": {
+      "points": 9,
+      "rebounds": 2,
+      "assists": 1,
+      "blocks": 1,
+      "steals": 1,
+      "turnovers": 1,
+      "fieldGoalsMade": 3,
+      "fieldGoalsAttempted": 5,
+      "threePointersMade": 1,
+      "threePointersAttempted": 2,
+      "freeThrowsMade": 1,
+      "freeThrowsAttempted": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000064"
+    },
+    "firstname": "Dara",
+    "lastname": "Adebayo",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Small Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000b"
+    },
+    "stats": {
+      "points": 12,
+      "rebounds": 3,
+      "assists": 2,
+      "blocks": 2,
+      "steals": 2,
+      "turnovers": 2,
+      "fieldGoalsMade": 4,
+      "fieldGoalsAttempted": 6,
+      "threePointersMade": 2,
+      "threePointersAttempted": 3,
+      "freeThrowsMade": 2,
+      "freeThrowsAttempted": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000065"
+    },
+    "firstname": "Efe",
+    "lastname": "Bello",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Power Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000b"
+    },
+    "stats": {
+      "points": 15,
+      "rebounds": 4,
+      "assists": 3,
+      "blocks": 0,
+      "steals": 3,
+      "turnovers": 0,
+      "fieldGoalsMade": 5,
+      "fieldGoalsAttempted": 7,
+      "threePointersMade": 0,
+      "threePointersAttempted": 4,
+      "freeThrowsMade": 3,
+      "freeThrowsAttempted": 4
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000066"
+    },
+    "firstname": "Ife",
+    "lastname": "Chukwu",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Center",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000b"
+    },
+    "stats": {
+      "points": 18,
+      "rebounds": 5,
+      "assists": 4,
+      "blocks": 1,
+      "steals": 0,
+      "turnovers": 1,
+      "fieldGoalsMade": 6,
+      "fieldGoalsAttempted": 8,
+      "threePointersMade": 1,
+      "threePointersAttempted": 1,
+      "freeThrowsMade": 0,
+      "freeThrowsAttempted": 5
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000067"
+    },
+    "firstname": "Kene",
+    "lastname": "Danjuma",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Point Guard",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000b"
+    },
+    "stats": {
+      "points": 21,
+      "rebounds": 6,
+      "assists": 5,
+      "blocks": 2,
+      "steals": 1,
+      "turnovers": 2,
+      "fieldGoalsMade": 2,
+      "fieldGoalsAttempted": 9,
+      "threePointersMade": 2,
+      "threePointersAttempted": 2,
+      "freeThrowsMade": 1,
+      "freeThrowsAttempted": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000068"
+    },
+    "firstname": "Nneka",
+    "lastname": "Eze",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Small Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000b"
+    },
+    "stats": {
+      "points": 24,
+      "rebounds": 7,
+      "assists": 0,
+      "blocks": 0,
+      "steals": 2,
+      "turnovers": 0,
+      "fieldGoalsMade": 3,
+      "fieldGoalsAttempted": 4,
+      "threePointersMade": 0,
+      "threePointersAttempted": 3,
+      "freeThrowsMade": 2,
+      "freeThrowsAttempted": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000069"
+    },
+    "firstname": "Tomi",
+    "lastname": "Okafor",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Center",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000b"
+    },
+    "stats": {
+      "points": 27,
+      "rebounds": 1,
+      "assists": 1,
+      "blocks": 1,
+      "steals": 3,
+      "turnovers": 1,
+      "fieldGoalsMade": 4,
+      "fieldGoalsAttempted": 5,
+      "threePointersMade": 1,
+      "threePointersAttempted": 4,
+      "freeThrowsMade": 3,
+      "freeThrowsAttempted": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000006a"
+    },
+    "firstname": "Amara",
+    "lastname": "Okafor",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Point Guard",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "65000000000000000000000c"
+    },
+    "stats": {
+      "points": 6,
+      "rebounds": 1,
+      "assists": 0,
+      "blocks": 0,
+      "steals": 0,
+      "turnovers": 0,
+      "fieldGoalsMade": 2,
+      "fieldGoalsAttempted": 4,
+      "threePointersMade": 0,
+      "threePointersAttempted": 1,
+      "freeThrowsMade": 0,
+      "freeThrowsAttempted": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000006b"
+    },
+    "firstname": "Chidi",
+    "lastname": "Soyinka",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Shooting Guard",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000c"
+    },
+    "stats": {
+      "points": 9,
+      "rebounds": 2,
+      "assists": 1,
+      "blocks": 1,
+      "steals": 1,
+      "turnovers": 1,
+      "fieldGoalsMade": 3,
+      "fieldGoalsAttempted": 5,
+      "threePointersMade": 1,
+      "threePointersAttempted": 2,
+      "freeThrowsMade": 1,
+      "freeThrowsAttempted": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000006c"
+    },
+    "firstname": "Dara",
+    "lastname": "Yakubu",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Small Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000c"
+    },
+    "stats": {
+      "points": 12,
+      "rebounds": 3,
+      "assists": 2,
+      "blocks": 2,
+      "steals": 2,
+      "turnovers": 2,
+      "fieldGoalsMade": 4,
+      "fieldGoalsAttempted": 6,
+      "threePointersMade": 2,
+      "threePointersAttempted": 3,
+      "freeThrowsMade": 2,
+      "freeThrowsAttempted": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000006d"
+    },
+    "firstname": "Efe",
+    "lastname": "Adebayo",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Power Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000c"
+    },
+    "stats": {
+      "points": 15,
+      "rebounds": 4,
+      "assists": 3,
+      "blocks": 0,
+      "steals": 3,
+      "turnovers": 0,
+      "fieldGoalsMade": 5,
+      "fieldGoalsAttempted": 7,
+      "threePointersMade": 0,
+      "threePointersAttempted": 4,
+      "freeThrowsMade": 3,
+      "freeThrowsAttempted": 4
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000006e"
+    },
+    "firstname": "Ife",
+    "lastname": "Bello",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Center",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000c"
+    },
+    "stats": {
+      "points": 18,
+      "rebounds": 5,
+      "assists": 4,
+      "blocks": 1,
+      "steals": 0,
+      "turnovers": 1,
+      "fieldGoalsMade": 6,
+      "fieldGoalsAttempted": 8,
+      "threePointersMade": 1,
+      "threePointersAttempted": 1,
+      "freeThrowsMade": 0,
+      "freeThrowsAttempted": 5
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000006f"
+    },
+    "firstname": "Kene",
+    "lastname": "Chukwu",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Point Guard",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000c"
+    },
+    "stats": {
+      "points": 21,
+      "rebounds": 6,
+      "assists": 5,
+      "blocks": 2,
+      "steals": 1,
+      "turnovers": 2,
+      "fieldGoalsMade": 2,
+      "fieldGoalsAttempted": 9,
+      "threePointersMade": 2,
+      "threePointersAttempted": 2,
+      "freeThrowsMade": 1,
+      "freeThrowsAttempted": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000070"
+    },
+    "firstname": "Nneka",
+    "lastname": "Danjuma",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Small Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000c"
+    },
+    "stats": {
+      "points": 24,
+      "rebounds": 7,
+      "assists": 0,
+      "blocks": 0,
+      "steals": 2,
+      "turnovers": 0,
+      "fieldGoalsMade": 3,
+      "fieldGoalsAttempted": 4,
+      "threePointersMade": 0,
+      "threePointersAttempted": 3,
+      "freeThrowsMade": 2,
+      "freeThrowsAttempted": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000071"
+    },
+    "firstname": "Tomi",
+    "lastname": "Eze",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Center",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000c"
+    },
+    "stats": {
+      "points": 27,
+      "rebounds": 1,
+      "assists": 1,
+      "blocks": 1,
+      "steals": 3,
+      "turnovers": 1,
+      "fieldGoalsMade": 4,
+      "fieldGoalsAttempted": 5,
+      "threePointersMade": 1,
+      "threePointersAttempted": 4,
+      "freeThrowsMade": 3,
+      "freeThrowsAttempted": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000072"
+    },
+    "firstname": "Amara",
+    "lastname": "Danjuma",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Point Guard",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "65000000000000000000000d"
+    },
+    "stats": {
+      "points": 6,
+      "rebounds": 1,
+      "assists": 0,
+      "blocks": 0,
+      "steals": 0,
+      "turnovers": 0,
+      "fieldGoalsMade": 2,
+      "fieldGoalsAttempted": 4,
+      "threePointersMade": 0,
+      "threePointersAttempted": 1,
+      "freeThrowsMade": 0,
+      "freeThrowsAttempted": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000073"
+    },
+    "firstname": "Chidi",
+    "lastname": "Eze",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Shooting Guard",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000d"
+    },
+    "stats": {
+      "points": 9,
+      "rebounds": 2,
+      "assists": 1,
+      "blocks": 1,
+      "steals": 1,
+      "turnovers": 1,
+      "fieldGoalsMade": 3,
+      "fieldGoalsAttempted": 5,
+      "threePointersMade": 1,
+      "threePointersAttempted": 2,
+      "freeThrowsMade": 1,
+      "freeThrowsAttempted": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000074"
+    },
+    "firstname": "Dara",
+    "lastname": "Okafor",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Small Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000d"
+    },
+    "stats": {
+      "points": 12,
+      "rebounds": 3,
+      "assists": 2,
+      "blocks": 2,
+      "steals": 2,
+      "turnovers": 2,
+      "fieldGoalsMade": 4,
+      "fieldGoalsAttempted": 6,
+      "threePointersMade": 2,
+      "threePointersAttempted": 3,
+      "freeThrowsMade": 2,
+      "freeThrowsAttempted": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000075"
+    },
+    "firstname": "Efe",
+    "lastname": "Soyinka",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Power Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000d"
+    },
+    "stats": {
+      "points": 15,
+      "rebounds": 4,
+      "assists": 3,
+      "blocks": 0,
+      "steals": 3,
+      "turnovers": 0,
+      "fieldGoalsMade": 5,
+      "fieldGoalsAttempted": 7,
+      "threePointersMade": 0,
+      "threePointersAttempted": 4,
+      "freeThrowsMade": 3,
+      "freeThrowsAttempted": 4
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000076"
+    },
+    "firstname": "Ife",
+    "lastname": "Yakubu",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Center",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000d"
+    },
+    "stats": {
+      "points": 18,
+      "rebounds": 5,
+      "assists": 4,
+      "blocks": 1,
+      "steals": 0,
+      "turnovers": 1,
+      "fieldGoalsMade": 6,
+      "fieldGoalsAttempted": 8,
+      "threePointersMade": 1,
+      "threePointersAttempted": 1,
+      "freeThrowsMade": 0,
+      "freeThrowsAttempted": 5
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000077"
+    },
+    "firstname": "Kene",
+    "lastname": "Adebayo",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Point Guard",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000d"
+    },
+    "stats": {
+      "points": 21,
+      "rebounds": 6,
+      "assists": 5,
+      "blocks": 2,
+      "steals": 1,
+      "turnovers": 2,
+      "fieldGoalsMade": 2,
+      "fieldGoalsAttempted": 9,
+      "threePointersMade": 2,
+      "threePointersAttempted": 2,
+      "freeThrowsMade": 1,
+      "freeThrowsAttempted": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000078"
+    },
+    "firstname": "Nneka",
+    "lastname": "Bello",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Small Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000d"
+    },
+    "stats": {
+      "points": 24,
+      "rebounds": 7,
+      "assists": 0,
+      "blocks": 0,
+      "steals": 2,
+      "turnovers": 0,
+      "fieldGoalsMade": 3,
+      "fieldGoalsAttempted": 4,
+      "threePointersMade": 0,
+      "threePointersAttempted": 3,
+      "freeThrowsMade": 2,
+      "freeThrowsAttempted": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000079"
+    },
+    "firstname": "Tomi",
+    "lastname": "Chukwu",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Center",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000d"
+    },
+    "stats": {
+      "points": 27,
+      "rebounds": 1,
+      "assists": 1,
+      "blocks": 1,
+      "steals": 3,
+      "turnovers": 1,
+      "fieldGoalsMade": 4,
+      "fieldGoalsAttempted": 5,
+      "threePointersMade": 1,
+      "threePointersAttempted": 4,
+      "freeThrowsMade": 3,
+      "freeThrowsAttempted": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000007a"
+    },
+    "firstname": "Amara",
+    "lastname": "Bello",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Point Guard",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "65000000000000000000000e"
+    },
+    "stats": {
+      "points": 6,
+      "rebounds": 1,
+      "assists": 0,
+      "blocks": 0,
+      "steals": 0,
+      "turnovers": 0,
+      "fieldGoalsMade": 2,
+      "fieldGoalsAttempted": 4,
+      "threePointersMade": 0,
+      "threePointersAttempted": 1,
+      "freeThrowsMade": 0,
+      "freeThrowsAttempted": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000007b"
+    },
+    "firstname": "Chidi",
+    "lastname": "Chukwu",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Shooting Guard",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000e"
+    },
+    "stats": {
+      "points": 9,
+      "rebounds": 2,
+      "assists": 1,
+      "blocks": 1,
+      "steals": 1,
+      "turnovers": 1,
+      "fieldGoalsMade": 3,
+      "fieldGoalsAttempted": 5,
+      "threePointersMade": 1,
+      "threePointersAttempted": 2,
+      "freeThrowsMade": 1,
+      "freeThrowsAttempted": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000007c"
+    },
+    "firstname": "Dara",
+    "lastname": "Danjuma",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Small Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000e"
+    },
+    "stats": {
+      "points": 12,
+      "rebounds": 3,
+      "assists": 2,
+      "blocks": 2,
+      "steals": 2,
+      "turnovers": 2,
+      "fieldGoalsMade": 4,
+      "fieldGoalsAttempted": 6,
+      "threePointersMade": 2,
+      "threePointersAttempted": 3,
+      "freeThrowsMade": 2,
+      "freeThrowsAttempted": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000007d"
+    },
+    "firstname": "Efe",
+    "lastname": "Eze",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Power Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000e"
+    },
+    "stats": {
+      "points": 15,
+      "rebounds": 4,
+      "assists": 3,
+      "blocks": 0,
+      "steals": 3,
+      "turnovers": 0,
+      "fieldGoalsMade": 5,
+      "fieldGoalsAttempted": 7,
+      "threePointersMade": 0,
+      "threePointersAttempted": 4,
+      "freeThrowsMade": 3,
+      "freeThrowsAttempted": 4
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000007e"
+    },
+    "firstname": "Ife",
+    "lastname": "Okafor",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Center",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000e"
+    },
+    "stats": {
+      "points": 18,
+      "rebounds": 5,
+      "assists": 4,
+      "blocks": 1,
+      "steals": 0,
+      "turnovers": 1,
+      "fieldGoalsMade": 6,
+      "fieldGoalsAttempted": 8,
+      "threePointersMade": 1,
+      "threePointersAttempted": 1,
+      "freeThrowsMade": 0,
+      "freeThrowsAttempted": 5
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000007f"
+    },
+    "firstname": "Kene",
+    "lastname": "Soyinka",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Point Guard",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000e"
+    },
+    "stats": {
+      "points": 21,
+      "rebounds": 6,
+      "assists": 5,
+      "blocks": 2,
+      "steals": 1,
+      "turnovers": 2,
+      "fieldGoalsMade": 2,
+      "fieldGoalsAttempted": 9,
+      "threePointersMade": 2,
+      "threePointersAttempted": 2,
+      "freeThrowsMade": 1,
+      "freeThrowsAttempted": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000080"
+    },
+    "firstname": "Nneka",
+    "lastname": "Yakubu",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Small Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000e"
+    },
+    "stats": {
+      "points": 24,
+      "rebounds": 7,
+      "assists": 0,
+      "blocks": 0,
+      "steals": 2,
+      "turnovers": 0,
+      "fieldGoalsMade": 3,
+      "fieldGoalsAttempted": 4,
+      "threePointersMade": 0,
+      "threePointersAttempted": 3,
+      "freeThrowsMade": 2,
+      "freeThrowsAttempted": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000081"
+    },
+    "firstname": "Tomi",
+    "lastname": "Adebayo",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Center",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000e"
+    },
+    "stats": {
+      "points": 27,
+      "rebounds": 1,
+      "assists": 1,
+      "blocks": 1,
+      "steals": 3,
+      "turnovers": 1,
+      "fieldGoalsMade": 4,
+      "fieldGoalsAttempted": 5,
+      "threePointersMade": 1,
+      "threePointersAttempted": 4,
+      "freeThrowsMade": 3,
+      "freeThrowsAttempted": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000082"
+    },
+    "firstname": "Amara",
+    "lastname": "Soyinka",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Point Guard",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "65000000000000000000000f"
+    },
+    "stats": {
+      "points": 6,
+      "rebounds": 1,
+      "assists": 0,
+      "blocks": 0,
+      "steals": 0,
+      "turnovers": 0,
+      "fieldGoalsMade": 2,
+      "fieldGoalsAttempted": 4,
+      "threePointersMade": 0,
+      "threePointersAttempted": 1,
+      "freeThrowsMade": 0,
+      "freeThrowsAttempted": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000083"
+    },
+    "firstname": "Chidi",
+    "lastname": "Yakubu",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Shooting Guard",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000f"
+    },
+    "stats": {
+      "points": 9,
+      "rebounds": 2,
+      "assists": 1,
+      "blocks": 1,
+      "steals": 1,
+      "turnovers": 1,
+      "fieldGoalsMade": 3,
+      "fieldGoalsAttempted": 5,
+      "threePointersMade": 1,
+      "threePointersAttempted": 2,
+      "freeThrowsMade": 1,
+      "freeThrowsAttempted": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000084"
+    },
+    "firstname": "Dara",
+    "lastname": "Adebayo",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Small Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000f"
+    },
+    "stats": {
+      "points": 12,
+      "rebounds": 3,
+      "assists": 2,
+      "blocks": 2,
+      "steals": 2,
+      "turnovers": 2,
+      "fieldGoalsMade": 4,
+      "fieldGoalsAttempted": 6,
+      "threePointersMade": 2,
+      "threePointersAttempted": 3,
+      "freeThrowsMade": 2,
+      "freeThrowsAttempted": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000085"
+    },
+    "firstname": "Efe",
+    "lastname": "Bello",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Power Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000f"
+    },
+    "stats": {
+      "points": 15,
+      "rebounds": 4,
+      "assists": 3,
+      "blocks": 0,
+      "steals": 3,
+      "turnovers": 0,
+      "fieldGoalsMade": 5,
+      "fieldGoalsAttempted": 7,
+      "threePointersMade": 0,
+      "threePointersAttempted": 4,
+      "freeThrowsMade": 3,
+      "freeThrowsAttempted": 4
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000086"
+    },
+    "firstname": "Ife",
+    "lastname": "Chukwu",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Center",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000f"
+    },
+    "stats": {
+      "points": 18,
+      "rebounds": 5,
+      "assists": 4,
+      "blocks": 1,
+      "steals": 0,
+      "turnovers": 1,
+      "fieldGoalsMade": 6,
+      "fieldGoalsAttempted": 8,
+      "threePointersMade": 1,
+      "threePointersAttempted": 1,
+      "freeThrowsMade": 0,
+      "freeThrowsAttempted": 5
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000087"
+    },
+    "firstname": "Kene",
+    "lastname": "Danjuma",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Point Guard",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000f"
+    },
+    "stats": {
+      "points": 21,
+      "rebounds": 6,
+      "assists": 5,
+      "blocks": 2,
+      "steals": 1,
+      "turnovers": 2,
+      "fieldGoalsMade": 2,
+      "fieldGoalsAttempted": 9,
+      "threePointersMade": 2,
+      "threePointersAttempted": 2,
+      "freeThrowsMade": 1,
+      "freeThrowsAttempted": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000088"
+    },
+    "firstname": "Nneka",
+    "lastname": "Eze",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Small Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000f"
+    },
+    "stats": {
+      "points": 24,
+      "rebounds": 7,
+      "assists": 0,
+      "blocks": 0,
+      "steals": 2,
+      "turnovers": 0,
+      "fieldGoalsMade": 3,
+      "fieldGoalsAttempted": 4,
+      "threePointersMade": 0,
+      "threePointersAttempted": 3,
+      "freeThrowsMade": 2,
+      "freeThrowsAttempted": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000089"
+    },
+    "firstname": "Tomi",
+    "lastname": "Okafor",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Center",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "65000000000000000000000f"
+    },
+    "stats": {
+      "points": 27,
+      "rebounds": 1,
+      "assists": 1,
+      "blocks": 1,
+      "steals": 3,
+      "turnovers": 1,
+      "fieldGoalsMade": 4,
+      "fieldGoalsAttempted": 5,
+      "threePointersMade": 1,
+      "threePointersAttempted": 4,
+      "freeThrowsMade": 3,
+      "freeThrowsAttempted": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000008a"
+    },
+    "firstname": "Amara",
+    "lastname": "Okafor",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Point Guard",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "650000000000000000000010"
+    },
+    "stats": {
+      "points": 6,
+      "rebounds": 1,
+      "assists": 0,
+      "blocks": 0,
+      "steals": 0,
+      "turnovers": 0,
+      "fieldGoalsMade": 2,
+      "fieldGoalsAttempted": 4,
+      "threePointersMade": 0,
+      "threePointersAttempted": 1,
+      "freeThrowsMade": 0,
+      "freeThrowsAttempted": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000008b"
+    },
+    "firstname": "Chidi",
+    "lastname": "Soyinka",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Shooting Guard",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000010"
+    },
+    "stats": {
+      "points": 9,
+      "rebounds": 2,
+      "assists": 1,
+      "blocks": 1,
+      "steals": 1,
+      "turnovers": 1,
+      "fieldGoalsMade": 3,
+      "fieldGoalsAttempted": 5,
+      "threePointersMade": 1,
+      "threePointersAttempted": 2,
+      "freeThrowsMade": 1,
+      "freeThrowsAttempted": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000008c"
+    },
+    "firstname": "Dara",
+    "lastname": "Yakubu",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Small Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000010"
+    },
+    "stats": {
+      "points": 12,
+      "rebounds": 3,
+      "assists": 2,
+      "blocks": 2,
+      "steals": 2,
+      "turnovers": 2,
+      "fieldGoalsMade": 4,
+      "fieldGoalsAttempted": 6,
+      "threePointersMade": 2,
+      "threePointersAttempted": 3,
+      "freeThrowsMade": 2,
+      "freeThrowsAttempted": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000008d"
+    },
+    "firstname": "Efe",
+    "lastname": "Adebayo",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Power Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000010"
+    },
+    "stats": {
+      "points": 15,
+      "rebounds": 4,
+      "assists": 3,
+      "blocks": 0,
+      "steals": 3,
+      "turnovers": 0,
+      "fieldGoalsMade": 5,
+      "fieldGoalsAttempted": 7,
+      "threePointersMade": 0,
+      "threePointersAttempted": 4,
+      "freeThrowsMade": 3,
+      "freeThrowsAttempted": 4
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000008e"
+    },
+    "firstname": "Ife",
+    "lastname": "Bello",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Center",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000010"
+    },
+    "stats": {
+      "points": 18,
+      "rebounds": 5,
+      "assists": 4,
+      "blocks": 1,
+      "steals": 0,
+      "turnovers": 1,
+      "fieldGoalsMade": 6,
+      "fieldGoalsAttempted": 8,
+      "threePointersMade": 1,
+      "threePointersAttempted": 1,
+      "freeThrowsMade": 0,
+      "freeThrowsAttempted": 5
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000008f"
+    },
+    "firstname": "Kene",
+    "lastname": "Chukwu",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Point Guard",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000010"
+    },
+    "stats": {
+      "points": 21,
+      "rebounds": 6,
+      "assists": 5,
+      "blocks": 2,
+      "steals": 1,
+      "turnovers": 2,
+      "fieldGoalsMade": 2,
+      "fieldGoalsAttempted": 9,
+      "threePointersMade": 2,
+      "threePointersAttempted": 2,
+      "freeThrowsMade": 1,
+      "freeThrowsAttempted": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000090"
+    },
+    "firstname": "Nneka",
+    "lastname": "Danjuma",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Small Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000010"
+    },
+    "stats": {
+      "points": 24,
+      "rebounds": 7,
+      "assists": 0,
+      "blocks": 0,
+      "steals": 2,
+      "turnovers": 0,
+      "fieldGoalsMade": 3,
+      "fieldGoalsAttempted": 4,
+      "threePointersMade": 0,
+      "threePointersAttempted": 3,
+      "freeThrowsMade": 2,
+      "freeThrowsAttempted": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000091"
+    },
+    "firstname": "Tomi",
+    "lastname": "Eze",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Center",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000010"
+    },
+    "stats": {
+      "points": 27,
+      "rebounds": 1,
+      "assists": 1,
+      "blocks": 1,
+      "steals": 3,
+      "turnovers": 1,
+      "fieldGoalsMade": 4,
+      "fieldGoalsAttempted": 5,
+      "threePointersMade": 1,
+      "threePointersAttempted": 4,
+      "freeThrowsMade": 3,
+      "freeThrowsAttempted": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000092"
+    },
+    "firstname": "Amara",
+    "lastname": "Danjuma",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Point Guard",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "650000000000000000000011"
+    },
+    "stats": {
+      "points": 6,
+      "rebounds": 1,
+      "assists": 0,
+      "blocks": 0,
+      "steals": 0,
+      "turnovers": 0,
+      "fieldGoalsMade": 2,
+      "fieldGoalsAttempted": 4,
+      "threePointersMade": 0,
+      "threePointersAttempted": 1,
+      "freeThrowsMade": 0,
+      "freeThrowsAttempted": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000093"
+    },
+    "firstname": "Chidi",
+    "lastname": "Eze",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Shooting Guard",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000011"
+    },
+    "stats": {
+      "points": 9,
+      "rebounds": 2,
+      "assists": 1,
+      "blocks": 1,
+      "steals": 1,
+      "turnovers": 1,
+      "fieldGoalsMade": 3,
+      "fieldGoalsAttempted": 5,
+      "threePointersMade": 1,
+      "threePointersAttempted": 2,
+      "freeThrowsMade": 1,
+      "freeThrowsAttempted": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000094"
+    },
+    "firstname": "Dara",
+    "lastname": "Okafor",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Small Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000011"
+    },
+    "stats": {
+      "points": 12,
+      "rebounds": 3,
+      "assists": 2,
+      "blocks": 2,
+      "steals": 2,
+      "turnovers": 2,
+      "fieldGoalsMade": 4,
+      "fieldGoalsAttempted": 6,
+      "threePointersMade": 2,
+      "threePointersAttempted": 3,
+      "freeThrowsMade": 2,
+      "freeThrowsAttempted": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000095"
+    },
+    "firstname": "Efe",
+    "lastname": "Soyinka",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Power Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000011"
+    },
+    "stats": {
+      "points": 15,
+      "rebounds": 4,
+      "assists": 3,
+      "blocks": 0,
+      "steals": 3,
+      "turnovers": 0,
+      "fieldGoalsMade": 5,
+      "fieldGoalsAttempted": 7,
+      "threePointersMade": 0,
+      "threePointersAttempted": 4,
+      "freeThrowsMade": 3,
+      "freeThrowsAttempted": 4
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000096"
+    },
+    "firstname": "Ife",
+    "lastname": "Yakubu",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Center",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000011"
+    },
+    "stats": {
+      "points": 18,
+      "rebounds": 5,
+      "assists": 4,
+      "blocks": 1,
+      "steals": 0,
+      "turnovers": 1,
+      "fieldGoalsMade": 6,
+      "fieldGoalsAttempted": 8,
+      "threePointersMade": 1,
+      "threePointersAttempted": 1,
+      "freeThrowsMade": 0,
+      "freeThrowsAttempted": 5
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000097"
+    },
+    "firstname": "Kene",
+    "lastname": "Adebayo",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Point Guard",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000011"
+    },
+    "stats": {
+      "points": 21,
+      "rebounds": 6,
+      "assists": 5,
+      "blocks": 2,
+      "steals": 1,
+      "turnovers": 2,
+      "fieldGoalsMade": 2,
+      "fieldGoalsAttempted": 9,
+      "threePointersMade": 2,
+      "threePointersAttempted": 2,
+      "freeThrowsMade": 1,
+      "freeThrowsAttempted": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000098"
+    },
+    "firstname": "Nneka",
+    "lastname": "Bello",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Small Forward",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000011"
+    },
+    "stats": {
+      "points": 24,
+      "rebounds": 7,
+      "assists": 0,
+      "blocks": 0,
+      "steals": 2,
+      "turnovers": 0,
+      "fieldGoalsMade": 3,
+      "fieldGoalsAttempted": 4,
+      "threePointersMade": 0,
+      "threePointersAttempted": 3,
+      "freeThrowsMade": 2,
+      "freeThrowsAttempted": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "650000000000000000000099"
+    },
+    "firstname": "Tomi",
+    "lastname": "Chukwu",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Center",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000011"
+    },
+    "stats": {
+      "points": 27,
+      "rebounds": 1,
+      "assists": 1,
+      "blocks": 1,
+      "steals": 3,
+      "turnovers": 1,
+      "fieldGoalsMade": 4,
+      "fieldGoalsAttempted": 5,
+      "threePointersMade": 1,
+      "threePointersAttempted": 4,
+      "freeThrowsMade": 3,
+      "freeThrowsAttempted": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000009a"
+    },
+    "firstname": "Amara",
+    "lastname": "Bello",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Setter",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "650000000000000000000012"
+    },
+    "stats": {
+      "points": 3,
+      "assists": 0,
+      "blocks": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000009b"
+    },
+    "firstname": "Chidi",
+    "lastname": "Chukwu",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Outside Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000012"
+    },
+    "stats": {
+      "points": 5,
+      "assists": 1,
+      "blocks": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000009c"
+    },
+    "firstname": "Dara",
+    "lastname": "Danjuma",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Middle Blocker",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000012"
+    },
+    "stats": {
+      "points": 7,
+      "assists": 2,
+      "blocks": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000009d"
+    },
+    "firstname": "Efe",
+    "lastname": "Eze",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Opposite Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000012"
+    },
+    "stats": {
+      "points": 9,
+      "assists": 3,
+      "blocks": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000009e"
+    },
+    "firstname": "Ife",
+    "lastname": "Okafor",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Libero",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000012"
+    },
+    "stats": {
+      "points": 11,
+      "assists": 4,
+      "blocks": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "65000000000000000000009f"
+    },
+    "firstname": "Kene",
+    "lastname": "Soyinka",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Outside Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000012"
+    },
+    "stats": {
+      "points": 13,
+      "assists": 0,
+      "blocks": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000a0"
+    },
+    "firstname": "Nneka",
+    "lastname": "Yakubu",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Middle Blocker",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000012"
+    },
+    "stats": {
+      "points": 15,
+      "assists": 1,
+      "blocks": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000a1"
+    },
+    "firstname": "Tomi",
+    "lastname": "Adebayo",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Setter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000012"
+    },
+    "stats": {
+      "points": 17,
+      "assists": 2,
+      "blocks": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000a2"
+    },
+    "firstname": "Amara",
+    "lastname": "Soyinka",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Setter",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "650000000000000000000013"
+    },
+    "stats": {
+      "points": 3,
+      "assists": 0,
+      "blocks": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000a3"
+    },
+    "firstname": "Chidi",
+    "lastname": "Yakubu",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Outside Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000013"
+    },
+    "stats": {
+      "points": 5,
+      "assists": 1,
+      "blocks": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000a4"
+    },
+    "firstname": "Dara",
+    "lastname": "Adebayo",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Middle Blocker",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000013"
+    },
+    "stats": {
+      "points": 7,
+      "assists": 2,
+      "blocks": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000a5"
+    },
+    "firstname": "Efe",
+    "lastname": "Bello",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Opposite Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000013"
+    },
+    "stats": {
+      "points": 9,
+      "assists": 3,
+      "blocks": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000a6"
+    },
+    "firstname": "Ife",
+    "lastname": "Chukwu",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Libero",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000013"
+    },
+    "stats": {
+      "points": 11,
+      "assists": 4,
+      "blocks": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000a7"
+    },
+    "firstname": "Kene",
+    "lastname": "Danjuma",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Outside Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000013"
+    },
+    "stats": {
+      "points": 13,
+      "assists": 0,
+      "blocks": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000a8"
+    },
+    "firstname": "Nneka",
+    "lastname": "Eze",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Middle Blocker",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000013"
+    },
+    "stats": {
+      "points": 15,
+      "assists": 1,
+      "blocks": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000a9"
+    },
+    "firstname": "Tomi",
+    "lastname": "Okafor",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Setter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000013"
+    },
+    "stats": {
+      "points": 17,
+      "assists": 2,
+      "blocks": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000aa"
+    },
+    "firstname": "Amara",
+    "lastname": "Okafor",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Setter",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "650000000000000000000014"
+    },
+    "stats": {
+      "points": 3,
+      "assists": 0,
+      "blocks": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000ab"
+    },
+    "firstname": "Chidi",
+    "lastname": "Soyinka",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Outside Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000014"
+    },
+    "stats": {
+      "points": 5,
+      "assists": 1,
+      "blocks": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000ac"
+    },
+    "firstname": "Dara",
+    "lastname": "Yakubu",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Middle Blocker",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000014"
+    },
+    "stats": {
+      "points": 7,
+      "assists": 2,
+      "blocks": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000ad"
+    },
+    "firstname": "Efe",
+    "lastname": "Adebayo",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Opposite Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000014"
+    },
+    "stats": {
+      "points": 9,
+      "assists": 3,
+      "blocks": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000ae"
+    },
+    "firstname": "Ife",
+    "lastname": "Bello",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Libero",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000014"
+    },
+    "stats": {
+      "points": 11,
+      "assists": 4,
+      "blocks": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000af"
+    },
+    "firstname": "Kene",
+    "lastname": "Chukwu",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Outside Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000014"
+    },
+    "stats": {
+      "points": 13,
+      "assists": 0,
+      "blocks": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000b0"
+    },
+    "firstname": "Nneka",
+    "lastname": "Danjuma",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Middle Blocker",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000014"
+    },
+    "stats": {
+      "points": 15,
+      "assists": 1,
+      "blocks": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000b1"
+    },
+    "firstname": "Tomi",
+    "lastname": "Eze",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Setter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000014"
+    },
+    "stats": {
+      "points": 17,
+      "assists": 2,
+      "blocks": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000b2"
+    },
+    "firstname": "Amara",
+    "lastname": "Danjuma",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Setter",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "650000000000000000000015"
+    },
+    "stats": {
+      "points": 3,
+      "assists": 0,
+      "blocks": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000b3"
+    },
+    "firstname": "Chidi",
+    "lastname": "Eze",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Outside Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000015"
+    },
+    "stats": {
+      "points": 5,
+      "assists": 1,
+      "blocks": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000b4"
+    },
+    "firstname": "Dara",
+    "lastname": "Okafor",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Middle Blocker",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000015"
+    },
+    "stats": {
+      "points": 7,
+      "assists": 2,
+      "blocks": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000b5"
+    },
+    "firstname": "Efe",
+    "lastname": "Soyinka",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Opposite Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000015"
+    },
+    "stats": {
+      "points": 9,
+      "assists": 3,
+      "blocks": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000b6"
+    },
+    "firstname": "Ife",
+    "lastname": "Yakubu",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Libero",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000015"
+    },
+    "stats": {
+      "points": 11,
+      "assists": 4,
+      "blocks": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000b7"
+    },
+    "firstname": "Kene",
+    "lastname": "Adebayo",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Outside Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000015"
+    },
+    "stats": {
+      "points": 13,
+      "assists": 0,
+      "blocks": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000b8"
+    },
+    "firstname": "Nneka",
+    "lastname": "Bello",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Middle Blocker",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000015"
+    },
+    "stats": {
+      "points": 15,
+      "assists": 1,
+      "blocks": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000b9"
+    },
+    "firstname": "Tomi",
+    "lastname": "Chukwu",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Setter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000015"
+    },
+    "stats": {
+      "points": 17,
+      "assists": 2,
+      "blocks": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000ba"
+    },
+    "firstname": "Amara",
+    "lastname": "Bello",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Setter",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "650000000000000000000016"
+    },
+    "stats": {
+      "points": 3,
+      "assists": 0,
+      "blocks": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000bb"
+    },
+    "firstname": "Chidi",
+    "lastname": "Chukwu",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Outside Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000016"
+    },
+    "stats": {
+      "points": 5,
+      "assists": 1,
+      "blocks": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000bc"
+    },
+    "firstname": "Dara",
+    "lastname": "Danjuma",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Middle Blocker",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000016"
+    },
+    "stats": {
+      "points": 7,
+      "assists": 2,
+      "blocks": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000bd"
+    },
+    "firstname": "Efe",
+    "lastname": "Eze",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Opposite Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000016"
+    },
+    "stats": {
+      "points": 9,
+      "assists": 3,
+      "blocks": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000be"
+    },
+    "firstname": "Ife",
+    "lastname": "Okafor",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Libero",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000016"
+    },
+    "stats": {
+      "points": 11,
+      "assists": 4,
+      "blocks": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000bf"
+    },
+    "firstname": "Kene",
+    "lastname": "Soyinka",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Outside Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000016"
+    },
+    "stats": {
+      "points": 13,
+      "assists": 0,
+      "blocks": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000c0"
+    },
+    "firstname": "Nneka",
+    "lastname": "Yakubu",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Middle Blocker",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000016"
+    },
+    "stats": {
+      "points": 15,
+      "assists": 1,
+      "blocks": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000c1"
+    },
+    "firstname": "Tomi",
+    "lastname": "Adebayo",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Setter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000016"
+    },
+    "stats": {
+      "points": 17,
+      "assists": 2,
+      "blocks": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000c2"
+    },
+    "firstname": "Amara",
+    "lastname": "Soyinka",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Setter",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "650000000000000000000017"
+    },
+    "stats": {
+      "points": 3,
+      "assists": 0,
+      "blocks": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000c3"
+    },
+    "firstname": "Chidi",
+    "lastname": "Yakubu",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Outside Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000017"
+    },
+    "stats": {
+      "points": 5,
+      "assists": 1,
+      "blocks": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000c4"
+    },
+    "firstname": "Dara",
+    "lastname": "Adebayo",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Middle Blocker",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000017"
+    },
+    "stats": {
+      "points": 7,
+      "assists": 2,
+      "blocks": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000c5"
+    },
+    "firstname": "Efe",
+    "lastname": "Bello",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Opposite Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000017"
+    },
+    "stats": {
+      "points": 9,
+      "assists": 3,
+      "blocks": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000c6"
+    },
+    "firstname": "Ife",
+    "lastname": "Chukwu",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Libero",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000017"
+    },
+    "stats": {
+      "points": 11,
+      "assists": 4,
+      "blocks": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000c7"
+    },
+    "firstname": "Kene",
+    "lastname": "Danjuma",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Outside Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000017"
+    },
+    "stats": {
+      "points": 13,
+      "assists": 0,
+      "blocks": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000c8"
+    },
+    "firstname": "Nneka",
+    "lastname": "Eze",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Middle Blocker",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000017"
+    },
+    "stats": {
+      "points": 15,
+      "assists": 1,
+      "blocks": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000c9"
+    },
+    "firstname": "Tomi",
+    "lastname": "Okafor",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Setter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000017"
+    },
+    "stats": {
+      "points": 17,
+      "assists": 2,
+      "blocks": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000ca"
+    },
+    "firstname": "Amara",
+    "lastname": "Okafor",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Setter",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "650000000000000000000018"
+    },
+    "stats": {
+      "points": 3,
+      "assists": 0,
+      "blocks": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000cb"
+    },
+    "firstname": "Chidi",
+    "lastname": "Soyinka",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Outside Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000018"
+    },
+    "stats": {
+      "points": 5,
+      "assists": 1,
+      "blocks": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000cc"
+    },
+    "firstname": "Dara",
+    "lastname": "Yakubu",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Middle Blocker",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000018"
+    },
+    "stats": {
+      "points": 7,
+      "assists": 2,
+      "blocks": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000cd"
+    },
+    "firstname": "Efe",
+    "lastname": "Adebayo",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Opposite Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000018"
+    },
+    "stats": {
+      "points": 9,
+      "assists": 3,
+      "blocks": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000ce"
+    },
+    "firstname": "Ife",
+    "lastname": "Bello",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Libero",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000018"
+    },
+    "stats": {
+      "points": 11,
+      "assists": 4,
+      "blocks": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000cf"
+    },
+    "firstname": "Kene",
+    "lastname": "Chukwu",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Outside Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000018"
+    },
+    "stats": {
+      "points": 13,
+      "assists": 0,
+      "blocks": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000d0"
+    },
+    "firstname": "Nneka",
+    "lastname": "Danjuma",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Middle Blocker",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000018"
+    },
+    "stats": {
+      "points": 15,
+      "assists": 1,
+      "blocks": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000d1"
+    },
+    "firstname": "Tomi",
+    "lastname": "Eze",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Setter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000018"
+    },
+    "stats": {
+      "points": 17,
+      "assists": 2,
+      "blocks": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000d2"
+    },
+    "firstname": "Amara",
+    "lastname": "Danjuma",
+    "playerNumber": 1,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Setter",
+    "playerRole": "Captain",
+    "team": {
+      "$oid": "650000000000000000000019"
+    },
+    "stats": {
+      "points": 3,
+      "assists": 0,
+      "blocks": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000d3"
+    },
+    "firstname": "Chidi",
+    "lastname": "Eze",
+    "playerNumber": 2,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Outside Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000019"
+    },
+    "stats": {
+      "points": 5,
+      "assists": 1,
+      "blocks": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000d4"
+    },
+    "firstname": "Dara",
+    "lastname": "Okafor",
+    "playerNumber": 3,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Middle Blocker",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000019"
+    },
+    "stats": {
+      "points": 7,
+      "assists": 2,
+      "blocks": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000d5"
+    },
+    "firstname": "Efe",
+    "lastname": "Soyinka",
+    "playerNumber": 4,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Opposite Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000019"
+    },
+    "stats": {
+      "points": 9,
+      "assists": 3,
+      "blocks": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000d6"
+    },
+    "firstname": "Ife",
+    "lastname": "Yakubu",
+    "playerNumber": 5,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Libero",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000019"
+    },
+    "stats": {
+      "points": 11,
+      "assists": 4,
+      "blocks": 0
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000d7"
+    },
+    "firstname": "Kene",
+    "lastname": "Adebayo",
+    "playerNumber": 6,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Outside Hitter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000019"
+    },
+    "stats": {
+      "points": 13,
+      "assists": 0,
+      "blocks": 1
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000d8"
+    },
+    "firstname": "Nneka",
+    "lastname": "Bello",
+    "playerNumber": 7,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Middle Blocker",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000019"
+    },
+    "stats": {
+      "points": 15,
+      "assists": 1,
+      "blocks": 2
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6500000000000000000000d9"
+    },
+    "firstname": "Tomi",
+    "lastname": "Chukwu",
+    "playerNumber": 8,
+    "season": {
+      "$oid": "650000000000000000000001"
+    },
+    "position": "Setter",
+    "playerRole": "Player",
+    "team": {
+      "$oid": "650000000000000000000019"
+    },
+    "stats": {
+      "points": 17,
+      "assists": 2,
+      "blocks": 3
+    },
+    "createdAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-09-01T00:00:00.000Z"
+    }
+  }
+]

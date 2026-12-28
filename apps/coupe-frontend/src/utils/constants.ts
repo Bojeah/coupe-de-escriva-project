@@ -1,4 +1,5 @@
 import { Division, Sports } from "../store/interfaces/user.interface";
+import type { SeasonProps } from "../store/interfaces/season.interface";
 
 export enum SportsType {
   FOOTBALL = "football",
@@ -6,7 +7,8 @@ export enum SportsType {
   VOLLEYBALL = "volleyball",
 }
 
-export const proxyAddress = "https://coupe-de-escriva-backend.onrender.com";
+// export const proxyAddress = "https://coupe-de-escriva-backend.onrender.com";
+export const proxyAddress = "http://localhost:3000";
 
 export const getVideoId = (link: string): string => {
   const regex =
@@ -18,8 +20,8 @@ export const getVideoId = (link: string): string => {
   return "";
 };
 
-export function formatDateWithoutTime(dateString: any) {
-  const dateObject = new Date(dateString);
+export function formatDateWithoutTime(dateString: string | Date | undefined) {
+  const dateObject = new Date(dateString ?? "");
   const formattedDate = dateObject.toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
@@ -41,8 +43,8 @@ export interface VideoDetails {
 export type VideosWithDetails = VideoDetails[];
 
 export interface PostProps {
-  _id?: any;
-  season: any;
+  _id: string;
+  season: string;
   title?: string;
   image?: string;
   content?: string;
@@ -51,8 +53,8 @@ export interface PostProps {
 }
 
 export interface PictureProps {
-  _id?: any;
-  season: any;
+  _id: string;
+  season: string;
   sport: string;
   gameweek: GameWeek; 
   image: string;
@@ -96,41 +98,38 @@ export enum PlayerRole {
 }
 
 export interface PlayerProps {
-  _id?: any;
+  _id: string;
   firstname: string;
   lastname: string;
   playerNumber: number;
-  season: any;
+  season: SeasonProps;
   position: FootballPosition | BasketballPosition | VolleyballPosition;
   playerRole: PlayerRole;
-  team: any;
-  stats?: {
-    goals?: number;
-    assists?: number;
-    yellowCards?: number;
-    redCards?: number;
-    shots?: number;
-    shotsOnTarget?: number;
-    fouls?: number;
-    offsides?: number;
-    corners?: number;
-    points?: number;
-    rebounds?: number;
-    blocks?: number;
-    steals?: number;
-    turnovers?: number;
-    fieldGoalsMade?: number;
-    fieldGoalsAttempted?: number;
-    threePointersMade?: number;
-    threePointersAttempted?: number;
-    freeThrowsMade?: number;
-    freeThrowsAttempted?: number;
-  };
+  team: TeamsProps;
+  stats?: Record<string, number>;
   profileImage?: string;
 }
 
+export const groupPlayersByPosition = (players: PlayerProps[]) => {
+  const groupedPlayers: { position: string; players: PlayerProps[] }[] = [];
+
+  players.forEach((player) => {
+    const existingPositionIndex = groupedPlayers.findIndex(
+      (groupedPlayer) => groupedPlayer.position === player.position
+    );
+
+    if (existingPositionIndex !== -1) {
+      groupedPlayers[existingPositionIndex].players.push(player);
+    } else {
+      groupedPlayers.push({ position: player.position, players: [player] });
+    }
+  });
+
+  return groupedPlayers;
+};
+
 export interface TeamsProps {
-  _id?: any;
+  _id: string;
   name: string;
   sport: Sports;
   division: Division;
@@ -268,15 +267,52 @@ export interface PlayerStats {
 
 // Define interface for player lineup
 interface PlayerLineup {
-  stats?: any;
-  player_id: any;
+  stats?: Record<string, number>;
+  player_id: string;
   isSubstitute: boolean;
 }
-export const toCamelCase = (str: any) => {
+export const toCamelCase = (str: string) => {
   return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
 };
 
-export const getRelevantStats = (sport: any) => {
+export const getApiErrorMessage = (error: unknown): string | undefined => {
+  if (typeof error !== "object" || error === null || !("status" in error)) {
+    return "We couldn't complete that action. Check your connection and try again.";
+  }
+
+  const { status } = error;
+  if (status === "FETCH_ERROR") {
+    return "You're offline or the server can't be reached. Check your connection and try again.";
+  }
+  if (status === "TIMEOUT_ERROR") {
+    return "The request took too long. Try again.";
+  }
+  if (status === 400 || status === 422) {
+    return "Some information needs attention. Check the form and try again.";
+  }
+  if (status === 401) {
+    return "You're not signed in. Sign in and try again.";
+  }
+  if (status === 403) {
+    return "You don't have permission to do that. Contact an administrator if you need access.";
+  }
+  if (status === 404) {
+    return "This item could not be found. Refresh the page and try again.";
+  }
+  if (status === 409) {
+    return "This change conflicts with newer information. Refresh the page and try again.";
+  }
+  if (status === 429) {
+    return "Too many requests. Wait a moment, then try again.";
+  }
+  if (typeof status === "number" && status >= 500) {
+    return "The server couldn't complete this action. Try again in a few minutes.";
+  }
+
+  return "We couldn't complete that action. Check your connection and try again.";
+};
+
+export const getRelevantStats = (sport: string | undefined) => {
   // Define relevant stats for each sport
   switch (sport) {
     case Sports.Football:
@@ -311,14 +347,14 @@ export enum GameWeek {
 
 // Define interface for team lineup
 export interface TeamLineup {
-  team_id: any;
+  team_id: string;
   players: PlayerLineup[];
 }
 
 // Define interface for fixture
 export interface Fixture {
-  home_team_id: any;
-  away_team_id: any;
+  home_team_id: TeamsProps;
+  away_team_id: TeamsProps;
   date: string;
   result?: {
     home_team_score: number;
@@ -331,14 +367,15 @@ export interface Fixture {
   stats?: PlayerStats;
   image?: string;
   gameweek: GameWeek;
-  isLive: Boolean;
+  isLive: boolean;
 }
 
 // Define interface for fixture result properties
 export interface FixtureResultProps {
+  _id: string;
   sport: string;
   division: string;
-  season: any;
+  season: string;
   fixtures: Fixture;
 }
 

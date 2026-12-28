@@ -23,11 +23,11 @@ import {
 const HomeStandings = () => {
   const [selectedType, setSelectedType] = useState("mens");
 
-  const activeSportMenu: any = useSelector<RootState>((state) => state.sport);
+  const activeSportMenu = useSelector((state: RootState) => state.sport);
 
   const { data: seasonsData } = useGetSeasonsQuery();
   const defaultSeason = seasonsData?.find(
-    (season: any) => season.currentSeason
+    (season) => season.currentSeason
   );
 
   const { data: standingsData, isLoading: isLoadingStandings } =
@@ -42,7 +42,7 @@ const HomeStandings = () => {
       }
     );
 
-  const handleTypeChange = (type: any) => {
+  const handleTypeChange = (type: string) => {
     setSelectedType(type);
   };
 
@@ -148,7 +148,7 @@ const HomeStandings = () => {
               <div></div>
             ) : (
               <div className="flex flex-col w-full md:items-center">
-                {standingsData?.map((standing: any, index: any) => (
+                {standingsData?.map((standing, index) => (
                   <div
                     key={index}
                     className={`border-b-2 ${index < 2 ? "border-l-4 border-l-[#4D8A2F]" : ""} flex h-auto gap-8 border-gray-300 px-3 py-5 md:w-full items-center md:justify-between`}
@@ -176,7 +176,7 @@ const HomeStandings = () => {
                       </p>
                     </div>
                     <div className="flex w-full text-center justify-around">
-                      {standing.metrics.map((metric: any, index: any) => (
+                      {standing.metrics.map((metric, index) => (
                         <p
                           key={index}
                           className={`w-8 ${

@@ -50,7 +50,7 @@ const HomeHighlights = () => {
           autoplay={autoplaySettings}
           modules={[Autoplay]}
         >
-          {videoData?.map((video: VideoDetails, index: any) => (
+          {videoData?.map((video: VideoDetails, index: number) => (
             <SwiperSlide key={index} style={{ backgroundColor: "unset" }}>
               <YoutubeTile
                 useType={"home-page"}

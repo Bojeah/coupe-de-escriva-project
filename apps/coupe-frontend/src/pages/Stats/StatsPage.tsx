@@ -10,19 +10,22 @@ import {
 import MetaTags from "../../components/MetaTags";
 import PageLoader from "../../components/PageLoader";
 import { getRelevantStats } from "../../utils/constants";
+import type { PlayerProps } from "../../utils/constants";
+import EmptyState from "../../components/ui/EmptyState";
+import RequestError from "../../components/ui/RequestError";
 
 const StatsPage = () => {
   const [selectedType, setSelectedType] = useState("mens");
 
-  const { data: seasonsData } = useGetSeasonsQuery();
+  const { data: seasonsData, isError: seasonsError, refetch: refetchSeasons } = useGetSeasonsQuery();
   const defaultSeason = seasonsData?.find(
-    (season: any) => season.currentSeason
+    (season) => season.currentSeason
   );
   const [selectedSeason, setSelectedSeason] = useState(defaultSeason);
 
-  const activeSportMenu: any = useSelector<RootState>((state) => state.sport);
+  const activeSportMenu = useSelector((state: RootState) => state.sport);
 
-  const { data: playersData, isLoading: isLoadingPlayers } =
+  const { data: playersData, isLoading: isLoadingPlayers, isError: playersError, refetch: refetchPlayers } =
     useGetPlayersBySeasonDivisionSportQuery(
       {
         seasonId: selectedSeason?._id,
@@ -34,41 +37,43 @@ const StatsPage = () => {
       }
     );
 
-  const handleSeasonChange = (season: any) => {
+  const handleSeasonChange = (season: NonNullable<typeof selectedSeason>) => {
     setSelectedSeason(season);
   };
 
-  const handleTypeChange = (type: any) => {
+  const handleTypeChange = (type: string) => {
     setSelectedType(type);
   };
 
   const relevantStats = getRelevantStats(activeSportMenu?.sport);
 
-  const [selectedStat, setSelectedStat] = useState(relevantStats[0]);
+  const [selectedStat, setSelectedStat] = useState(relevantStats[0] ?? "");
 
-  const handleStatChange = (stat: any) => {
+  const handleStatChange = (stat: string) => {
     setSelectedStat(stat);
   };
 
-  let filteredPlayers: any[] | undefined;
+  let filteredPlayers: PlayerProps[] | undefined;
 
   if (playersData) {
     filteredPlayers = playersData.filter(
-      (player: any) =>
-        player.stats[selectedStat] !== undefined &&
-        player.stats[selectedStat] !== 0
+      (player) =>
+        player.stats?.[selectedStat] !== undefined &&
+        player.stats?.[selectedStat] !== 0
     );
   }
 
-  const sortedPlayers = [...(filteredPlayers || [])].sort((a: any, b: any) => {
-    return b.stats[selectedStat] - a.stats[selectedStat];
+  const sortedPlayers = [...(filteredPlayers || [])].sort((a, b) => {
+    return (b.stats?.[selectedStat] ?? 0) - (a.stats?.[selectedStat] ?? 0);
   });
 
-  const processedPlayers = sortedPlayers.reduce((acc, player, index) => {
+  type RankedPlayer = Omit<PlayerProps, "position"> & { position: number };
+  const processedPlayers = sortedPlayers.reduce<RankedPlayer[]>((acc, player, index) => {
+    const playerStat = player.stats?.[selectedStat] ?? 0;
+    const previousStat = sortedPlayers[index - 1]?.stats?.[selectedStat] ?? 0;
     if (
       index === 0 ||
-      player.stats[selectedStat] !==
-        sortedPlayers[index - 1].stats[selectedStat]
+      playerStat !== previousStat
     ) {
       // If it's the first player or the current player's stat is different from the previous player's stat
       acc.push({ ...player, position: index + 1 }); // Assign new position
@@ -82,8 +87,8 @@ const StatsPage = () => {
         let newIndex = index;
         while (
           newIndex > 0 &&
-          player.stats[selectedStat] ===
-            sortedPlayers[newIndex - 1].stats[selectedStat] &&
+          playerStat ===
+            (sortedPlayers[newIndex - 1].stats?.[selectedStat] ?? 0) &&
           prevPlayer.firstname.localeCompare(player.firstname) > 0
         ) {
           newIndex--;
@@ -102,14 +107,19 @@ const StatsPage = () => {
           pageUrl={window.location.href}
         />
         {isLoadingPlayers ? (
-          <PageLoader />
+          <PageLoader label="Loading player stats..." />
+        ) : seasonsError || playersError ? (
+          <RequestError onRetry={() => {
+            if (seasonsError) void refetchSeasons();
+            if (playersError) void refetchPlayers();
+          }} />
         ) : (
           <>
             <div className="flex flex-col gap-8 md:gap-12">
-              <div className="text-3xl md:text-4xl font-bold">Stats</div>
+              <h1 className="text-3xl md:text-4xl font-bold">Stats</h1>
               <div className="flex flex-col md:flex-row md:gap-12 gap-4">
                 <div className="flex flex-col gap-2">
-                  <p className="font-medium text-base">Season</p>
+                  <p id="stats-season-label" className="font-medium text-base">Season</p>
                   <div className="border-2 md:w-[15.25rem] border-[#D9D9D9] rounded-[0.5rem]">
                     <Dropdown
                       color=""
@@ -121,10 +131,11 @@ const StatsPage = () => {
                       label={selectedSeason?.season || "Select Season"}
                       placement="bottom"
                       arrowIcon={false}
+                      aria-labelledby="stats-season-label"
                     >
-                      {seasonsData?.map((season: any) => (
+                      {seasonsData?.map((season) => (
                         <DropdownItem
-                          key={season.id}
+                          key={season._id}
                           onClick={() => handleSeasonChange(season)}
                         >
                           {season.season}
@@ -134,7 +145,7 @@ const StatsPage = () => {
                   </div>
                 </div>
                 <div className="flex flex-col gap-2">
-                  <p className="font-medium text-base">Type</p>
+                  <p id="stats-type-label" className="font-medium text-base">Type</p>
                   <div className="border-2 md:w-[15.25rem] border-[#D9D9D9] rounded-[0.5rem]">
                     <Dropdown
                       color=""
@@ -148,6 +159,7 @@ const StatsPage = () => {
                       }
                       placement="bottom"
                       arrowIcon={false}
+                      aria-labelledby="stats-type-label"
                     >
                       <DropdownItem onClick={() => handleTypeChange("mens")}>
                         Mens
@@ -159,7 +171,7 @@ const StatsPage = () => {
                   </div>
                 </div>
                 <div className="flex flex-col gap-2">
-                  <p className="font-medium text-base">Stat</p>
+                  <p id="stats-stat-label" className="font-medium text-base">Stat</p>
                   <div className="border-2 md:w-[15.25rem] border-[#D9D9D9] rounded-[0.5rem]">
                     <Dropdown
                       color=""
@@ -173,6 +185,7 @@ const StatsPage = () => {
                       }
                       placement="bottom"
                       arrowIcon={false}
+                      aria-labelledby="stats-stat-label"
                     >
                       {relevantStats?.map((stat: string) => (
                         <DropdownItem
@@ -201,7 +214,7 @@ const StatsPage = () => {
                   </div>
                   {processedPlayers.length !== 0 ? (
                     <>
-                      {processedPlayers?.map((player: any, index: number) => (
+                      {processedPlayers?.map((player, index: number) => (
                         <div key={player._id}>
                           <div
                             key={index}
@@ -228,14 +241,14 @@ const StatsPage = () => {
                               </p>
                             </div>
                             <p className="font-bold flex col-span-2 justify-center">
-                              {player.stats[selectedStat]}
+                              {player.stats?.[selectedStat] ?? 0}
                             </p>
                           </div>
                         </div>
                       ))}
                     </>
                   ) : (
-                    <div className="h-44 flex justify-center items-center text-[#888C90] w-full md:text-lg font-semibold">{`No Available ${selectedStat[0].toUpperCase() + selectedStat.slice(1)} Stat for ${activeSportMenu?.sport[0].toUpperCase() + activeSportMenu?.sport.slice(1)} ${selectedType[0].toUpperCase() + selectedType.slice(1)}`}</div>
+                    <EmptyState title={`No ${selectedStat} stats available`} description={`No player stats are available for ${activeSportMenu?.sport} ${selectedType} in this season.`} />
                   )}
                 </div>
               </div>

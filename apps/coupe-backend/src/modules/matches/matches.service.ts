@@ -1,7 +1,7 @@
-import { HttpException, HttpStatus, Injectable, Type } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
-import { FixtureResultProps, TeamLineup } from './interfaces/match.interfaces';
+import { FixtureResultProps } from './interfaces/match.interfaces';
 import {
   FixtureResultDto,
   SubstitutionDto,
@@ -17,7 +17,6 @@ import {
   VolleyballStandingMetric,
 } from '../standings/interfaces/standing.interfaces';
 import { StandingsService } from '../standings/standings.service';
-import { PlayerProps } from '../players/interfaces/player.interfaces';
 import { PlayersService } from '../players/players.service';
 import { Sports } from '../teams/interfaces/team.interfaces';
 
@@ -213,17 +212,36 @@ export class FixtureResultsService {
 
     if (!existingFixtureResult.fixtures.result) {
       await this.incrementPlayedInStandings(existingFixtureResult);
-
-      return await this.update(id, {
-        fixtures: {
-          result: {
-            home_team_score: 0,
-            away_team_score: 0,
-          },
-          ...existingFixtureResult.fixtures,
-        },
-      });
     }
+
+    return await this.update(id, {
+      fixtures: {
+        ...existingFixtureResult.fixtures,
+        result: existingFixtureResult.fixtures.result || {
+          home_team_score: 0,
+          away_team_score: 0,
+        },
+        isLive: true,
+      },
+    });
+  }
+
+  async endMatch(id: string): Promise<FixtureResultProps> {
+    const existingFixtureResult = await this.fixtureResultModel.findById(id);
+
+    if (!existingFixtureResult) {
+      throw new HttpException(
+        'Fixture result not found',
+        HttpStatus.INTERNAL_SERVER_ERROR,
+      );
+    }
+
+    return await this.update(id, {
+      fixtures: {
+        ...existingFixtureResult.fixtures,
+        isLive: false,
+      },
+    });
   }
 
   private async incrementPlayedInStandings(
@@ -357,13 +375,14 @@ export class FixtureResultsService {
 
     if (isGoalOrPoint) {
       const statValue = stat[statType];
-      const currentScore = updatedFixtureResult.fixtures.result[
-        isHomeTeam ? 'home_team_score' : 'away_team_score'
-      ];
+      const currentScore =
+        updatedFixtureResult.fixtures.result[
+          isHomeTeam ? 'home_team_score' : 'away_team_score'
+        ];
       updatedFixtureResult.fixtures.result[
         isHomeTeam ? 'home_team_score' : 'away_team_score'
       ] = currentScore + statValue;
-    
+
       await this.updateStandings(
         existingFixtureResult,
         updatedFixtureResult,
@@ -706,13 +725,11 @@ export class FixtureResultsService {
     }
 
     const homeTeamObjectId = existingFixtureResult.fixtures.home_team_id;
-    const awayTeamObjectId = existingFixtureResult.fixtures.away_team_id;
-
     // Determine if the team is the home or away team
     const isHomeTeam = teamObjectId.equals(homeTeamObjectId);
 
     // Update the lineup based on the team
-    let updatedLineup = existingFixtureResult.fixtures.lineup || {};
+    const updatedLineup = existingFixtureResult.fixtures.lineup || {};
 
     if (isHomeTeam) {
       updatedLineup.home = lineupDto;

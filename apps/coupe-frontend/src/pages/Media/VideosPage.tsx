@@ -6,6 +6,8 @@ import { VideoDetails } from "../../utils/constants";
 import YoutubeTile from "../../components/HighlightTile";
 import { useGetVideosQuery } from "../../store/slices/appSlice";
 import MetaTags from "../../components/MetaTags";
+import EmptyState from "../../components/ui/EmptyState";
+import RequestError from "../../components/ui/RequestError";
 
 const VideosPage = () => {
   // const dispatch = useDispatch<any>();
@@ -16,7 +18,7 @@ const VideosPage = () => {
   //   (state) => state.user
   // );
 
-  const { data: videoData, isLoading: isLoadingVideo } = useGetVideosQuery(
+  const { data: videoData, isLoading: isLoadingVideo, isError, refetch } = useGetVideosQuery(
     undefined,
     {
       refetchOnMountOrArgChange: 3600,
@@ -43,11 +45,15 @@ const VideosPage = () => {
           pageUrl={window.location.href}
         />
         <div className="flex flex-col gap-8 md:gap-12">
-          <div className="text-3xl md:text-4xl font-bold">Videos</div>
+          <h1 className="text-3xl md:text-4xl font-bold">Videos</h1>
 
           <>
             {isLoadingVideo ? (
-              <PageLoader />
+              <PageLoader label="Loading videos..." />
+            ) : isError ? (
+              <RequestError onRetry={() => void refetch()} />
+            ) : !currentVideos?.length ? (
+              <EmptyState title="No videos yet" description="Check back later for match highlights." />
             ) : (
               <>
                 <div className="grid lg:grid-cols-3 md:grid-cols-3 grid-cols-2  h-full md:gap-x-6 md:gap-y-10 gap-4">
@@ -64,11 +70,11 @@ const VideosPage = () => {
                     />
                   ))}
                 </div>
-                <Pagination
+                {totalPages > 1 && <Pagination
                   currentPage={currentPage}
                   totalPages={totalPages}
                   onPageChange={onPageChange}
-                />
+                />}
               </>
             )}
           </>

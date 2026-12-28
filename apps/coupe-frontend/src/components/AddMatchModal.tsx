@@ -1,5 +1,5 @@
 import { Modal, Alert } from "flowbite-react";
-import { Form, Formik } from "formik";
+import { Form, Formik, getIn } from "formik";
 import { useCallback,  useState } from "react";
 import { AddFixtureResultProps } from "../store/interfaces/user.interface";
 import {
@@ -13,10 +13,13 @@ import AddItemErrorModal from "./AddItemErrorModal";
 import { AddFixtureResultSchema } from "../utils/Yup";
 import { GameWeek } from "../utils/constants";
 import PageLoader from "./PageLoader";
+import { getApiErrorMessage } from "../utils/constants";
+import Dialog from "./ui/Dialog";
+import FocusFirstError from "./ui/FocusFirstError";
 
 interface AddMatchModalProps {
   openModal: boolean;
-  setOpenModal: any;
+  setOpenModal: (open: boolean) => void;
 }
 
 const AddMatchModal = ({ openModal, setOpenModal }: AddMatchModalProps) => {
@@ -26,10 +29,10 @@ const AddMatchModal = ({ openModal, setOpenModal }: AddMatchModalProps) => {
 
   const { data: seasonsData } = useGetSeasonsQuery();
   const defaultSeason = seasonsData?.find(
-    (season: any) => season.currentSeason
+    (season) => season.currentSeason
   );
 
-  const [addMatch, { error: addMatchError, isError: addMatchIsError }]: any =
+  const [addMatch, { error: addMatchError, isError: addMatchIsError }] =
     useCreateFixtureResultMutation();
 
   const { data: teamsData } = useGetTeamsQuery();
@@ -41,8 +44,6 @@ const AddMatchModal = ({ openModal, setOpenModal }: AddMatchModalProps) => {
     }
   };
 
-  console.log(addMatchError);
-
   const handleAddMatch = useCallback(
     async (props: AddFixtureResultProps) => {
       setIsAddMatchLoading(true);
@@ -51,11 +52,11 @@ const AddMatchModal = ({ openModal, setOpenModal }: AddMatchModalProps) => {
      
         const response = await addMatch(props);
 
-        if (response?.data) {
+        if ("data" in response) {
           setOpenStatusModal(true);
         }
 
-        if (response?.error) {
+        if ("error" in response) {
           scrollToTarget();
           setOpenStatussModal(true);
         }
@@ -68,7 +69,6 @@ const AddMatchModal = ({ openModal, setOpenModal }: AddMatchModalProps) => {
     [
       addMatch,
       setIsAddMatchLoading,
-      setOpenModal,
       setOpenStatusModal,
       setOpenStatussModal,
     ]
@@ -76,25 +76,24 @@ const AddMatchModal = ({ openModal, setOpenModal }: AddMatchModalProps) => {
 
   return (
     <>
-      <Modal
+      <Dialog
         dismissible
         size={"2xl"}
-        show={openModal}
+        open={openModal}
         onClose={() => setOpenModal(false)}
+        title="Add match"
       >
-        <Modal.Header className="text-[#1C274C] text-[1.7rem] font-semibold flex justify-center items-center w-full">
-          Add Match
-        </Modal.Header>
 
         {!teamsData ? (
           <PageLoader />
         ) : (
           <Modal.Body className="overflow-y-visible flex flex-col justify-center w-full max-w-[62rem] bg-[#ffffff] gap-8 rounded-[1.1875rem] px-8 pb-8">
             <Formik
+              validateOnChange={false}
               initialValues={{
                 sport: "", // Provide initial values for all fields
                 division: "",
-                season: defaultSeason?._id,
+                season: defaultSeason?._id ?? "",
                 fixtures: {
                   home_team_id: "",
                   away_team_id: "",
@@ -105,37 +104,51 @@ const AddMatchModal = ({ openModal, setOpenModal }: AddMatchModalProps) => {
               validationSchema={AddFixtureResultSchema}
               onSubmit={handleAddMatch}
             >
-              {({ errors, setFieldValue }) => (
-                <Form className="flex w-full flex-col gap-7 overflow-auto">
+              {({ errors, touched, values, setFieldValue, setFieldTouched, submitCount }) => {
+                const updateField = (field: string, value: string) =>
+                  setFieldValue(field, value, Boolean(getIn(touched, field) || submitCount));
+                const hasError = (field: string) =>
+                  Boolean(getIn(touched, field) || submitCount > 0) && Boolean(getIn(errors, field));
+
+                return (
+                <Form noValidate className="flex w-full flex-col gap-7 overflow-auto">
+                  <FocusFirstError />
                   {addMatchIsError && (
                     <Alert color="failure" className="py-3">
                       <span className="font-medium" id="error-alert">
-                        {addMatchError && addMatchError?.data?.message}
+                        {getApiErrorMessage(addMatchError)}
                       </span>
                     </Alert>
                   )}
 
                   {/* Select Season */}
                   <div className="w-full flex flex-col gap-3 md:gap-0 md:flex-row">
-                    <div className="w-40 text-slate-700 text-sm font-medium  leading-tight">
+                    <label htmlFor="add-match-season" className="w-40 text-slate-700 text-sm font-medium leading-tight">
                       Select Season*
-                    </div>
+                    </label>
                     <div className="flex flex-col w-full">
                       <select
+                        id="add-match-season"
+                        name="season"
+                        value={values.season}
+                        aria-describedby={hasError("season") ? "add-match-season-error" : undefined}
+                        aria-invalid={hasError("season")}
+                        onBlur={() => setFieldTouched("season", true)}
                         className="flex shadow-none px-4 py-2 bg-white rounded-lg border-[#D9D9D9] w-full items-center"
                         onChange={(e) => {
-                          setFieldValue("season", e.target.value);
+                          updateField("season", e.target.value);
                         }}
                       >
-                        {seasonsData?.map((season: any) => (
+                        <option value="" disabled>Select season</option>
+                        {seasonsData?.map((season) => (
                           <option key={season._id} value={season._id}>
                             {`${season.season}`}
                           </option>
                         ))}
                       </select>
-                      {errors && errors.season && (
-                        <p className="text-[12px] mt-1 text-custom-danger">
-                          {errors.season}
+                      {hasError("season") && (
+                        <p id="add-match-season-error" role="alert" className="text-[12px] mt-1 text-custom-danger">
+                          {getIn(errors, "season")}
                         </p>
                       )}
                     </div>
@@ -143,17 +156,23 @@ const AddMatchModal = ({ openModal, setOpenModal }: AddMatchModalProps) => {
 
                   {/* Select Sport */}
                   <div className="w-full flex flex-col gap-3 md:gap-0 md:flex-row">
-                    <div className="w-40 text-slate-700 text-sm font-medium  leading-tight">
+                    <label htmlFor="add-match-sport" className="w-40 text-slate-700 text-sm font-medium leading-tight">
                       Select Sport*
-                    </div>
+                    </label>
                     <div className="flex flex-col w-full">
                       <select
+                        id="add-match-sport"
+                        name="sport"
+                        value={values.sport}
+                        aria-describedby={hasError("sport") ? "add-match-sport-error" : undefined}
+                        aria-invalid={hasError("sport")}
+                        onBlur={() => setFieldTouched("sport", true)}
                         className="flex shadow-none px-4 py-2 bg-white rounded-lg border-[#D9D9D9] w-full items-center"
                         onChange={(e) => {
-                          setFieldValue("sport", e.target.value);
+                          updateField("sport", e.target.value);
                         }}
                       >
-                        <option>Select Sport</option>
+                        <option value="" disabled>Select Sport</option>
                         <option key={"football"} value={"football"}>
                           Football
                         </option>
@@ -164,9 +183,9 @@ const AddMatchModal = ({ openModal, setOpenModal }: AddMatchModalProps) => {
                           Volleyball
                         </option>
                       </select>
-                      {errors && errors.season && (
-                        <p className="text-[12px] mt-1 text-custom-danger">
-                          {errors.season}
+                      {hasError("sport") && (
+                        <p id="add-match-sport-error" role="alert" className="text-[12px] mt-1 text-custom-danger">
+                          {getIn(errors, "sport")}
                         </p>
                       )}
                     </div>
@@ -174,17 +193,23 @@ const AddMatchModal = ({ openModal, setOpenModal }: AddMatchModalProps) => {
 
                   {/* Select Season */}
                   <div className="w-full flex flex-col gap-3 md:gap-0 md:flex-row">
-                    <div className="w-40 text-slate-700 text-sm font-medium  leading-tight">
+                    <label htmlFor="add-match-division" className="w-40 text-slate-700 text-sm font-medium leading-tight">
                       Select Division*
-                    </div>
+                    </label>
                     <div className="flex flex-col w-full">
                       <select
+                        id="add-match-division"
+                        name="division"
+                        value={values.division}
+                        aria-describedby={hasError("division") ? "add-match-division-error" : undefined}
+                        aria-invalid={hasError("division")}
+                        onBlur={() => setFieldTouched("division", true)}
                         className="flex shadow-none px-4 py-2 bg-white rounded-lg border-[#D9D9D9] w-full items-center"
                         onChange={(e) => {
-                          setFieldValue("division", e.target.value);
+                          updateField("division", e.target.value);
                         }}
                       >
-                        <option>Select Division</option>
+                        <option value="" disabled>Select Division</option>
                         <option key={"mens"} value={"mens"}>
                           Mens
                         </option>
@@ -192,9 +217,9 @@ const AddMatchModal = ({ openModal, setOpenModal }: AddMatchModalProps) => {
                          Womens
                         </option>
                       </select>
-                      {errors && errors.season && (
-                        <p className="text-[12px] mt-1 text-custom-danger">
-                          {errors.season}
+                      {hasError("division") && (
+                        <p id="add-match-division-error" role="alert" className="text-[12px] mt-1 text-custom-danger">
+                          {getIn(errors, "division")}
                         </p>
                       )}
                     </div>
@@ -202,68 +227,76 @@ const AddMatchModal = ({ openModal, setOpenModal }: AddMatchModalProps) => {
 
                   {/* Select Team */}
                   <div className="w-full flex flex-col gap-3 md:gap-0 md:flex-row">
-                    <div className="w-40 text-slate-700 text-sm font-medium  leading-tight">
+                    <label htmlFor="add-match-home-team" className="w-40 text-slate-700 text-sm font-medium leading-tight">
                       Select Home Team*
-                    </div>
+                    </label>
                     <div className="flex flex-col w-full">
                       <select
+                        id="add-match-home-team"
+                        name="fixtures.home_team_id"
+                        value={values.fixtures.home_team_id}
+                        aria-describedby={hasError("fixtures.home_team_id") ? "add-match-home-team-error" : undefined}
+                        aria-invalid={hasError("fixtures.home_team_id")}
+                        onBlur={() => setFieldTouched("fixtures.home_team_id", true)}
                         className="flex shadow-none px-4 py-2 bg-white rounded-lg border-[#D9D9D9] w-full items-center"
                         onChange={(e) => {
-                          setFieldValue(
-                            "fixtures.home_team_id",
-                            e.target.value
-                          );
+                          updateField("fixtures.home_team_id", e.target.value);
                           // Find the selected team object from teams array based on e.target.value
                     
                         }}
                       >
-                        {teamsData?.map((team: any) => (
+                        <option value="" disabled>Select home team</option>
+                        {teamsData?.map((team) => (
                           <option key={team._id} value={team._id}>
                             {`${team.name} - ${team.sport} - ${team.division}`}
                           </option>
                         ))}
                       </select>
-                      {errors && errors?.fixtures?.home_team_id && (
-                        <p className="text-[12px] mt-1 text-custom-danger">
-                          {errors.fixtures.home_team_id}
+                      {hasError("fixtures.home_team_id") && (
+                        <p id="add-match-home-team-error" role="alert" className="text-[12px] mt-1 text-custom-danger">
+                          {getIn(errors, "fixtures.home_team_id")}
                         </p>
                       )}
                     </div>
                   </div>
 
                   <div className="w-full flex flex-col gap-3 md:gap-0 md:flex-row">
-                    <div className="w-40 text-slate-700 text-sm font-medium  leading-tight">
+                    <label htmlFor="add-match-away-team" className="w-40 text-slate-700 text-sm font-medium leading-tight">
                       Select Away Team*
-                    </div>
+                    </label>
                     <div className="flex flex-col w-full">
                       <select
+                        id="add-match-away-team"
+                        name="fixtures.away_team_id"
+                        value={values.fixtures.away_team_id}
+                        aria-describedby={hasError("fixtures.away_team_id") ? "add-match-away-team-error" : undefined}
+                        aria-invalid={hasError("fixtures.away_team_id")}
+                        onBlur={() => setFieldTouched("fixtures.away_team_id", true)}
                         className="flex shadow-none px-4 py-2 bg-white rounded-lg border-[#D9D9D9] w-full items-center"
                         onChange={(e) => {
-                          setFieldValue(
-                            "fixtures.away_team_id",
-                            e.target.value
-                          );
+                          updateField("fixtures.away_team_id", e.target.value);
                          
                         }}
                       >
-                        {teamsData?.map((team: any) => (
+                        <option value="" disabled>Select away team</option>
+                        {teamsData?.map((team) => (
                           <option key={team._id} value={team._id}>
                             {`${team.name} - ${team.sport} - ${team.division}`}
                           </option>
                         ))}
                       </select>
-                      {errors && errors?.fixtures?.away_team_id && (
-                        <p className="text-[12px] mt-1 text-custom-danger">
-                          {errors.fixtures.away_team_id}
+                      {hasError("fixtures.away_team_id") && (
+                        <p id="add-match-away-team-error" role="alert" className="text-[12px] mt-1 text-custom-danger">
+                          {getIn(errors, "fixtures.away_team_id")}
                         </p>
                       )}
                     </div>
                   </div>
 
                   <div className="w-full flex flex-col gap-3 md:gap-0 md:flex-row">
-                    <div className="w-40 text-slate-700 text-sm font-medium  leading-tight">
+                    <label htmlFor="add-match-date" className="w-40 text-slate-700 text-sm font-medium leading-tight">
                       Date*
-                    </div>
+                    </label>
 
                     <div className="flex flex-col w-full">
                       <div className="relative w-full">
@@ -279,8 +312,14 @@ const AddMatchModal = ({ openModal, setOpenModal }: AddMatchModalProps) => {
                           </svg>
                         </div>
                         <input
+                          id="add-match-date"
+                          name="fixtures.date"
+                          value={values.fixtures.date}
+                          aria-describedby={hasError("fixtures.date") ? "add-match-date-error" : undefined}
+                          aria-invalid={hasError("fixtures.date")}
+                          onBlur={() => setFieldTouched("fixtures.date", true)}
                           onChange={(e) =>
-                            setFieldValue("fixtures.date", e.target.value)
+                            updateField("fixtures.date", e.target.value)
                           }
                           datepicker-orientation="top"
                           type="date"
@@ -288,23 +327,29 @@ const AddMatchModal = ({ openModal, setOpenModal }: AddMatchModalProps) => {
                           placeholder="Select date"
                         />
                       </div>
-                      {errors && errors.fixtures?.date && (
-                        <p className="text-[12px] mt-1 text-custom-danger">
-                          {errors.fixtures.date}
+                      {hasError("fixtures.date") && (
+                        <p id="add-match-date-error" role="alert" className="text-[12px] mt-1 text-custom-danger">
+                          {getIn(errors, "fixtures.date")}
                         </p>
                       )}
                     </div>
                   </div>
 
                   <div className="w-full flex flex-col gap-3 md:gap-0 md:flex-row">
-                    <div className="w-40 text-slate-700 text-sm font-medium  leading-tight">
+                    <label htmlFor="add-match-gameweek" className="w-40 text-slate-700 text-sm font-medium leading-tight">
                       Select Gameweek*
-                    </div>
+                    </label>
                     <div className="flex flex-col w-full">
                       <select
+                        id="add-match-gameweek"
+                        name="fixtures.gameweek"
+                        value={values.fixtures.gameweek}
+                        aria-describedby={hasError("fixtures.gameweek") ? "add-match-gameweek-error" : undefined}
+                        aria-invalid={hasError("fixtures.gameweek")}
+                        onBlur={() => setFieldTouched("fixtures.gameweek", true)}
                         className="flex shadow-none px-4 py-2 bg-white rounded-lg border-[#D9D9D9] w-full items-center"
                         onChange={(e) => {
-                          setFieldValue("fixtures.gameweek", e.target.value);
+                          updateField("fixtures.gameweek", e.target.value);
                         }}
                       >
                         {Object.values(GameWeek).map((week) => (
@@ -313,11 +358,9 @@ const AddMatchModal = ({ openModal, setOpenModal }: AddMatchModalProps) => {
                           </option>
                         ))}
                       </select>
-                      {errors &&
-                        errors.fixtures &&
-                        errors.fixtures.gameweek && (
-                          <p className="text-[12px] mt-1 text-custom-danger">
-                            {errors.fixtures.gameweek}
+                      {hasError("fixtures.gameweek") && (
+                          <p id="add-match-gameweek-error" role="alert" className="text-[12px] mt-1 text-custom-danger">
+                            {getIn(errors, "fixtures.gameweek")}
                           </p>
                         )}
                     </div>
@@ -325,6 +368,7 @@ const AddMatchModal = ({ openModal, setOpenModal }: AddMatchModalProps) => {
 
                   <div className="flex border-0 justify-between w-full">
                     <button
+                      type="button"
                       className={`font-semibold rounded-[0.5125rem] text-custom-primary-1 w-60 h-[2.5rem] px-4 justify-center items-center self-end hover:bg-white hover:border border-3 hover:border-custom-primary-1 hover:text-custom-primary-1`}
                       onClick={() => setOpenModal(false)}
                     >
@@ -340,12 +384,14 @@ const AddMatchModal = ({ openModal, setOpenModal }: AddMatchModalProps) => {
                           : "border-white"
                       }  font-semibold rounded-[0.5125rem]  text-white w-60 h-[2.5rem] px-4 justify-center items-center self-end hover:bg-custom-primary-2 hover:border border-3 hover:border-white hover:text-white`}
                       disabled={isAddMatchLoading}
+                      aria-busy={isAddMatchLoading}
                     >
-                      {isAddMatchLoading ? <ButtonSpinner /> : "Add"}
+                      {isAddMatchLoading ? <><ButtonSpinner /> Saving fixture...</> : "Save fixture"}
                     </button>
                   </div>
                 </Form>
-              )}
+              );
+              }}
             </Formik>
           </Modal.Body>
         )}
@@ -358,9 +404,9 @@ const AddMatchModal = ({ openModal, setOpenModal }: AddMatchModalProps) => {
         <AddItemErrorModal
           openModal={openStatussModal}
           setOpenModal={setOpenStatussModal}
-          message={"An error occurred while adding the Fixture."}
+          message={getApiErrorMessage(addMatchError) ?? "We couldn't save the fixture. Check the form and try again."}
         />
-      </Modal>
+      </Dialog>
     </>
   );
 };

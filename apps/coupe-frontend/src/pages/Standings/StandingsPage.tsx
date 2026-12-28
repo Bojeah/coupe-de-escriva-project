@@ -20,20 +20,22 @@ import {
 import { RootState } from "../../store/store";
 import PageLoader from "../../components/PageLoader";
 import MetaTags from "../../components/MetaTags";
+import EmptyState from "../../components/ui/EmptyState";
+import RequestError from "../../components/ui/RequestError";
 
 const StandingsPage = () => {
   const [selectedType, setSelectedType] = useState("mens");
 
-  const activeSportMenu: any = useSelector<RootState>((state) => state.sport);
+  const activeSportMenu = useSelector((state: RootState) => state.sport);
 
-  const { data: seasonsData } = useGetSeasonsQuery();
+  const { data: seasonsData, isError: seasonsError, refetch: refetchSeasons } = useGetSeasonsQuery();
   const defaultSeason = seasonsData?.find(
-    (season: any) => season.currentSeason
+    (season) => season.currentSeason
   );
 
   const [selectedSeason, setSelectedSeason] = useState(defaultSeason);
 
-  const { data: standingsData, isLoading: isLoadingStandings } =
+  const { data: standingsData, isLoading: isLoadingStandings, isError: standingsError, refetch: refetchStandings } =
     useGetStandingsBySeasonDivisionSportQuery(
       {
         seasonId: selectedSeason?._id,
@@ -45,7 +47,7 @@ const StandingsPage = () => {
       }
     );
 
-  const { data: fixtureResultsData, isLoading: isLoadingfixtureResults } =
+  const { data: fixtureResultsData, isLoading: isLoadingfixtureResults, isError: fixturesError, refetch: refetchFixtures } =
     useGetFixtureResultsBySeasonDivisionSportQuery(
       {
         seasonId: defaultSeason?._id,
@@ -57,11 +59,11 @@ const StandingsPage = () => {
       }
     );
 
-  const handleSeasonChange = (season: any) => {
+  const handleSeasonChange = (season: NonNullable<typeof selectedSeason>) => {
     setSelectedSeason(season);
   };
 
-  const handleTypeChange = (type: any) => {
+  const handleTypeChange = (type: string) => {
     setSelectedType(type);
   };
 
@@ -73,10 +75,10 @@ const StandingsPage = () => {
           pageUrl={window.location.href}
         />
         <div className="flex flex-col gap-8 md:gap-12">
-          <div className="text-3xl md:text-4xl font-bold">Standings</div>
+          <h1 className="text-3xl md:text-4xl font-bold">Standings</h1>
           <div className="flex flex-col md:flex-row md:gap-12 gap-4">
             <div className="flex flex-col gap-2">
-              <p className="font-medium text-base md:text-lg">Season</p>
+              <p id="standings-season-label" className="font-medium text-base md:text-lg">Season</p>
               <div className="border-2 w-[15.25rem] border-[#D9D9D9] rounded-[0.5rem]">
                 <Dropdown
                   color=""
@@ -88,10 +90,11 @@ const StandingsPage = () => {
                   label={selectedSeason?.season || "Select Season"}
                   placement="bottom"
                   arrowIcon={false}
+                  aria-labelledby="standings-season-label"
                 >
-                  {seasonsData?.map((season: any) => (
+                  {seasonsData?.map((season) => (
                     <DropdownItem
-                      key={season.id}
+                      key={season._id}
                       onClick={() => handleSeasonChange(season)}
                     >
                       {season.season}
@@ -102,7 +105,7 @@ const StandingsPage = () => {
             </div>
 
             <div className="flex flex-col gap-2">
-              <p className="font-medium text-base md:text-lg">Type</p>
+              <p id="standings-type-label" className="font-medium text-base md:text-lg">Type</p>
               <div className="border-2 w-[15.25rem] border-[#D9D9D9] rounded-[0.5rem]">
                 <Dropdown
                   color=""
@@ -114,6 +117,7 @@ const StandingsPage = () => {
                   label={selectedType[0].toUpperCase() + selectedType.slice(1)}
                   placement="bottom"
                   arrowIcon={false}
+                  aria-labelledby="standings-type-label"
                 >
                   <DropdownItem onClick={() => handleTypeChange("mens")}>
                     Mens
@@ -166,8 +170,16 @@ const StandingsPage = () => {
               </div>
             </div>
 
-            {isLoadingStandings && isLoadingfixtureResults ? (
-              <PageLoader />
+            {isLoadingStandings || isLoadingfixtureResults ? (
+              <PageLoader label="Loading standings..." />
+            ) : seasonsError || standingsError || fixturesError ? (
+              <RequestError onRetry={() => {
+                if (seasonsError) void refetchSeasons();
+                if (standingsError) void refetchStandings();
+                if (fixturesError) void refetchFixtures();
+              }} />
+            ) : !standingsData?.length ? (
+              <EmptyState title="No standings available" description="There are no standings for this season and division yet." />
             ) : (
               <div className="flex flex-col w-[46rem] md:w-full md:items-center">
                 {standingsData &&
@@ -180,18 +192,18 @@ const StandingsPage = () => {
                         <p className="flex justify-between font-bold w-10 text-center order items-center">
                           {standing.prevPosition &&
                           standing.prevPosition < standing.position ? (
-                            <FaChevronDown color="red" /> // Render down arrow if previous position is greater
+                            <FaChevronDown color="red" aria-label="Moved down" />
                           ) : standing.prevPosition &&
                             standing.prevPosition > standing.position ? (
-                            <FaChevronUp color="green" /> // Render up arrow if previous position is smaller
+                            <FaChevronUp color="green" aria-label="Moved up" />
                           ) : (
-                            <FaMinus color="grey" /> // Render equals icon if positions are equal or previous position is not defined
+                            <FaMinus color="grey" aria-label="No position change" />
                           )}
                           {standing.position}
                         </p>
                         <img
                           src={`/assets/images/${standing.team.name?.toLowerCase().replace(/\s+/g, "-")}-logo.svg`}
-                          alt="Logo"
+                          alt={`${standing.team.name} logo`}
                           className="w-fit h-7"
                         />
                         <p className="font-bold whitespace-nowrap">
@@ -214,7 +226,7 @@ const StandingsPage = () => {
                         {Array.from({ length: 5 }).map((_, i) => {
                           const latestFixtures =
                             fixtureResultsData
-                              ?.filter((fixture: any) => {
+                              ?.filter((fixture) => {
                                 const homeTeamName =
                                   fixture.fixtures.home_team_id.name
                                     .toLowerCase()
@@ -235,7 +247,7 @@ const StandingsPage = () => {
                                 );
                               })
                               .sort(
-                                (a: any, b: any) =>
+                                (a, b) =>
                                   new Date(b.fixtures.date).getTime() -
                                   new Date(a.fixtures.date).getTime()
                               )

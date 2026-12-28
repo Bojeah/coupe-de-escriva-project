@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import PageLayout from "../../components/PageLayout";
 import {
   getRelevantStats,
+  PlayerProps,
   teamsList,
   toCamelCase,
 } from "../../utils/constants";
@@ -16,12 +17,18 @@ import { useSelector } from "react-redux";
 import { RootState } from "../../store/store";
 import PageLoader from "../../components/PageLoader";
 import MetaTags from "../../components/MetaTags";
-import { Role, UserStateProps } from "../../store/interfaces/user.interface";
+import {
+  PlayerLineup,
+  Role,
+  UserStateProps,
+} from "../../store/interfaces/user.interface";
 import ConfirmationModal from "../../components/ConfirmationModal";
 import AddLineUpModal from "../../components/AddLineUpModal";
 import { FaUsers } from "react-icons/fa";
 import { Avatar } from "flowbite-react";
 import AddMatchStatsModal from "../../components/AddMatchStatsModal";
+import EmptyState from "../../components/ui/EmptyState";
+import RequestError from "../../components/ui/RequestError";
 
 const MatchDetails = () => {
   const params = useParams();
@@ -38,12 +45,12 @@ const MatchDetails = () => {
     (state) => state.user
   );
 
-  const { data: fixtureResultData, isLoading: isLoadingFixtureResult } =
+  const { data: fixtureResultData, isLoading: isLoadingFixtureResult, isError: fixtureError, refetch: refetchFixture } =
     useGetFixtureResultByIdQuery(fixtureResultId, {
       refetchOnMountOrArgChange: 10,
     });
 
-  const handleChangeTab = (tabId: any) => {
+  const handleChangeTab = (tabId: string) => {
     setActiveDetailTab(tabId);
     const tabElement = document.getElementById(tabId);
     if (tabElement) {
@@ -53,8 +60,8 @@ const MatchDetails = () => {
     }
   };
 
-  const [updateFixtureResult]: any = useUpdateFixtureResultMutation();
-  const [endMatch]: any = useEndMatchMutation();
+  const [updateFixtureResult] = useUpdateFixtureResultMutation();
+  const [endMatch] = useEndMatchMutation();
 
   const handleStartGame = () => {
     setOpenConfirmationModal(true);
@@ -73,8 +80,8 @@ const MatchDetails = () => {
   };
 
   const [isSticky, setIsSticky] = useState(false);
-  const stickyRef = useRef<any>(null);
-  const contentRef = useRef<any>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -94,14 +101,14 @@ const MatchDetails = () => {
     };
   }, []);
 
-  const homeTeam: any = teamsList?.find(
+  const homeTeam = teamsList?.find(
     (team) =>
       team?.label ===
       fixtureResultData?.fixtures?.home_team_id?.name
         ?.toLowerCase()
         ?.replace(/\s/g, "-")
   );
-  const awayTeam: any = teamsList?.find(
+  const awayTeam = teamsList?.find(
     (team) =>
       team?.label ===
       fixtureResultData?.fixtures?.away_team_id?.name
@@ -109,17 +116,17 @@ const MatchDetails = () => {
         ?.replace(/\s/g, "-")
   );
 
-  const { data: homePlayersData, isLoading: isLoadingHomePlayers } =
+  const { data: homePlayersData, isLoading: isLoadingHomePlayers, isError: homePlayersError, refetch: refetchHomePlayers } =
     useGetPlayersByTeamIdQuery(fixtureResultData?.fixtures?.home_team_id?._id, {
       refetchOnMountOrArgChange: 10,
     });
 
-  const { data: awayPlayersData, isLoading: isLoadingAwayPlayers } =
+  const { data: awayPlayersData, isLoading: isLoadingAwayPlayers, isError: awayPlayersError, refetch: refetchAwayPlayers } =
     useGetPlayersByTeamIdQuery(fixtureResultData?.fixtures?.away_team_id?._id, {
       refetchOnMountOrArgChange: 10,
     });
 
-  const positionAbbreviations: any = {
+  const positionAbbreviations: Record<string, string> = {
     Defender: "DEF",
     Midfielder: "MID",
     Forward: "FWD",
@@ -141,35 +148,36 @@ const MatchDetails = () => {
 
   // Helper function to filter players by team ID and role
   const filterPlayers = (
-    players: any,
-    teamId: any,
-    role: any,
-    isSubstitute: any
+    players: PlayerProps[] | undefined,
+    teamId: string | undefined,
+    role: string,
+    isSubstitute: (player: PlayerProps) => boolean
   ) => {
     return players?.filter(
-      (player: any) =>
-        player?.team._id === teamId &&
+      (player) =>
+        player?.team?._id === teamId &&
         player?.playerRole === role &&
         isSubstitute(player)
     );
   };
 
   // Helper function to check if a player is a substitute
-  const isSubstitute = (player: any) => {
+  const isSubstitute = (player: PlayerProps) => {
     const lineup =
       player?.team?._id === homeTeamId
         ? fixtureResultData?.fixtures?.lineup?.home
         : fixtureResultData?.fixtures?.lineup?.away;
     return lineup?.players.some(
-      (p: any) => p?.player_id === player?._id && p?.isSubstitute
-    );
+      (p: PlayerLineup) => p?.player_id === player?._id && p?.isSubstitute
+    ) ?? false;
   };
 
   // Sort players by position abbreviation
-  const sortPlayersByPosition = (players: any) => {
-    return players?.sort((a: any, b: any) => {
+  const sortPlayersByPosition = (players: PlayerProps[] | undefined) => {
+    return players?.sort((a, b) => {
       const positionOrder =
-        positionAbbreviations[a?.position] - positionAbbreviations[b?.position];
+        Number(positionAbbreviations[a?.position]) -
+        Number(positionAbbreviations[b?.position]);
       if (positionOrder !== 0) {
         return positionOrder;
       } else {
@@ -179,8 +187,13 @@ const MatchDetails = () => {
     });
   };
 
-  const groupPlayerStatsByType = (players: any) =>
-    players?.reduce((acc: any, player: any) => {
+  type PlayerStatEntry = { player_id: string; value: number };
+  type PlayerStatGroups = Record<string, PlayerStatEntry[]>;
+
+  const groupPlayerStatsByType = (
+    players: PlayerLineup[] | undefined
+  ): PlayerStatGroups =>
+    players?.reduce<PlayerStatGroups>((acc, player) => {
       if (player.stats) {
         Object.entries(player.stats).forEach(([stat, value]) => {
           acc[stat] = acc[stat] || [];
@@ -188,47 +201,41 @@ const MatchDetails = () => {
         });
       }
       return acc;
-    }, {});
+    }, {}) ?? {};
 
   // Get relevant stats based on the sport
   const relevantStats = getRelevantStats(fixtureResultData?.sport);
 
   // Order the stats based on the relevant stats
-  const homeOrderedStats: any = {};
-  const awayOrderedStats: any = {};
+  const homeOrderedStats: PlayerStatGroups = {};
+  const awayOrderedStats: PlayerStatGroups = {};
 
   // Iterate over the relevantStats array and add the stats to orderedStats in the desired order
-  relevantStats.forEach((key: any) => {
-    if (
-      groupPlayerStatsByType(
-        fixtureResultData?.fixtures?.lineup?.home?.players
-      )?.hasOwnProperty(key)
-    ) {
-      homeOrderedStats[key] = groupPlayerStatsByType(
-        fixtureResultData?.fixtures?.lineup?.home?.players
-      )[key];
+  relevantStats.forEach((key) => {
+    const homePlayerStats = groupPlayerStatsByType(
+      fixtureResultData?.fixtures?.lineup?.home?.players
+    );
+    if (homePlayerStats && Object.prototype.hasOwnProperty.call(homePlayerStats, key)) {
+      homeOrderedStats[key] = homePlayerStats[key];
     }
   });
 
-  relevantStats.forEach((key: any) => {
-    if (
-      groupPlayerStatsByType(
-        fixtureResultData?.fixtures?.lineup?.away?.players
-      )?.hasOwnProperty(key)
-    ) {
-      awayOrderedStats[key] = groupPlayerStatsByType(
-        fixtureResultData?.fixtures?.lineup?.away?.players
-      )[key];
+  relevantStats.forEach((key) => {
+    const awayPlayerStats = groupPlayerStatsByType(
+      fixtureResultData?.fixtures?.lineup?.away?.players
+    );
+    if (awayPlayerStats && Object.prototype.hasOwnProperty.call(awayPlayerStats, key)) {
+      awayOrderedStats[key] = awayPlayerStats[key];
     }
   });
 
   // Function to render player stats by type
   const renderPlayerStatsByType = (
-    homeStatsByType: any,
-    awayStatsByType: any,
-    playerData: any
+    homeStatsByType: PlayerStatGroups,
+    awayStatsByType: PlayerStatGroups,
+    playerData: PlayerProps[] | undefined
   ) => {
-    const combinedStatsByType: any = {};
+    const combinedStatsByType: PlayerStatGroups = {};
 
   // Merge home and away stats for each type
   const allStatTypes = new Set([
@@ -245,15 +252,15 @@ const MatchDetails = () => {
 
   console.log(combinedStatsByType);
 
-    return Object.entries(combinedStatsByType)?.map(([stat, players]: any) => {
+    return Object.entries(combinedStatsByType)?.map(([stat, players]) => {
       // Sort players by the value of the stat and then alphabetically by first name if positions are the same
-      const sortedPlayers = players?.sort((a: any, b: any) => {
+      const sortedPlayers = players?.sort((a, b) => {
         if (a.value === b.value) {
           const playerA = playerData?.find(
-            (player: any) => player._id === a.player_id
+            (player) => player._id === a.player_id
           );
           const playerB = playerData?.find(
-            (player: any) => player._id === b.player_id
+            (player) => player._id === b.player_id
           );
           if (playerA && playerB) {
             if (playerA.position === playerB.position) {
@@ -271,13 +278,14 @@ const MatchDetails = () => {
             {stat?.toUpperCase()}
           </p>
           {/* Players with this stat */}
-          {sortedPlayers?.map((player: any, index: number) => {
+          {sortedPlayers?.map((player, index: number) => {
             if (!player) return null; // Skip null or undefined players
             const { player_id, value } = player; // Destructure player object
             // Find player details from playerData using player_id
             const playerDetails = playerData?.find(
-              (player: any) => player._id === player_id
+              (player) => player._id === player_id
             );
+            if (!playerDetails) return null;
 
             const selectedTeam = teamsList.find(
               (team) =>
@@ -379,9 +387,13 @@ const MatchDetails = () => {
         />
         {isLoadingFixtureResult ? (
           <PageLoader />
+        ) : fixtureError ? (
+          <RequestError onRetry={() => void refetchFixture()} />
+        ) : !fixtureResultData ? (
+          <EmptyState title="Match not found" description="This fixture may have been removed." />
         ) : (
           <>
-            {fixtureResultData && (
+            {(
               <div ref={contentRef} className="flex flex-col gap-8">
                 <div className="h-[5.5rem] md:h-[7.5rem] lg:h-[8.5rem] relative flex items-center justify-center">
                   {/* Home Team */}
@@ -460,6 +472,7 @@ const MatchDetails = () => {
                     !fixtureResultData?.fixtures?.result && (
                       <button
                         className="bg-custom-primary-1 flex w-52 text-white text-[16px] h-fit font-[700] py-2 px-4 rounded-[5px] justify-center hover:text-custom-primary-1 hover:border-custom-primary-1 hover:border hover:bg-white"
+                        style={{ minHeight: 44 }}
                         onClick={handleStartGame}
                       >
                         Start Game
@@ -471,6 +484,7 @@ const MatchDetails = () => {
                     fixtureResultData?.fixtures?.isLive && (
                       <button
                         className="bg-custom-primary-1 flex w-52 text-white text-[16px] h-fit font-[700] py-2 px-4 rounded-[5px] justify-center hover:text-custom-primary-1 hover:border-custom-primary-1 hover:border hover:bg-white"
+                        style={{ minHeight: 44 }}
                         onClick={handleEndGame}
                       >
                         End Game
@@ -480,6 +494,7 @@ const MatchDetails = () => {
                   {userSlice?.user?.roles?.includes(Role.Admin) && (
                     <button
                       className="bg-custom-primary-1 flex w-52 text-white text-[16px] h-fit font-[700] py-2 px-4 rounded-[5px] justify-center hover:text-custom-primary-1 hover:border-custom-primary-1 hover:border hover:bg-white"
+                      style={{ minHeight: 44 }}
                       onClick={handleAddLineUp}
                     >
                       Add Lineup
@@ -490,6 +505,7 @@ const MatchDetails = () => {
                     fixtureResultData?.fixtures?.lineup && (
                       <button
                         className="bg-custom-primary-1 flex w-52 text-white text-[16px] h-fit font-[700] py-2 px-4 rounded-[5px] justify-center hover:text-custom-primary-1 hover:border-custom-primary-1 hover:border hover:bg-white"
+                        style={{ minHeight: 44 }}
                         onClick={handleAddMatchStats}
                       >
                         Add Match Stats
@@ -498,26 +514,39 @@ const MatchDetails = () => {
                 </div>
 
                 <div
+                  role="tablist"
+                  aria-label="Match details"
                   ref={stickyRef}
                   className={`flex bg-white gap-8  p-4 sticky-element ${
                     isSticky ? "sticky top-20 z-10" : ""
                   }`}
                 >
-                  <div
-                    className={`uppercase p-2 cursor-pointer ${activeDetailTab === "lineup" ? "text-custom-primary-1 font-bold border-b-2 border-custom-primary-1" : "text-black"}`}
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeDetailTab === "lineup"}
+                    aria-controls="lineup"
+                    className={`min-h-11 uppercase p-2 cursor-pointer ${activeDetailTab === "lineup" ? "text-custom-primary-1 font-bold border-b-2 border-custom-primary-1" : "text-black"}`}
                     onClick={() => handleChangeTab("lineup")}
                   >
                     Line-Ups
-                  </div>
-                  <div
-                    className={`uppercase p-2 cursor-pointer ${activeDetailTab === "stats" ? "text-custom-primary-1 font-bold border-b-2 border-custom-primary-1 " : "text-black"}`}
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeDetailTab === "stats"}
+                    aria-controls="stats"
+                    className={`min-h-11 uppercase p-2 cursor-pointer ${activeDetailTab === "stats" ? "text-custom-primary-1 font-bold border-b-2 border-custom-primary-1 " : "text-black"}`}
                     onClick={() => handleChangeTab("stats")}
                   >
                     Stats
-                  </div>
+                  </button>
                 </div>
                 <div
                   className={`${activeDetailTab === "lineup" ? "flex flex-col gap-8 justify-center self-center w-full max-w-[966px]" : "hidden"}`}
+                  role="tabpanel"
+                  id="lineup"
+                  aria-label="Line-ups"
                 >
                   <div className="h-[4rem] hidden md:flex w-full items-center justify-center">
                     {/* Home Team */}
@@ -588,8 +617,14 @@ const MatchDetails = () => {
                   <div className="md:hidden flex gap-3 w-full items-center justify-center">
                     {/* Home Team */}
                     <div
-                      className={`flex w-full ${activeLineup === "home" ? "bg-[#E0E1E3] border-custom-primary-1" : ""} cursor-pointer h-full gap-2 items-center justify-end rounded-md p-2 border`}
+                      className={`flex min-h-11 w-full ${activeLineup === "home" ? "bg-[#E0E1E3] border-custom-primary-1" : ""} cursor-pointer h-full gap-2 items-center justify-end rounded-md p-2 border`}
+                      role="button"
+                      aria-pressed={activeLineup === "home"}
+                      tabIndex={0}
                       onClick={() => setActiveLineup("home")}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") setActiveLineup("home");
+                      }}
                     >
                       <div className="text-sm font-bold uppercase">
                         {homeTeam?.title}
@@ -605,8 +640,14 @@ const MatchDetails = () => {
                     </div>
 
                     <div
-                      className={`flex w-full ${activeLineup === "away" ? "bg-[#E0E1E3] border-custom-primary-1" : ""} cursor-pointer h-full gap-2 items-center rounded-md p-2 border`}
+                      className={`flex min-h-11 w-full ${activeLineup === "away" ? "bg-[#E0E1E3] border-custom-primary-1" : ""} cursor-pointer h-full gap-2 items-center rounded-md p-2 border`}
+                      role="button"
+                      aria-pressed={activeLineup === "away"}
+                      tabIndex={0}
                       onClick={() => setActiveLineup("away")}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") setActiveLineup("away");
+                      }}
                     >
                       <div className="">
                         <img
@@ -632,6 +673,11 @@ const MatchDetails = () => {
                     <>
                       {isLoadingAwayPlayers || isLoadingHomePlayers ? (
                         <PageLoader />
+                      ) : homePlayersError || awayPlayersError ? (
+                        <RequestError onRetry={() => {
+                          void refetchHomePlayers();
+                          void refetchAwayPlayers();
+                        }} />
                       ) : (
                         <div className="flex flex-col gap-6">
                           <p className="flex justify-center font-bold uppercase text-lg">
@@ -650,7 +696,7 @@ const MatchDetails = () => {
                                       role,
                                       isSubstitute
                                     )
-                                  )?.map((player: any, index: any) => (
+                                  )?.map((player, index) => (
                                     <div
                                       key={index}
                                       className={`w-full ${
@@ -690,7 +736,7 @@ const MatchDetails = () => {
                                       role,
                                       isSubstitute
                                     )
-                                  )?.map((player: any, index: any) => (
+                                  )?.map((player, index) => (
                                     <div
                                       key={index}
                                       className={`w-full ${
@@ -737,9 +783,9 @@ const MatchDetails = () => {
                                       homePlayersData,
                                       homeTeamId,
                                       role,
-                                      (player: any) => !isSubstitute(player)
+                                      (player) => !isSubstitute(player)
                                     )
-                                  )?.map((player: any, index: any) => (
+                                  )?.map((player, index) => (
                                     // Map through players of each role
                                     <div
                                       key={index}
@@ -793,9 +839,9 @@ const MatchDetails = () => {
                                       awayPlayersData,
                                       awayTeamId,
                                       role,
-                                      (player: any) => !isSubstitute(player)
+                                      (player) => !isSubstitute(player)
                                     )
-                                  )?.map((player: any, index: any) => (
+                                  )?.map((player, index) => (
                                     <div
                                       key={index}
                                       className={`w-full ${
@@ -854,7 +900,7 @@ const MatchDetails = () => {
                                       role,
                                       isSubstitute
                                     )
-                                  )?.map((player: any, index: any) => (
+                                  )?.map((player, index) => (
                                     <div
                                       key={index}
                                       className={`w-full ${
@@ -909,7 +955,7 @@ const MatchDetails = () => {
                                       role,
                                       isSubstitute
                                     )
-                                  )?.map((player: any, index: any) => (
+                                  )?.map((player, index) => (
                                     <div
                                       key={index}
                                       className={`w-full ${
@@ -955,8 +1001,12 @@ const MatchDetails = () => {
                 </div>
                 <div
                   className={`${activeDetailTab === "stats" ? "flex flex-col gap-8" : "hidden"}`}
+                  role="tabpanel"
+                  id="stats"
+                  aria-label="Match stats"
                 >
-                  {!homeOrderedStats && !awayOrderedStats ? (
+                  {Object.keys(homeOrderedStats).length === 0 &&
+                  Object.keys(awayOrderedStats).length === 0 ? (
                     <div className="flex flex-col text-[#888C90] gap-5  w-full py-24 justify-center items-center">
                       <FaUsers size={40} />
                       <p className="">
@@ -984,14 +1034,18 @@ const MatchDetails = () => {
           confirmationFunction={() =>
             updateFixtureResult({ id: fixtureResultId })
           }
-          message={"Are you sure you want to start this match?"}
+          message={`Start ${homeTeam?.title ?? "the home team"} vs ${awayTeam?.title ?? "the away team"}?`}
+          actionLabel="Start match"
+          successMessage="The match is now live."
         />
         <ConfirmationModal
           openModal={openConfirmationModal1}
           isLoading={isLoadingFixtureResult}
           setOpenModal={setOpenConfirmationModal1}
           confirmationFunction={() => endMatch({ id: fixtureResultId })}
-          message={"Are you sure you want to end this match?"}
+          message={`End ${homeTeam?.title ?? "the home team"} vs ${awayTeam?.title ?? "the away team"}?`}
+          actionLabel="End match"
+          successMessage="The match has ended."
         />
         <AddLineUpModal
           openModal={openAddLineUpModal}

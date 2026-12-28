@@ -4,9 +4,17 @@ import { VideosController } from './videos.controller';
 import { VideosService } from './videos.service';
 import { Video, VideoSchema } from './schemas/video.schema';
 import { User, UserSchema } from '../users/schemas/user.schema';
-import { PasswordRecover, PasswordRecoverSchema } from '../users/schemas/passwordRecover.schema';
-import { UserEmailVerification, UserEmailVerificationSchema } from '../users/schemas/userEmailVerification.schema';
+import {
+  PasswordRecover,
+  PasswordRecoverSchema,
+} from '../users/schemas/passwordRecover.schema';
+import {
+  UserEmailVerification,
+  UserEmailVerificationSchema,
+} from '../users/schemas/userEmailVerification.schema';
 import { UserService } from '../users/users.service';
+import { VerifyLogin } from '@/middleware/authorization/verifylogin.strategy';
+import { RolesGuard } from '@/middleware/authorization/guards/roles.guard';
 
 @Module({
   imports: [
@@ -18,6 +26,6 @@ import { UserService } from '../users/users.service';
     ]),
   ],
   controllers: [VideosController],
-  providers: [VideosService, UserService],
+  providers: [VideosService, UserService, VerifyLogin, RolesGuard],
 })
 export class VideosModule {}
