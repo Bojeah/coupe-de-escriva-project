@@ -6,10 +6,10 @@ import {
   ForbiddenException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
+import { verify } from 'jsonwebtoken';
 import { UserService } from '../../../modules/users/users.service';
 import { Role } from '../../../modules/users/interfaces/user.interfaces';
 import { ROLES_KEY } from '../roles.decorator';
-import { verify } from 'jsonwebtoken';
 
 @Injectable()
 export class RolesGuard implements CanActivate {
@@ -18,7 +18,7 @@ export class RolesGuard implements CanActivate {
     private readonly userService: UserService,
   ) {}
 
-  async canActivate(context: ExecutionContext): Promise<any> {
+  async canActivate(context: ExecutionContext): Promise<boolean> {
     const requiredRoles = this.reflector.getAllAndOverride<Role[]>(ROLES_KEY, [
       context.getHandler(),
       context.getClass(),
@@ -28,40 +28,51 @@ export class RolesGuard implements CanActivate {
       return true;
     }
 
-    const headers = context.switchToHttp().getRequest().headers;
     const request = context.switchToHttp().getRequest();
-    const access_token = headers['x-access-token'];
+    let user = request.user;
 
-    if (!access_token) {
-      throw new UnauthorizedException('Access token required');
+    if (!user) {
+      const access_token = request.headers?.['x-access-token'];
+      if (!access_token) {
+        throw new UnauthorizedException('Access token required');
+      }
+
+      let id: string;
+      try {
+        const payload: any = verify(access_token, process.env.JWT_SECRET);
+        id = payload?.id;
+      } catch {
+        throw new UnauthorizedException('Invalid access token');
+      }
+
+      if (!id) {
+        throw new UnauthorizedException('Invalid access token');
+      }
+
+      const foundUser = await this.userService.findOneByid(id);
+      if (!foundUser) {
+        throw new UnauthorizedException('Invalid access token');
+      }
+
+      const { password, createdAt, updatedAt, ...sanitized } =
+        foundUser.toObject();
+      void password;
+      void createdAt;
+      void updatedAt;
+      user = sanitized;
+      request.user = user;
     }
 
-    let id: string;
-    try {
-      const payload: any = verify(access_token, process.env.JWT_SECRET);
-      id = payload?.id;
-      if (!id) throw new UnauthorizedException('Invalid access token');
-    } catch {
-      throw new UnauthorizedException('Invalid access token');
+    if (user.isBanned) {
+      throw new ForbiddenException('Account is banned');
     }
 
-    const foundUser = await this.userService.findOneByid(id);
-    if (!foundUser) {
-      throw new UnauthorizedException('Invalid access token');
-    }
-
-    const { password, createdAt, updatedAt, ...user } = foundUser.toObject();
-
-    void password;
-    void createdAt;
-    void updatedAt;
-    request.user = user;
     const roles: Role[] = Array.isArray(user.roles) ? user.roles : [];
-    const role = requiredRoles.some((requiredRole) =>
+    const hasRole = requiredRoles.some((requiredRole) =>
       roles.includes(requiredRole),
     );
 
-    if (!role) {
+    if (!hasRole) {
       throw new ForbiddenException('Insufficient permissions');
     }
 
