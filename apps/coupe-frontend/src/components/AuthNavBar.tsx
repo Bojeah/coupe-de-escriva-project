@@ -11,7 +11,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../store/store";
 import { appApi } from "../store/slices/appSlice";
 import { logoutUser } from "../store/slices/userSlice";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { updateMenu } from "../store/slices/menuSlice";
 import { updateSport } from "../store/slices/sportSlice";
 import { SportsType } from "../utils/constants";
@@ -53,6 +53,7 @@ const AuthNavBar = () => {
   );
 
   const location = useLocation();
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const activeNavBarMenu = useSelector((state: RootState) => state.menu);
   const activeSportMenu = useSelector((state: RootState) => state.sport);
@@ -110,7 +111,7 @@ const AuthNavBar = () => {
                 <div
                   className={`flex w-full h-full gap-2 px-2 items-center text-[#888C90] text-[0.75rem]`}
                 >
-                  <img src={icon} alt="Logo" className="w-fit h-[0.9375rem]" />
+                  <img src={icon} alt="" className="w-fit h-[0.9375rem]" />
                   {title}
                 </div>
               </button>
@@ -122,7 +123,7 @@ const AuthNavBar = () => {
         <Link className="flex h-full gap-1" to="/">
           <img
             src="/assets/images/coupe-logo.svg"
-            alt="Logo"
+            alt=""
             className="w-fit h-[2.5rem]"
           />
           <p className="self-center text-black  whitespace-nowrap text-xl md:text-[1.375rem] font-bold dark:text-white">
@@ -155,7 +156,8 @@ const AuthNavBar = () => {
               className="md:w-[20%]"
               label={
                 <div className="flex items-center gap-4">
-                  <Avatar alt="User" img={userSlice?.user?.profileImage} rounded />
+                  <Avatar alt="" img={userSlice?.user?.profileImage} rounded />
+                  <span className="sr-only">Open account menu</span>
                 </div>
               }
             >
@@ -186,50 +188,31 @@ const AuthNavBar = () => {
             inline
             className="md:w-[35%]"
             label={
-              userSlice?.user?.email ? (
-                <>
-                  <div className="flex items-center gap-4">
-                    <Avatar
-                      alt="User"
-                      img={userSlice?.user?.profileImage}
-                      rounded
-                    />
-                    <svg
-                      className="w-5 h-5"
-                      aria-hidden="true"
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 17 14"
-                    >
-                      <path
-                        stroke="currentColor"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M1 1h15M1 7h15M1 13h15"
-                      />
-                    </svg>
-                  </div>
-                </>
-              ) : (
-                <div className="flex items-center gap-4">
-                  <svg
-                    className="w-5 h-5"
-                    aria-hidden="true"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 17 14"
-                  >
-                    <path
-                      stroke="currentColor"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M1 1h15M1 7h15M1 13h15"
-                    />
-                  </svg>
-                </div>
-              )
+              <span className="flex min-h-11 min-w-11 items-center justify-center gap-3">
+                {userSlice?.user?.email && (
+                  <Avatar
+                    alt=""
+                    img={userSlice?.user?.profileImage}
+                    rounded
+                  />
+                )}
+                <svg
+                  className="w-5 h-5"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 17 14"
+                >
+                  <path
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M1 1h15M1 7h15M1 13h15"
+                  />
+                </svg>
+                <span className="sr-only">Open navigation menu</span>
+              </span>
             }
           >
             <DropdownHeader>
@@ -240,11 +223,14 @@ const AuthNavBar = () => {
               Coupe de Escriva user
             </span>
           </DropdownHeader>
-            {menus.map(({ title, link }, index) => (
-              <DropdownItem className="w-full" key={index}>
-                <Link className="w-full" to={`/${link}`} key={index}>
-                  <div className="flex w-full text-base">{title}</div>
-                </Link>
+            {menus.map(({ title, link }) => (
+              <DropdownItem
+                className="w-full text-base"
+                key={link}
+                aria-current={location.pathname.split("/")[1] === link ? "page" : undefined}
+                onClick={() => navigate(`/${link}`)}
+              >
+                {title}
               </DropdownItem>
             ))}
             <DropdownDivider />
@@ -254,12 +240,13 @@ const AuthNavBar = () => {
                 Sign out
               </DropdownItem>
             ) : (
-              <DropdownItem className="w-full">
-                <Link to={"/login"}>
-                  <div className="w-[5.5rem] h-[2.5rem]  flex justify-center items-center bg-custom-primary-1 hover:bg-custom-primary-2 text-white rounded-[0.5rem] ">
-                    <p className="text-sm">Login</p>
-                  </div>
-                </Link>
+              <DropdownItem
+                className="w-full"
+                onClick={() => navigate("/login")}
+              >
+                <span className="w-[5.5rem] h-[2.5rem] flex justify-center items-center bg-custom-primary-1 hover:bg-custom-primary-2 text-white rounded-[0.5rem] text-sm">
+                  Login
+                </span>
               </DropdownItem>
             )}
           </Dropdown>
