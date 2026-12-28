@@ -1,3 +1,4 @@
+import { createHash } from 'crypto';
 import { UserService } from './users.service';
 
 describe('UserService', () => {
@@ -120,7 +121,7 @@ describe('UserService', () => {
 
     expect(result.statusCode).toBe(403);
     expect(passwordRecoverModel.findOne).toHaveBeenCalledWith({
-      code: '123456',
+      code: createHash('sha256').update('123456').digest('hex'),
       user: expect.anything(),
     });
     expect(userModel.updateOne).not.toHaveBeenCalled();
