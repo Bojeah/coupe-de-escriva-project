@@ -85,8 +85,11 @@ describe('UsersController', () => {
     { password: 'new-plaintext-password' },
     { email: 'other@example.com' },
     { $set: { roles: ['admin'] } },
-  ])('PUT /user rejects non-whitelisted payload %p with 400', async (payload) => {
-    await request(app.getHttpServer()).put('/user').send(payload).expect(400);
-    expect(updateUserProflie).not.toHaveBeenCalled();
-  });
+  ])(
+    'PUT /user rejects non-whitelisted payload %p with 400',
+    async (payload) => {
+      await request(app.getHttpServer()).put('/user').send(payload).expect(400);
+      expect(updateUserProflie).not.toHaveBeenCalled();
+    },
+  );
 });

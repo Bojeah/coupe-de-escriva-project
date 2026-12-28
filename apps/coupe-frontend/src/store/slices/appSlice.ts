@@ -24,9 +24,11 @@ import { resolveApiBaseUrl } from "../../config/api";
 // Define the base query
 const baseQuery = fetchBaseQuery({
   baseUrl: resolveApiBaseUrl(),
-  prepareHeaders: (headers, { getState }: any) => {
+  prepareHeaders: (headers, { getState }) => {
     const token =
-      getState()?.user?.token || localStorage.getItem("token") || undefined;
+      (getState() as { user?: UserStateProps }).user?.token ||
+      localStorage.getItem("token") ||
+      undefined;
 
     if (token) {
       headers.set("x-access-token", token);

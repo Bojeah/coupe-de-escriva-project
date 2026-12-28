@@ -27,7 +27,9 @@ describe('Google Auth Hardening & Migration', () => {
     };
 
     const userModel = {
-      findOne: jest.fn().mockReturnValue({ exec: jest.fn().mockResolvedValue(null) }),
+      findOne: jest
+        .fn()
+        .mockReturnValue({ exec: jest.fn().mockResolvedValue(null) }),
       findOneAndUpdate: jest.fn(),
       ...userModelOverrides,
     };

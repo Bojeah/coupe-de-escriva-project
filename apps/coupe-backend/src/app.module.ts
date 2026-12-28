@@ -1,7 +1,7 @@
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ServeStaticModule } from '@nestjs/serve-static';
-import { join } from 'path';
+// import { ServeStaticModule } from '@nestjs/serve-static';
+// import { join } from 'path';
 import { ScheduleModule } from '@nestjs/schedule';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import {
@@ -80,7 +80,7 @@ import { VideosModule } from './modules/videos/videos.module';
     TeamModule,
     SeasonModule,
     PostsModule,
-    VideosModule
+    VideosModule,
   ],
   controllers: [AppController],
   providers: [

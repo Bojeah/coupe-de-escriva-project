@@ -10,7 +10,11 @@ import HttpStatusCodes from 'src/configurations/HttpStatusCodes';
 import { PasswordRecover } from './schemas/passwordRecover.schema';
 import { AuthProps, Role, UserProps } from './interfaces/user.interfaces';
 import { UserEmailVerification } from './schemas/userEmailVerification.schema';
-import { CreateUserDto, LoginUserDto, UpdateUserDto } from './dto/create-user.dto';
+import {
+  CreateUserDto,
+  LoginUserDto,
+  UpdateUserDto,
+} from './dto/create-user.dto';
 import axios from 'axios';
 import * as jwt from 'jsonwebtoken';
 
@@ -181,7 +185,7 @@ export class UserService {
       await this.mailService.sendUserVerificationEmail(userData, rawToken);
     } else {
       const currentTime = Date.now();
-      // @ts-ignore
+      // @ts-expect-error createdAt is attached by Mongoose timestamps
       const createdAtTime = emailVerification.createdAt?.getTime() ?? 0;
       const timeDifferenceInMinutes =
         (currentTime - createdAtTime) / (1000 * 60);
@@ -243,7 +247,7 @@ export class UserService {
       return { msg: 'Verification code has expired' };
     }
 
-    // @ts-ignore
+    // @ts-expect-error the ref is stored as a Mongo ObjectId
     const objectId = new Types.ObjectId(emailData.user);
     const user = await this.userModel.findById<UserProps>(objectId).exec();
 
@@ -319,7 +323,7 @@ export class UserService {
       };
     } else {
       const currentTime = Date.now();
-      // @ts-ignore
+      // @ts-expect-error createdAt is attached by Mongoose timestamps
       const createdAtTime = userRecord.createdAt?.getTime() ?? 0;
       const timeDifferenceInMinutes =
         (currentTime - createdAtTime) / (1000 * 60);
@@ -497,10 +501,7 @@ export class UserService {
       return { acknowledged: true, modifiedCount: 0 };
     }
 
-    return await this.userModel.updateOne(
-      { _id: user._id },
-      { $set: updates },
-    );
+    return await this.userModel.updateOne({ _id: user._id }, { $set: updates });
   }
 
   async findByIds(userIds: Types.ObjectId[]): Promise<any> {

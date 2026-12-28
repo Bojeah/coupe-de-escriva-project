@@ -59,9 +59,9 @@ describe('authorization guards', () => {
       };
       const guard = new VerifyLogin(usersService as any);
 
-      await expect(guard.canActivate(createContext(token))).rejects.toBeInstanceOf(
-        ForbiddenException,
-      );
+      await expect(
+        guard.canActivate(createContext(token)),
+      ).rejects.toBeInstanceOf(ForbiddenException);
     });
   });
 
