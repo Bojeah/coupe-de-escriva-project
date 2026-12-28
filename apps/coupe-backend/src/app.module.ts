@@ -1,7 +1,7 @@
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-// import { ServeStaticModule } from '@nestjs/serve-static';
-// import { join } from 'path';
+import { ServeStaticModule } from '@nestjs/serve-static';
+import { join } from 'path';
 import { ScheduleModule } from '@nestjs/schedule';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import {
@@ -9,9 +9,9 @@ import {
   WinstonModule,
 } from 'nest-winston';
 import * as winston from 'winston';
-import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
-import { APP_GUARD } from '@nestjs/core';
-import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
+import { ThrottlerModule } from '@nestjs/throttler';
+import { CampusAwareThrottlerGuard } from './middleware/rate-limit/campus-throttler.guard';
 import { ErrorFilter } from './filters/error.filter';
 import { Logger, MiddlewareConsumer, Module } from '@nestjs/common';
 import { ErrorInterceptor } from './interceptors/error.interceptor';
@@ -34,8 +34,16 @@ import { VideosModule } from './modules/videos/videos.module';
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => [
         {
+          name: 'default',
           ttl: Number(configService.get('THROTTLE_TTL_SECONDS') || 60) * 1000,
           limit: Number(configService.get('THROTTLE_LIMIT') || 100),
+        },
+        {
+          name: 'auth',
+          ttl:
+            Number(configService.get('AUTH_THROTTLE_TTL_SECONDS') || 900) *
+            1000,
+          limit: Number(configService.get('AUTH_THROTTLE_LIMIT') || 10),
         },
       ],
     }),
@@ -72,7 +80,7 @@ import { VideosModule } from './modules/videos/videos.module';
     TeamModule,
     SeasonModule,
     PostsModule,
-    VideosModule,
+    VideosModule
   ],
   controllers: [AppController],
   providers: [
@@ -80,7 +88,7 @@ import { VideosModule } from './modules/videos/videos.module';
     Logger,
     {
       provide: APP_GUARD,
-      useClass: ThrottlerGuard,
+      useClass: CampusAwareThrottlerGuard,
     },
     {
       provide: APP_INTERCEPTOR,

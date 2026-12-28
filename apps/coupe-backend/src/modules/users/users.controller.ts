@@ -11,6 +11,7 @@ import HttpStatusCodes from '../../configurations/HttpStatusCodes';
 import { Roles } from '@/middleware/authorization/roles.decorator';
 import { RolesGuard } from '@/middleware/authorization/guards/roles.guard';
 import { VerifyLogin } from '@/middleware/authorization/verifylogin.strategy';
+import { AuthRateLimit } from '@/middleware/rate-limit/auth-throttle.decorator';
 import {
   Controller,
   Get,
@@ -82,6 +83,7 @@ export class UserController {
   }
 
   @Post('register')
+  @AuthRateLimit()
   async userRegister(
     @Body() body: CreateUserDto,
     @Res() res: any,
@@ -110,6 +112,7 @@ export class UserController {
   }
 
   @Post('login')
+  @AuthRateLimit()
   async loginUser(
     @Body() body: LoginUserDto,
     @Res() res: any,
@@ -147,6 +150,7 @@ export class UserController {
   }
   
   @Post('login-with-google')
+  @AuthRateLimit()
   async loginWithGoogle(@Body() body: GoogleLoginDto, @Res() res: any): Promise<any> {
     try {
       const result = await this.userService.loginWithGoogle(body.accessToken);
@@ -158,6 +162,7 @@ export class UserController {
 
 
   @Post('request-password')
+  @AuthRateLimit()
   async requestPassword(
     @Body() body: ResetPasswordDto,
     @Res() res: any,
@@ -254,6 +259,7 @@ export class UserController {
   }
 
   @Post('change-password')
+  @AuthRateLimit()
   async changePassword(
     @Body() body: ChangePasswordDto,
     @Res() res: any,

@@ -41,6 +41,8 @@ async function bootstrap() {
     }),
   });
 
+  app.set('trust proxy', 1);
+
   const swaggerConfig = new DocumentBuilder()
     .setTitle(process.env.APP_NAME)
     .setDescription(process.env.APP_DESCRIPTION)
