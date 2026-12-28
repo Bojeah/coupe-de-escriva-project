@@ -102,8 +102,8 @@ const Login = () => {
           description={"Login to Coupe de Escriva"}
           pageUrl={window.location.href}
         />
-        <div className="justify-center items-center h-screen w-full px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 h-screen w-full items-center">
+        <main className="justify-center items-center min-h-screen w-full px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 min-h-screen w-full items-center">
             <div className="hidden md:flex p-8 justify-center ">
               <img
                 src="/assets/images/login_illustration.svg"
@@ -112,7 +112,7 @@ const Login = () => {
               ></img>
             </div>
             <div className="flex w-full  justify-center">
-              <div className="flex flex-col justify-center w-full lg:w-[72%] gap-8 p-8">
+              <div className="flex flex-col justify-center w-full lg:w-[72%] gap-8 p-4 sm:p-8">
                 <div className="flex w-full justify-between items-center">
                   <h1 className="text-[2rem] font-bold">Login</h1>
                   <Link to={"/home"} aria-label="Coupe de Escriva home">
@@ -215,15 +215,15 @@ const Login = () => {
                             </div>
                           </div>
                         </FormField>
-                        <div className="flex justify-between w-full">
+                        <div className="flex flex-wrap items-center justify-between gap-2 w-full">
                           <div className="flex text-sm font-medium items-center gap-2">
                             <Checkbox id="remember-me" />
                             <Label htmlFor="remember-me">Remember Me</Label>
                           </div>
                           <Link to={"/recover-password"}>
-                            <p className="flex font-bold text-sm justify-end transition-all duration-200 ease-in-out hover:text-custom-primary-1">
-                              Forgot Password?{" "}
-                            </p>
+                            <span className="flex font-bold text-sm justify-end transition-all duration-200 ease-in-out hover:text-custom-primary-1">
+                              Forgot Password?
+                            </span>
                           </Link>
                         </div>
                         <Button
@@ -241,7 +241,7 @@ const Login = () => {
                         <div className="w-full flex flex-col gap-4">
                           <Link to={"/signup"}>
                             <p className="font-medium text-sm flex text-center w-full hover:text-custom-primary-1 cursor-pointer hover:underline">
-                              Dont have an account? Sign up
+                              Don&apos;t have an account? Sign up
                             </p>
                           </Link>
                           <p className="font-medium text-sm flex text-center w-full justify-center">
@@ -267,7 +267,7 @@ const Login = () => {
               </div>
             </div>
           </div>
-        </div>
+        </main>
         {userSlice.user && !userSlice.user.isVerified && (
           <UserRegisterSuccessModal
             openModal={openSignupModal}
