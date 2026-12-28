@@ -43,20 +43,21 @@ const TeamsPage = () => {
           pageUrl={window.location.href}
         />
         <div className="flex flex-col gap-12">
-          <div className="text-3xl md:text-4xl font-bold">Teams</div>
+          <h1 className="text-3xl md:text-4xl font-bold">Teams</h1>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-x-24 md:gap-y-16">
-            {teamsList.map(({ title, logo, label }, index) => (
-              <Link to={`/teams/${label}`} key={index}>
-                <div
-                  className={`flex flex-col gap-4 hover:shadow-lg rounded-2xl border-2 p-6 border-[#D9D9D9]`}
-                >
-                  <div>
-                    <img src={logo} alt="Logo" className="w-fit h-[9.5rem]" />
-                  </div>
-                  <div className="w-full flex px-6 justify-between items-center">
-                    <p className="text-2xl font-bold uppercase">{title}</p>
-                    <FaArrowRight />
-                  </div>
+            {teamsList.map(({ title, logo, label }) => (
+              <Link
+                to={`/teams/${label}`}
+                key={label}
+                aria-label={`View ${title}`}
+                className="flex flex-col gap-4 hover:shadow-lg rounded-2xl border-2 p-6 border-[#D9D9D9]"
+              >
+                <div>
+                  <img src={logo} alt="" className="w-fit h-[9.5rem]" />
+                </div>
+                <div className="w-full flex px-6 justify-between items-center">
+                  <p className="text-2xl font-bold uppercase">{title}</p>
+                  <FaArrowRight aria-hidden="true" />
                 </div>
               </Link>
             ))}
