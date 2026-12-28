@@ -15,6 +15,8 @@ import {
   Body,
   Param,
   Query,
+  UsePipes,
+  ValidationPipe,
   Put,
   HttpException,
   HttpStatus,
@@ -55,6 +57,13 @@ export class UserController {
 
   @Put()
   @UseGuards(VerifyLogin)
+  @UsePipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
+    }),
+  )
   async updateUser(
     @Res() res: any,
     @Req() req: any,

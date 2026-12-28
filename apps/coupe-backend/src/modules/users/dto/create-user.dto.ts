@@ -1,5 +1,4 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { PartialType } from '@nestjs/mapped-types';
 import {
   IsBoolean,
   IsEmail,
@@ -42,9 +41,22 @@ export class CreateUserDto extends BaseUserDto {
   profileImage?: string;
 }
 
-class UserDto extends CreateUserDto {}
+export class UpdateUserDto {
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsString()
+  firstname?: string;
 
-export class UpdateUserDto extends PartialType(UserDto) {}
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsString()
+  lastname?: string;
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsString()
+  profileImage?: string;
+}
 
 export class LoginUserDto {
   @ApiProperty()

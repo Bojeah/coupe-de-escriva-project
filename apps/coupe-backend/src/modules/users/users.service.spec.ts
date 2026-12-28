@@ -1,21 +1,58 @@
-import { Test, TestingModule } from '@nestjs/testing';
 import { UserService } from './users.service';
 
 describe('UserService', () => {
-  let service: UserService;
+  it('updateUserProflie only updates allowlisted fields via $set', async () => {
+    const updateOne = jest
+      .fn()
+      .mockResolvedValue({ acknowledged: true, modifiedCount: 1 });
+    const service = new UserService(
+      {} as any,
+      {} as any,
+      { updateOne } as any,
+      {} as any,
+      {} as any,
+    );
 
-  beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
-      providers: [UserService],
-    })
-      .useMocker(() => ({}))
-      .compile();
+    await service.updateUserProflie(
+      {
+        firstname: 'Ada',
+        lastname: 'Lovelace',
+        roles: ['admin'],
+        isVerified: true,
+        isBanned: false,
+        password: 'hacked',
+      } as any,
+      { _id: '507f1f77bcf86cd799439011' },
+    );
 
-    service = module.get<UserService>(UserService);
+    expect(updateOne).toHaveBeenCalledWith(
+      { _id: '507f1f77bcf86cd799439011' },
+      {
+        $set: {
+          firstname: 'Ada',
+          lastname: 'Lovelace',
+        },
+      },
+    );
   });
 
-  it('should be defined', () => {
-    expect(service).toBeDefined();
+  it('updateUserProflie skips DB write when no allowed fields are provided', async () => {
+    const updateOne = jest.fn();
+    const service = new UserService(
+      {} as any,
+      {} as any,
+      { updateOne } as any,
+      {} as any,
+      {} as any,
+    );
+
+    const result = await service.updateUserProflie(
+      { roles: ['admin'] } as any,
+      { _id: '507f1f77bcf86cd799439011' },
+    );
+
+    expect(updateOne).not.toHaveBeenCalled();
+    expect(result).toEqual({ acknowledged: true, modifiedCount: 0 });
   });
 
   it('finds users without populating paths missing from the user schema', async () => {

@@ -9,7 +9,7 @@ import HttpStatusCodes from 'src/configurations/HttpStatusCodes';
 import { PasswordRecover } from './schemas/passwordRecover.schema';
 import { AuthProps, Role, UserProps } from './interfaces/user.interfaces';
 import { UserEmailVerification } from './schemas/userEmailVerification.schema';
-import { CreateUserDto, LoginUserDto } from './dto/create-user.dto';
+import { CreateUserDto, LoginUserDto, UpdateUserDto } from './dto/create-user.dto';
 import axios from 'axios';
 import * as jwt from 'jsonwebtoken';
 
@@ -451,8 +451,23 @@ export class UserService {
     };
   }
 
-  async updateUserProflie(data: UserProps, user: any) {
-    return await this.userModel.updateOne({ _id: user._id }, data);
+  async updateUserProflie(data: UpdateUserDto, user: any) {
+    const updates: Partial<
+      Pick<UserProps, 'firstname' | 'lastname' | 'profileImage'>
+    > = {};
+    if (data.firstname !== undefined) updates.firstname = data.firstname;
+    if (data.lastname !== undefined) updates.lastname = data.lastname;
+    if (data.profileImage !== undefined)
+      updates.profileImage = data.profileImage;
+
+    if (Object.keys(updates).length === 0) {
+      return { acknowledged: true, modifiedCount: 0 };
+    }
+
+    return await this.userModel.updateOne(
+      { _id: user._id },
+      { $set: updates },
+    );
   }
 
   async findByIds(userIds: Types.ObjectId[]): Promise<any> {
