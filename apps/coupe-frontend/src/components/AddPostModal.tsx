@@ -6,7 +6,6 @@ import {
   useCreatePostMutation,
   useGetSeasonsQuery,
 } from "../store/slices/appSlice";
-import ButtonSpinner from "./ButtonSpinner";
 import AddItemSuccessModal from "./AddItemSuccessModal";
 import AddItemErrorModal from "./AddItemErrorModal";
 import { AddPostSchema } from "../utils/Yup";
@@ -16,6 +15,7 @@ import { getApiErrorMessage } from "../utils/constants";
 import Dialog from "./ui/Dialog";
 import FormField from "./ui/FormField";
 import FocusFirstError from "./ui/FocusFirstError";
+import Button from "./ui/Button";
 
 interface AddPostModalProps {
   openModal: boolean;
@@ -103,7 +103,7 @@ const AddPostModal = ({ openModal, setOpenModal }: AddPostModalProps) => {
                 hasError(field) ? `${id}-error` : undefined;
 
               return (
-              <Form className="flex w-full flex-col gap-7 overflow-auto">
+              <Form noValidate className="flex w-full flex-col gap-7 overflow-auto">
                 <FocusFirstError />
                 {addPostIsError && (
                   <Alert color="failure" className="py-3">
@@ -231,28 +231,26 @@ const AddPostModal = ({ openModal, setOpenModal }: AddPostModalProps) => {
                     />
                 </FormField>
 
-                <div className="flex border-0 justify-between w-full">
-                  <button
+                <div className="flex flex-col-reverse gap-3 border-0 sm:flex-row sm:justify-between w-full">
+                  <Button
                     type="button"
-                    className={`font-semibold rounded-[0.5125rem] text-custom-primary-1 w-60 h-[2.5rem] px-4 justify-center items-center self-end hover:bg-white hover:border border-3 hover:border-custom-primary-1 hover:text-custom-primary-1`}
+                    className="font-semibold rounded-[0.5125rem] text-custom-primary-1 w-full sm:w-60 min-h-11 px-4 justify-center items-center hover:bg-white hover:border border-3 hover:border-custom-primary-1 hover:text-custom-primary-1"
                     onClick={() => setOpenModal(false)}
                   >
                     Cancel
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     className={`${
-                      isAddPostLoading ? "bg-white" : "bg-custom-primary-1"
-                    }  ${
                       isAddPostLoading
-                        ? "border-custom-primary-1"
-                        : "border-white"
-                    }  font-semibold rounded-[0.5125rem]  text-white w-60 h-[2.5rem] px-4 justify-center items-center self-end hover:bg-custom-primary-2 hover:border border-3 hover:border-white hover:text-white`}
-                    disabled={isAddPostLoading}
-                    aria-busy={isAddPostLoading}
+                        ? "bg-white border-custom-primary-1 text-custom-primary-1"
+                        : "bg-custom-primary-1 border-white text-white"
+                    } font-semibold rounded-[0.5125rem] w-full sm:w-60 min-h-11 px-4 justify-center items-center hover:bg-custom-primary-2 hover:border border-3 hover:border-white hover:text-white`}
+                    loading={isAddPostLoading}
+                    loadingLabel="Publishing post..."
                     type="submit"
                   >
-                    {isAddPostLoading ? <><ButtonSpinner /> Publishing post...</> : "Publish post"}
-                  </button>
+                    Publish post
+                  </Button>
                 </div>
               </Form>
             );
@@ -264,7 +262,7 @@ const AddPostModal = ({ openModal, setOpenModal }: AddPostModalProps) => {
           openModal={openStatusModal}
           setOpenModal={setOpenStatusModal}
           setOpenParentModal={setOpenModal}
-          message={"You have successfully added a post."}
+          message={"Post published."}
         />
         <AddItemErrorModal
           openModal={openStatussModal}
