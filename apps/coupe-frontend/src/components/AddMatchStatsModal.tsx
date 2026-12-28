@@ -117,7 +117,12 @@ const AddMatchStatsModal = ({
             validationSchema={AddMatchStatsSchema}
             onSubmit={handleAddMatchStats}
           >
-            {({ errors, touched, submitCount, setFieldValue, setFieldTouched }) => (
+            {({ errors, touched, submitCount, setFieldValue, setFieldTouched }) => {
+              const teamError = touched.team || submitCount > 0 ? errors.team : undefined;
+              const playerError = touched.player_id || submitCount > 0 ? errors.player_id : undefined;
+              const statError = touched.selectedStat || submitCount > 0 ? errors.selectedStat : undefined;
+              const numberError = touched.selectedNumber || submitCount > 0 ? errors.selectedNumber : undefined;
+              return (
               <Form noValidate className="flex w-full flex-col gap-7 overflow-auto">
                 <FocusFirstError />
                 {addMatchStatsIsError && (
@@ -129,13 +134,13 @@ const AddMatchStatsModal = ({
                 )}
 
                 {/* Select Team */}
-                <FormField id="match-stats-team" label="Team" layout="row" error={touched.team || submitCount > 0 ? errors.team : undefined}>
+                <FormField id="match-stats-team" label="Team" layout="row" error={teamError}>
                     <select
                       id="match-stats-team"
                       name="team"
                       required
-                      aria-describedby={touched.team || submitCount > 0 ? "match-stats-team-error" : undefined}
-                      aria-invalid={Boolean((touched.team || submitCount > 0) && errors.team)}
+                      aria-describedby={teamError ? "match-stats-team-error" : undefined}
+                      aria-invalid={Boolean(teamError)}
                       className="flex shadow-none px-4 py-2 bg-white rounded-lg border-[#D9D9D9] w-full items-center"
                       onChange={(e) => {
                         setFieldValue("team", e.target.value, Boolean(touched.team || submitCount));
@@ -156,13 +161,13 @@ const AddMatchStatsModal = ({
                     </select>
                 </FormField>
 
-                <FormField id="match-stats-player" label="Player" layout="row" error={touched.player_id || submitCount > 0 ? errors.player_id : undefined}>
+                <FormField id="match-stats-player" label="Player" layout="row" error={playerError}>
                     <select
                       id="match-stats-player"
                       name="player_id"
                       required
-                      aria-describedby={touched.player_id || submitCount > 0 ? "match-stats-player-error" : undefined}
-                      aria-invalid={Boolean((touched.player_id || submitCount > 0) && errors.player_id)}
+                      aria-describedby={playerError ? "match-stats-player-error" : undefined}
+                      aria-invalid={Boolean(playerError)}
                       className="flex shadow-none px-4 py-2 bg-white rounded-lg border-[#D9D9D9] w-full items-center"
                       onChange={(e) => {
                         setFieldValue("player_id", e.target.value, Boolean(touched.player_id || submitCount));
@@ -180,13 +185,13 @@ const AddMatchStatsModal = ({
                 </FormField>
 
                 {/* Select Stat */}
-                <FormField id="match-stats-stat" label="Stat" layout="row" error={touched.selectedStat || submitCount > 0 ? errors.selectedStat : undefined}>
+                <FormField id="match-stats-stat" label="Stat" layout="row" error={statError}>
                     <select
                       id="match-stats-stat"
                       name="selectedStat"
                       required
-                      aria-describedby={touched.selectedStat || submitCount > 0 ? "match-stats-stat-error" : undefined}
-                      aria-invalid={Boolean((touched.selectedStat || submitCount > 0) && errors.selectedStat)}
+                      aria-describedby={statError ? "match-stats-stat-error" : undefined}
+                      aria-invalid={Boolean(statError)}
                       className="flex shadow-none px-4 py-2 bg-white rounded-lg border-[#D9D9D9] w-full items-center"
                       onChange={(e) => {
                         setFieldValue("selectedStat", e.target.value, Boolean(touched.selectedStat || submitCount));
@@ -206,7 +211,7 @@ const AddMatchStatsModal = ({
                 </FormField>
 
                 {/* Select Number */}
-                <FormField id="match-stats-number" label="Number" layout="row" hint="Enter a whole number greater than zero." error={touched.selectedNumber || submitCount > 0 ? errors.selectedNumber : undefined}>
+                <FormField id="match-stats-number" label="Number" layout="row" hint="Enter a whole number greater than zero." error={numberError}>
                     <input
                       id="match-stats-number"
                       name="selectedNumber"
@@ -214,8 +219,8 @@ const AddMatchStatsModal = ({
                       inputMode="numeric"
                       step="1"
                       min="1"
-                      aria-describedby={["match-stats-number-hint", touched.selectedNumber || submitCount > 0 ? "match-stats-number-error" : undefined].filter(Boolean).join(" ")}
-                      aria-invalid={Boolean((touched.selectedNumber || submitCount > 0) && errors.selectedNumber)}
+                      aria-describedby={["match-stats-number-hint", numberError ? "match-stats-number-error" : undefined].filter(Boolean).join(" ")}
+                      aria-invalid={Boolean(numberError)}
                       className="shadow-none px-4 py-2 bg-white rounded-lg border-[#D9D9D9] w-full"
                       required
                       placeholder="1"
@@ -226,10 +231,10 @@ const AddMatchStatsModal = ({
                     />
                 </FormField>
 
-                <div className="flex border-0 justify-between w-full">
+                <div className="flex flex-col-reverse gap-3 border-0 sm:flex-row sm:justify-between w-full">
                   <Button
                     type="button"
-                    className={`font-semibold rounded-[0.5125rem] text-custom-primary-1 w-60 h-[2.5rem] px-4 justify-center items-center self-end hover:bg-white hover:border border-3 hover:border-custom-primary-1 hover:text-custom-primary-1`}
+                    className="font-semibold rounded-[0.5125rem] text-custom-primary-1 w-full sm:w-60 min-h-11 px-4 justify-center items-center hover:bg-white hover:border border-3 hover:border-custom-primary-1 hover:text-custom-primary-1"
                     onClick={() => setOpenModal(false)}
                   >
                     Cancel
@@ -237,14 +242,9 @@ const AddMatchStatsModal = ({
                   <Button
                     className={`${
                       isAddMatchStatsLoading
-                        ? "bg-white"
-                        : "bg-custom-primary-1"
-                    }  ${
-                      isAddMatchStatsLoading
-                        ? "border-custom-primary-1"
-                        : "border-white"
-                    }  font-semibold rounded-[0.5125rem]  text-white w-60 h-[2.5rem] px-4 justify-center items-center self-end hover:bg-custom-primary-2 hover:border border-3 hover:border-white hover:text-white`}
-                    disabled={isAddMatchStatsLoading}
+                        ? "bg-white border-custom-primary-1 text-custom-primary-1"
+                        : "bg-custom-primary-1 border-white text-white"
+                    } font-semibold rounded-[0.5125rem] w-full sm:w-60 min-h-11 px-4 justify-center items-center hover:bg-custom-primary-2 hover:border border-3 hover:border-white hover:text-white`}
                     loading={isAddMatchStatsLoading}
                     loadingLabel="Saving match stats..."
                     type="submit"
@@ -253,7 +253,8 @@ const AddMatchStatsModal = ({
                   </Button>
                 </div>
               </Form>
-            )}
+              );
+            }}
           </Formik>
         </Modal.Body>
 
@@ -261,12 +262,15 @@ const AddMatchStatsModal = ({
           openModal={openStatusModal}
           setOpenModal={setOpenStatusModal}
           setOpenParentModal={setOpenModal}
-          message={"You have successfully added a MatchStats."}
+          message={"Match stats saved."}
         />
         <AddItemErrorModal
           openModal={openStatussModal}
           setOpenModal={setOpenStatussModal}
-          message={"An error occurred while adding the MatchStats."}
+          message={
+            getApiErrorMessage(addMatchStatsError) ??
+            "We couldn't save the match stats. Check the form and try again."
+          }
         />
       </Dialog>
     </>
